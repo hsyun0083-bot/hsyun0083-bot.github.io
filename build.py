@@ -324,7 +324,7 @@ def img_size(slug: str, num: int):
     return image_size(slug, f"cut-0{num}")
 
 
-def render_article(slug: str, lead_paras, sections) -> str:
+def render_article(slug: str, lead_paras, sections, audio_sub: str = "지니가 만든 노래 · 바로 재생") -> str:
     out = []
     if lead_paras:
         out.append('<div class="lead">')
@@ -392,7 +392,7 @@ def render_article(slug: str, lead_paras, sections) -> str:
             out.append("    <div>")
             if sec["title"]:
                 out.append(f'      <p class="audio-title">{esc(sec["title"])}</p>')
-            out.append('      <p class="audio-sub">지니가 만든 노래 · 바로 재생</p>')
+            out.append(f'      <p class="audio-sub">{esc(audio_sub)}</p>')
             out.append("    </div>")
             out.append("  </div>")
             out.append(
@@ -488,7 +488,7 @@ def load_posts():
         meta.setdefault("tags", [])
         meta.setdefault("draft", False)
         meta["lead_text"] = " ".join(lead)
-        meta["body"] = render_article(folder.name, lead, sections)
+        meta["body"] = render_article(folder.name, lead, sections, meta.get("audio_sub") or "지니가 만든 노래 · 바로 재생")
         meta["toc"] = [
             {"id": f"sec-{s['num']}", "label": f"{s['num']}컷", "title": s["title"]}
             for s in sections

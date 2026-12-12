@@ -5,8 +5,17 @@
   <link>https://hsyun0083-bot.github.io/</link>
   <description>주간 부동산 정책·세금 브리핑</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0900</lastBuildDate>
   <atom:link href="https://hsyun0083-bot.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>너라는 빛을 따라서</title>
+    <link>https://hsyun0083-bot.github.io/posts/2026-12-13/</link>
+    <guid isPermaLink="true">https://hsyun0083-bot.github.io/posts/2026-12-13/</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 +0900</pubDate>
+    <category>노래</category>
+    <description>80 BPM 어반 R&amp;B·시티팝 편곡, 일렉트릭 피아노·신스 베이스·펑키한 클린 기타와 선명한 여성 보컬이 어우러진 3분 2초 밤 드라이브 감성곡.</description>
+    <enclosure url="https://hsyun0083-bot.github.io/assets/audio/2026-12-13-follow-the-light.mp3" type="audio/mpeg" length="4385721"/>
+  </item>
   <item>
     <title>토요일 밤의 응원곡</title>
     <link>https://hsyun0083-bot.github.io/posts/2026-12-12/</link>
