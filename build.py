@@ -246,7 +246,7 @@ def render_article(slug: str, lead_paras, sections) -> str:
 
         elif k == "summary":
             out.append('<section class="summary-box">')
-            out.append('<h2 id="summary"><span class="cut-label">요약</span><span class="cut-title">한눈에 보는 요약</span></h2>')
+            out.append('<h2 id="summary" class="plain"><span class="cut-title">한눈에 보는 요약</span></h2>')
             out.append('<dl>')
             for b in sec["bullets"]:
                 if b["label"]:
@@ -257,7 +257,7 @@ def render_article(slug: str, lead_paras, sections) -> str:
 
         elif k == "sources":
             out.append('<section class="sources">')
-            out.append('<h2 id="sources"><span class="cut-label">출처</span><span class="cut-title">공식 출처</span></h2>')
+            out.append('<h2 id="sources" class="plain"><span class="cut-title">공식 출처</span></h2>')
             out.append('<ul>')
             for it in sec["items"]:
                 name = esc(it["name"])
