@@ -563,9 +563,6 @@ def main():
     counts = {}
     for p in posts:
         counts[p["category"]] = counts.get(p["category"], 0) + 1
-    preferred = ["부동산 정책·세금", "노래"]
-    categories = [c for c in preferred if counts.get(c)]
-    categories += [c for c in counts if c not in categories]
 
     # 홈 히어로는 계속 부동산 브리핑이 맡는다.
     estate_posts = [p for p in posts if p["category"] == "부동산 정책·세금"]
@@ -578,10 +575,18 @@ def main():
         if p is not hero_post and p["category"] not in ("부동산 정책·세금", "노래")
     ]
 
+    # 글 아래 '목록' 카드와 상하단 이동은 같은 갈래 안에서만 잇는다.
+    for p in posts:
+        p["list_url"] = "/songs/" if p["category"] == "노래" else "/posts/"
+        p["list_label"] = "노래" if p["category"] == "노래" else "부동산 글"
+
     # 1) 글 페이지
     for i, p in enumerate(posts):
-        newer = posts[i - 1] if i > 0 else None
-        older = posts[i + 1] if i + 1 < len(posts) else None
+        same = [q for q in posts if q["category"] == p["category"]]
+        j = same.index(p)
+        newer = same[j - 1] if j > 0 else None
+        older = same[j + 1] if j + 1 < len(same) else None
+        is_song = p["category"] == "노래"
         html_out = env.get_template("post.html").render(
             page_title=f"{p['title']} | {p['subtitle']} · {CONFIG['site_name']}" if p.get("subtitle") else f"{p['title']} · {CONFIG['site_name']}",
             description=p["description"],
@@ -592,7 +597,7 @@ def main():
             og_h=900,
             published=p["dt"].isoformat(),
             modified=p["dt"].isoformat(),
-            nav="posts",
+            nav="songs" if is_song else "posts",
             post=p,
             newer=newer,
             older=older,
@@ -652,21 +657,33 @@ def main():
     )
     write("index.html", html_out)
 
-    # 3) 글 목록
+    # 3) 부동산 글 목록 (/posts/)
     html_out = env.get_template("posts.html").render(
-        page_title=f"전체 글 · {CONFIG['site_name']}",
-        description="쿤의 라이프로그에 올라온 부동산 정책·세금 주간 브리핑과 노래를 카테고리별로 모았습니다.",
+        page_title=f"부동산 글 · {CONFIG['site_name']}",
+        description="매주 금요일 정리하는 부동산 정책·세금 브리핑 모음. 최신 글이 맨 위에 있습니다.",
         canonical=CONFIG["base_url"] + "/posts/",
         og_type="website",
-        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_image=CONFIG["base_url"] + hero_post["og_image"],
         og_w=1200,
         og_h=900,
         nav="posts",
-        posts=posts,
-        categories=categories,
-        counts=counts,
+        posts=estate_posts,
     )
     write("posts/index.html", html_out)
+
+    # 3-1) 노래 목록 (/songs/)
+    html_out = env.get_template("songs.html").render(
+        page_title=f"노래 · {CONFIG['site_name']}",
+        description="쿤이 만든 AI 자작곡과 편곡 모음. 각 곡을 눌러 바로 들어 보세요.",
+        canonical=CONFIG["base_url"] + "/songs/",
+        og_type="website",
+        og_image=CONFIG["base_url"] + (music_posts[0]["og_image"] if music_posts else hero_post["og_image"]),
+        og_w=1200,
+        og_h=900,
+        nav="songs",
+        posts=music_posts,
+    )
+    write("songs/index.html", html_out)
 
     # 4) 소개
     html_out = env.get_template("about.html").render(
@@ -698,7 +715,13 @@ def main():
     # 6) sitemap / rss / robots / .nojekyll
     urls = [
         (CONFIG["base_url"] + "/", hero_post["dt"] if hero_post else None, "1.0", "weekly"),
-        (CONFIG["base_url"] + "/posts/", latest["dt"] if latest else None, "0.8", "weekly"),
+        (CONFIG["base_url"] + "/posts/", estate_posts[0]["dt"] if estate_posts else None, "0.8", "weekly"),
+        (
+            CONFIG["base_url"] + "/songs/",
+            music_posts[0]["dt"] if music_posts else None,
+            "0.7",
+            "weekly",
+        ),
         (CONFIG["base_url"] + "/about/", None, "0.5", "yearly"),
     ]
     for p in posts:

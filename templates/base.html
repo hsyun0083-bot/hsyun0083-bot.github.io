@@ -33,8 +33,9 @@
 <link rel="apple-touch-icon" href="/static/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/static/style.css?v=7">
+<link rel="stylesheet" href="/static/style.css?v=8">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+{% block head_extra %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -49,8 +50,8 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="/"{% if nav == 'home' %} class="active" aria-current="page"{% endif %}>홈</a>
-      <a href="/posts/"{% if nav == 'posts' %} class="active" aria-current="page"{% endif %}>글</a>
+      <a href="/posts/"{% if nav == 'posts' %} class="active" aria-current="page"{% endif %}>부동산 글</a>
+      <a href="/songs/"{% if nav == 'songs' %} class="active" aria-current="page"{% endif %}>노래</a>
       <a href="/about/"{% if nav == 'about' %} class="active" aria-current="page"{% endif %}>소개</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="화면 밝기 전환" title="화면 밝기 전환">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM3 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM5.6 5.6a1 1 0 0 1 1.4 0l.7.7A1 1 0 0 1 6.3 7.7l-.7-.7a1 1 0 0 1 0-1.4Zm11 11a1 1 0 0 1 1.4 0l.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4Zm2.1-11a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm-11 11a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Z"/></svg>
@@ -71,7 +72,8 @@
       <p class="muted">이 블로그의 글은 일반 정보이며, 개별 거래의 법률·세무 자문을 대신하지 않습니다.</p>
     </div>
     <ul class="footer-links">
-      <li><a href="/posts/">전체 글</a></li>
+      <li><a href="/posts/">부동산 글</a></li>
+      <li><a href="/songs/">노래</a></li>
       <li><a href="/about/">소개</a></li>
       <li><a href="/rss.xml">RSS 구독</a></li>
       <li><a href="/sitemap.xml">사이트맵</a></li>

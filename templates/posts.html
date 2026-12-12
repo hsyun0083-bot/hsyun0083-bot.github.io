@@ -1,24 +1,28 @@
 {% extends "base.html" %}
+{% block head_extra %}
+<script>
+// 예전 링크(/posts/?category=노래)는 노래 페이지로 바로 보냅니다.
+(function () {
+  var cat = new URLSearchParams(window.location.search).get('category');
+  if (cat && cat.indexOf('노래') !== -1) {
+    window.location.replace('/songs/' + window.location.hash);
+  }
+})();
+</script>
+{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap-narrow">
-    <h1>전체 글</h1>
-    <p class="page-lead">매주 금요일 부동산 정책·세금 브리핑, 그리고 가끔 만드는 노래. 최신 글이 맨 위에 있습니다.</p>
+    <h1>부동산 글</h1>
+    <p class="page-lead">매주 금요일 부동산 정책·세금 브리핑. 최신 글이 맨 위에 있습니다.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="category-filter" role="group" aria-label="카테고리 필터">
-      <button type="button" class="cat-chip active" data-cat="all" aria-pressed="true">전체<span class="cat-count">{{ posts|length }}</span></button>
-      {% for c in categories %}
-      <button type="button" class="cat-chip" data-cat="{{ c }}" aria-pressed="false">{{ c }}<span class="cat-count">{{ counts[c] }}</span></button>
-      {% endfor %}
-    </div>
-
     <ul class="post-list">
       {% for p in posts %}
-      <li class="post-item" data-cat="{{ p.category }}">
+      <li class="post-item">
         <a class="post-card{% if not p.hero %} no-image{% endif %}" href="{{ p.url }}">
           {% if p.hero %}
           <img src="{{ p.hero_small }}" width="{{ p.hero_small_w }}" height="{{ p.hero_small_h }}" alt="" loading="lazy" decoding="async">
@@ -35,46 +39,6 @@
       </li>
       {% endfor %}
     </ul>
-    <p class="filter-empty" hidden>해당 카테고리 글이 아직 없습니다.</p>
   </div>
 </section>
-
-<script>
-(function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
-  var items = Array.prototype.slice.call(document.querySelectorAll('.post-item'));
-  var empty = document.querySelector('.filter-empty');
-  if (!chips.length || !items.length) return;
-
-  function apply(cat) {
-    var shown = 0;
-    items.forEach(function (li) {
-      var on = cat === 'all' || li.getAttribute('data-cat') === cat;
-      li.hidden = !on;
-      if (on) shown++;
-    });
-    chips.forEach(function (c) {
-      var on = c.getAttribute('data-cat') === cat;
-      c.classList.toggle('active', on);
-      c.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    if (empty) empty.hidden = shown > 0;
-    if (window.history && history.replaceState) {
-      var url = new URL(window.location.href);
-      if (cat === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', cat);
-      history.replaceState(null, '', url);
-    }
-  }
-
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () { apply(c.getAttribute('data-cat')); });
-  });
-
-  var wanted = new URLSearchParams(window.location.search).get('category');
-  if (wanted && chips.some(function (c) { return c.getAttribute('data-cat') === wanted; })) {
-    apply(wanted);
-  }
-})();
-</script>
 {% endblock %}

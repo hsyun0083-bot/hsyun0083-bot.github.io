@@ -57,10 +57,10 @@
         <small>{{ older.date_ko }}</small>
       </a>
       {% endif %}
-      <a class="nav-card all" href="/posts/">
+      <a class="nav-card all" href="{{ post.list_url }}">
         <span class="nav-dir">목록</span>
-        <strong>전체 글</strong>
-        <small>카테고리별로 보기</small>
+        <strong>{{ post.list_label }}</strong>
+        <small>목록으로 돌아가기</small>
       </a>
     </div>
   </nav>

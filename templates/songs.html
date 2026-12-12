@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap-narrow">
+    <h1>노래</h1>
+    <p class="page-lead">쿤이 만든 AI 자작곡과 편곡. 각 곡을 눌러 바로 들어 보세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ul class="post-list">
+      {% for p in posts %}
+      <li class="post-item">
+        <a class="post-card{% if not p.hero %} no-image{% endif %}" href="{{ p.url }}">
+          {% if p.hero %}
+          <img src="{{ p.hero_small }}" width="{{ p.hero_small_w }}" height="{{ p.hero_small_h }}" alt="" loading="lazy" decoding="async">
+          {% else %}
+          <span class="post-card-thumb" aria-hidden="true">♫</span>
+          {% endif %}
+          <div class="post-card-text">
+            <p class="post-card-meta"><span class="chip small">{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date_ko }}</time></p>
+            <h2>{{ p.title }}</h2>
+            {% if p.subtitle %}<p class="post-card-sub">{{ p.subtitle }}</p>{% endif %}
+            <p>{{ p.description }}</p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

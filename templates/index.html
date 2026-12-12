@@ -27,7 +27,7 @@
       <p class="hero-lead">{{ hero.description }}</p>
       <div class="hero-actions">
         <a class="btn primary" href="{{ hero.url }}">1분 만화로 읽기</a>
-        <a class="btn ghost" href="/posts/">전체 글 보기</a>
+        <a class="btn ghost" href="/posts/">부동산 글 모두 보기</a>
       </div>
     </div>
     <a class="hero-media" href="{{ hero.url }}" aria-label="{{ hero.title }} 읽기">
@@ -39,7 +39,10 @@
 {% if estate_rest|length %}
 <section class="section">
   <div class="wrap">
-    <h2 class="section-title">지난 브리핑</h2>
+    <div class="section-head">
+      <h2 class="section-title">지난 브리핑</h2>
+      <a class="text-link section-more" href="/posts/">부동산 글 모두 보기 →</a>
+    </div>
     <ul class="post-list">
       {% for p in estate_rest %}{{ card(p) }}{% endfor %}
     </ul>
@@ -50,8 +53,11 @@
 {% if music_posts|length %}
 <section class="section music-section">
   <div class="wrap">
-    <h2 class="section-title">노래</h2>
-    <p class="section-sub">지니가 만든 노래를 한 곡씩 모았습니다. 페이지에서 바로 들을 수 있습니다.</p>
+    <div class="section-head">
+      <h2 class="section-title">노래</h2>
+      <a class="text-link section-more" href="/songs/">노래 모두 보기 →</a>
+    </div>
+    <p class="section-sub">쿤이 만든 노래를 한 곡씩 모았습니다. 곡을 누르면 바로 들을 수 있습니다.</p>
     <ul class="post-list">
       {% for p in music_posts %}{{ card(p) }}{% endfor %}
     </ul>
