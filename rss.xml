@@ -3,7 +3,7 @@
 <channel>
   <title>쿤의 라이프로그</title>
   <link>https://hsyun0083-bot.github.io/</link>
-  <description>공인중개사 쿤의 주간 부동산 정책·세금 브리핑</description>
+  <description>주간 부동산 정책·세금 브리핑</description>
   <language>ko</language>
   <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0900</lastBuildDate>
   <atom:link href="https://hsyun0083-bot.github.io/rss.xml" rel="self" type="application/rss+xml"/>
@@ -29,7 +29,7 @@
     <guid isPermaLink="true">https://hsyun0083-bot.github.io/posts/2026-12-02/</guid>
     <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
     <category>부동산 정책·세금</category>
-    <description>서울 아파트 상승 폭이 0.01%로 사실상 멈추고 기준금리가 3.25%로 오른 한 주. 다주택자 양도세 중과 재개, 1세대 1주택 비과세의 2년 거주·12억 기준, 공공매입임대 감면(2027년 25%·2028년 15%), 특정건축물 정리 특례까지 공인중개사 관점에서 정리했습니다.</description>
+    <description>서울 아파트 상승 폭이 0.01%로 사실상 멈추고 기준금리가 3.25%로 오른 한 주. 다주택자 양도세 중과 재개, 1세대 1주택 비과세의 2년 거주·12억 기준, 공공매입임대 감면(2027년 25%·2028년 15%), 특정건축물 정리 특례까지 쟁점별로 짚었습니다.</description>
   </item>
 </channel>
 </rss>

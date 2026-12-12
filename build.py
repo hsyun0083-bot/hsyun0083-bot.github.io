@@ -40,10 +40,10 @@ KST = timezone(timedelta(hours=9))
 
 CONFIG = {
     "site_name": "쿤의 라이프로그",
-    "tagline": "공인중개사 쿤의 주간 부동산 정책·세금 브리핑",
+    "tagline": "주간 부동산 정책·세금 브리핑",
     "base_url": "https://hsyun0083-bot.github.io",
     "author": "쿤",
-    "author_desc": "공인중개사(2025년 취득). 부동산 정책·세금 공부를 기록합니다.",
+    "author_desc": "부동산 정책·세금을 공부하며 매주 정리해 기록합니다.",
     "lang": "ko",
     # 네이버 서치어드바이저에서 받은 인증 코드를 넣으면 <meta> 가 자동 삽입됩니다.
     "naver_site_verification": "12b4abeb760be8107d1d12aa917a213842186af6",
@@ -492,7 +492,7 @@ def main():
                     "dateModified": p["dt"].isoformat(),
                     "inLanguage": "ko",
                     "image": CONFIG["base_url"] + p["og_image"],
-                    "author": {"@type": "Person", "name": CONFIG["author"], "jobTitle": "공인중개사"},
+                    "author": {"@type": "Person", "name": CONFIG["author"]},
                     "publisher": {"@type": "Organization", "name": CONFIG["site_name"]},
                     "mainEntityOfPage": {"@type": "WebPage", "@id": p["abs_url"]},
                     "keywords": ", ".join(p["tags"]),
@@ -507,7 +507,7 @@ def main():
     # 2) 메인
     html_out = env.get_template("index.html").render(
         page_title=f"{CONFIG['site_name']} — {CONFIG['tagline']}",
-        description="공인중개사 쿤이 매주 금요일 정리하는 부동산 정책·세금 1분 브리핑. 서울 집값·전세 시세, 공급 대책, 종부세, 대출 규제를 5컷 만화와 함께 읽습니다.",
+        description="매주 금요일 정리하는 부동산 정책·세금 1분 브리핑. 서울 집값·전세 시세, 공급 대책, 종부세, 대출 규제를 5컷 만화와 함께 읽습니다.",
         canonical=CONFIG["base_url"] + "/",
         og_type="website",
         og_image=CONFIG["base_url"] + latest["og_image"],
@@ -550,7 +550,7 @@ def main():
     # 4) 소개
     html_out = env.get_template("about.html").render(
         page_title=f"소개 · {CONFIG['site_name']}",
-        description="쿤의 라이프로그는 공인중개사 쿤이 부동산 정책과 세금을 매주 정리해 남기는 기록입니다.",
+        description="쿤의 라이프로그는 부동산 정책과 세금을 매주 정리해 남기는 기록입니다.",
         canonical=CONFIG["base_url"] + "/about/",
         og_type="website",
         og_image=CONFIG["base_url"] + latest["og_image"],
