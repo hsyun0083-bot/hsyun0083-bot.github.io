@@ -44,7 +44,6 @@ CONFIG = {
     "base_url": "https://hsyun0083-bot.github.io",
     "author": "쿤",
     "author_desc": "공인중개사(2025년 취득). 부동산 정책·세금 공부를 기록합니다.",
-    "naver_blog": "https://blog.naver.com/coon0083",
     "lang": "ko",
     # 네이버 서치어드바이저에서 받은 인증 코드를 넣으면 <meta> 가 자동 삽입됩니다.
     "naver_site_verification": "12b4abeb760be8107d1d12aa917a213842186af6",

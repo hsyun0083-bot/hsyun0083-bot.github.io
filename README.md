@@ -3,7 +3,6 @@
 공인중개사 쿤의 주간 부동산 정책·세금 브리핑. 매주 금요일 다섯 컷 만화로 정리합니다.
 
 - 사이트: <https://hsyun0083-bot.github.io/>
-- 네이버 블로그: <https://blog.naver.com/coon0083>
 
 ## 구조
 
