@@ -500,6 +500,13 @@ a:hover { color: var(--accent); }
   letter-spacing: 0;
   margin-bottom: .3rem;
 }
+.lead .date-line + p {
+  font-size: clamp(1.12rem, 2vw, 1.26rem);
+  font-weight: 700;
+  line-height: 1.78;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
 
 /* 긴 글(비웹툰) 본문 소제목 */
 .article-body h3 {
