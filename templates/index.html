@@ -13,7 +13,7 @@
       </div>
     </div>
     <a class="hero-media" href="{{ latest.url }}" aria-label="{{ latest.title }} 읽기">
-      <img src="{{ latest.hero }}" width="1536" height="1152" alt="{{ latest.title }} 웹툰 1컷" fetchpriority="high" decoding="async">
+      <img src="{{ latest.hero }}" width="{{ latest.hero_w }}" height="{{ latest.hero_h }}" alt="{{ latest.title }} 대표 이미지" fetchpriority="high" decoding="async">
     </a>
   </div>
 </section>
@@ -26,7 +26,7 @@
       {% for p in posts[1:] %}
       <li>
         <a class="post-card" href="{{ p.url }}">
-          <img src="{{ p.hero_small }}" width="900" height="675" alt="" loading="lazy" decoding="async">
+          <img src="{{ p.hero_small }}" width="{{ p.hero_small_w }}" height="{{ p.hero_small_h }}" alt="" loading="lazy" decoding="async">
           <div class="post-card-text">
             <p class="post-card-meta"><span class="chip small">{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date_ko }}</time></p>
             <h3>{{ p.title }}</h3>

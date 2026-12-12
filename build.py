@@ -74,6 +74,10 @@ def read_blocks(text: str):
 
 CUT_RE = re.compile(r"^\[(\d)컷\]\s*(.+)$")
 SPEAKER_RE = re.compile(r"^(쿠니|지니)\s*:\s*(.+)$")
+IMG_RE = re.compile(r"^!img\s+(\S+)(?:\s*\|\s*(.+))?$")
+H2_RE = re.compile(r"^##\s+(.+)$")
+H3_RE = re.compile(r"^###\s+(.+)$")
+DATE_LINE_RE = re.compile(r"^작성일\s*:")
 
 
 def esc(s: str) -> str:
@@ -90,9 +94,39 @@ def parse_post(text: str, slug: str):
     sections = []
     lead_paras = []
     mode = "lead"
+    src_pending = None
 
     for block in blocks:
         first = block[0]
+
+        if mode == "sources":
+            sec = sections[-1]
+            for line in block:
+                if line.startswith("#"):
+                    if src_pending is not None:
+                        sec["items"].append({"name": src_pending, "url": ""})
+                        src_pending = None
+                    sec["items"].append({"group": line.lstrip("#").strip()})
+                elif line.startswith("http"):
+                    if src_pending is not None:
+                        sec["items"].append({"name": src_pending, "url": line})
+                        src_pending = None
+                elif line.startswith("·"):
+                    if src_pending is not None:
+                        sec["items"].append({"name": src_pending, "url": ""})
+                    src_pending = line.lstrip("·").strip()
+                elif line.startswith("*"):
+                    if src_pending is not None:
+                        sec["items"].append({"name": src_pending, "url": ""})
+                        src_pending = None
+                    sections.append({"kind": "disclaimer", "text": line.lstrip("*").strip()})
+                    mode = "done"
+            continue
+
+        if mode == "done":
+            if sections and sections[-1]["kind"] == "disclaimer":
+                sections[-1]["text"] += " " + " ".join(block)
+            continue
 
         m = CUT_RE.match(first)
         if m:
@@ -113,9 +147,30 @@ def parse_post(text: str, slug: str):
             mode = "summary"
             continue
 
-        if first.startswith("[") and "출처" in first:
-            sections.append({"kind": "sources", "title": "공식 출처", "items": []})
+        if first.startswith("[") and ("출처" in first or "참고 자료" in first):
+            title = "공식 출처" if "출처" in first else "참고 자료"
+            sections.append({"kind": "sources", "title": title, "items": []})
             mode = "sources"
+            continue
+
+        im = IMG_RE.match(first)
+        if im:
+            sections.append(
+                {"kind": "image", "name": im.group(1), "alt": (im.group(2) or "").strip()}
+            )
+            mode = "article"
+            continue
+
+        m3 = H3_RE.match(first)
+        if m3:
+            sections.append({"kind": "h3", "text": m3.group(1).strip()})
+            mode = "article"
+            continue
+
+        m2 = H2_RE.match(first)
+        if m2:
+            sections.append({"kind": "h2", "text": m2.group(1).strip()})
+            mode = "article"
             continue
 
         if mode == "lead":
@@ -176,12 +231,21 @@ def parse_post(text: str, slug: str):
             if pending is not None:
                 sec["items"].append({"name": pending, "url": ""})
 
-        elif mode == "done":
-            if "disclaimer" in [s["kind"] for s in sections[-1:]]:
-                sections[-1]["text"] += " " + " ".join(block)
+        elif mode == "article":
+            if all(line.startswith("·") for line in block):
+                items = [line.lstrip("·").strip() for line in block]
+                if sections and sections[-1]["kind"] == "points":
+                    sections[-1]["items"].extend(items)
+                else:
+                    sections.append({"kind": "points", "items": items})
+            elif first.startswith("*"):
+                sections.append({"kind": "disclaimer", "text": " ".join(block).lstrip("*").strip()})
+                mode = "done"
+            else:
+                sections.append({"kind": "para", "text": " ".join(block)})
 
-    if not any(s["kind"] == "disclaimer" for s in sections):
-        pass
+    if src_pending is not None and sections and sections[-1]["kind"] == "sources":
+        sections[-1]["items"].append({"name": src_pending, "url": ""})
 
     return lead_paras, sections
 
@@ -190,10 +254,10 @@ def img_src(slug: str, num: int, width: int) -> str:
     return f"/assets/images/{slug}/cut-0{num}-{width}.webp"
 
 
-def img_size(slug: str, num: int):
-    """웹툰 컷의 실제 픽셀 크기 (없으면 4:3 기본값)."""
+def image_size(slug: str, name: str):
+    """assets/images/<slug>/<name>-1536.webp 의 실제 픽셀 크기 (없으면 4:3 기본값)."""
     from PIL import Image
-    path = ROOT / "assets" / "images" / slug / f"cut-0{num}-1536.webp"
+    path = ROOT / "assets" / "images" / slug / f"{name}-1536.webp"
     try:
         with Image.open(path) as im:
             return im.size
@@ -201,11 +265,19 @@ def img_size(slug: str, num: int):
         return (1536, 1152)
 
 
+def img_size(slug: str, num: int):
+    """웹툰 컷의 실제 픽셀 크기 (없으면 4:3 기본값)."""
+    return image_size(slug, f"cut-0{num}")
+
+
 def render_article(slug: str, lead_paras, sections) -> str:
     out = []
     if lead_paras:
         out.append('<div class="lead">')
         for p in lead_paras:
+            if DATE_LINE_RE.match(p):
+                out.append(f'<p class="date-line">{rich(p)}</p>')
+                continue
             cls = "note" if p.startswith("※") else ""
             out.append(f'<p class="{cls}">{rich(p)}</p>' if cls else f"<p>{rich(p)}</p>")
         out.append("</div>")
@@ -244,6 +316,35 @@ def render_article(slug: str, lead_paras, sections) -> str:
                     out.append(f"<li>{rich(b)}</li>")
                 out.append("</ul>")
 
+        elif k == "image":
+            name = sec["name"]
+            iw, ih = image_size(slug, name)
+            src1536 = f"/assets/images/{slug}/{name}-1536.webp"
+            src900 = f"/assets/images/{slug}/{name}-900.webp"
+            out.append(f"""
+<figure class="cut">
+  <picture>
+    <source media="(max-width: 640px)" srcset="{src900} 900w, {src1536} 1536w" sizes="100vw">
+    <img src="{src1536}" width="{iw}" height="{ih}" loading="lazy" decoding="async"
+         alt="{esc(sec['alt'])}">
+  </picture>
+</figure>""")
+
+        elif k == "h2":
+            out.append(f'<h2 class="plain"><span class="cut-title">{esc(sec["text"])}</span></h2>')
+
+        elif k == "h3":
+            out.append(f'<h3>{esc(sec["text"])}</h3>')
+
+        elif k == "points":
+            out.append('<ul class="points">')
+            for b in sec["items"]:
+                out.append(f"<li>{rich(b)}</li>")
+            out.append("</ul>")
+
+        elif k == "para":
+            out.append(f'<p>{rich(sec["text"])}</p>')
+
         elif k == "summary":
             out.append('<section class="summary-box">')
             out.append('<h2 id="summary" class="plain"><span class="cut-title">한눈에 보는 요약</span></h2>')
@@ -257,9 +358,14 @@ def render_article(slug: str, lead_paras, sections) -> str:
 
         elif k == "sources":
             out.append('<section class="sources">')
-            out.append('<h2 id="sources" class="plain"><span class="cut-title">공식 출처</span></h2>')
+            out.append(
+                f'<h2 id="sources" class="plain"><span class="cut-title">{esc(sec["title"])}</span></h2>'
+            )
             out.append('<ul>')
             for it in sec["items"]:
+                if "group" in it:
+                    out.append(f'<li class="src-group"><strong>{esc(it["group"])}</strong></li>')
+                    continue
                 name = esc(it["name"])
                 if it["url"]:
                     out.append(f'<li>{name}<a href="{html.escape(it["url"])}" target="_blank" rel="noopener noreferrer">{html.escape(it["url"])}</a></li>')
@@ -295,19 +401,23 @@ def load_posts():
             for s in sections
             if s["kind"] == "cut"
         ]
+        if meta["toc"]:
+            meta["toc_label"] = (
+                "이 글의 다섯 컷" if len(meta["toc"]) == 5 else f"이 글의 {len(meta['toc'])}컷"
+            )
+        else:
+            meta["toc_label"] = ""
         d = datetime.strptime(meta["date"], "%Y-%m-%d").replace(tzinfo=KST)
         meta["dt"] = d
         meta["date_ko"] = f"{d.year}년 {d.month}월 {d.day}일"
         meta["weekday_ko"] = "월화수목금토일"[d.weekday()]
-        meta["hero"] = f"/assets/images/{folder.name}/cut-01-1536.webp"
-        meta["hero_small"] = f"/assets/images/{folder.name}/cut-01-900.webp"
-        meta["og_image"] = f"/assets/images/{folder.name}/og-cover.jpg"
-        try:
-            from PIL import Image
-            with Image.open(ROOT / "assets" / "images" / folder.name / "cut-01-1536.webp") as im:
-                meta["hero_w"], meta["hero_h"] = im.size
-        except Exception:
-            meta["hero_w"], meta["hero_h"] = 1536, 1152
+        hero_name = meta.get("hero_image") or "cut-01"
+        meta["hero"] = f"/assets/images/{folder.name}/{hero_name}-1536.webp"
+        meta["hero_small"] = f"/assets/images/{folder.name}/{hero_name}-900.webp"
+        meta["og_image"] = meta.get("og_image") or f"/assets/images/{folder.name}/og-cover.jpg"
+        meta["hero_w"], meta["hero_h"] = image_size(folder.name, hero_name)
+        meta["hero_small_w"] = int(round(meta["hero_w"] * 900 / 1536))
+        meta["hero_small_h"] = int(round(meta["hero_h"] * 900 / 1536))
         meta["url"] = f"/posts/{folder.name}/"
         meta["abs_url"] = CONFIG["base_url"] + meta["url"]
         posts.append(meta)

@@ -492,6 +492,25 @@ a:hover { color: var(--accent); }
   letter-spacing: -.015em;
   color: var(--ink);
 }
+.lead .date-line {
+  font-size: .85rem !important;
+  font-weight: 400 !important;
+  color: var(--ink-3) !important;
+  letter-spacing: 0;
+  margin-bottom: .3rem;
+}
+
+/* 긴 글(비웹툰) 본문 소제목 */
+.article-body h3 {
+  max-width: 42rem;
+  margin: 2.1rem auto .7rem;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  color: var(--navy);
+  scroll-margin-top: 5.5rem;
+}
 .lead .note {
   font-size: .87rem;
   color: var(--ink-3);
@@ -635,6 +654,14 @@ ul.points li::before {
   overflow-wrap: anywhere;
 }
 .sources a:hover { text-decoration: underline; }
+.sources li.src-group {
+  border-bottom: 0;
+  padding: 1.4rem 0 .2rem;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.sources li.src-group strong { font-weight: 800; }
 
 .disclaimer {
   font-size: .88rem !important;

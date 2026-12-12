@@ -16,7 +16,7 @@
   {% if post.toc %}
   <nav class="toc" aria-label="이 글의 목차">
     <div class="wrap-narrow">
-      <p class="toc-label">이 글의 다섯 컷</p>
+      <p class="toc-label">{{ post.toc_label }}</p>
       <ol>
         {% for t in post.toc %}
         <li><a href="#{{ t.id }}"><span class="toc-num">{{ t.label }}</span>{{ t.title }}</a></li>

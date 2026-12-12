@@ -13,7 +13,7 @@
       {% for p in posts %}
       <li>
         <a class="post-card" href="{{ p.url }}">
-          <img src="{{ p.hero_small }}" width="900" height="675" alt="" loading="lazy" decoding="async">
+          <img src="{{ p.hero_small }}" width="{{ p.hero_small_w }}" height="{{ p.hero_small_h }}" alt="" loading="lazy" decoding="async">
           <div class="post-card-text">
             <p class="post-card-meta"><span class="chip small">{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date_ko }}</time></p>
             <h2>{{ p.title }}</h2>
