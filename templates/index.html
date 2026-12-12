@@ -18,10 +18,10 @@
   </div>
 </section>
 
+{% if posts|length > 1 %}
 <section class="section">
   <div class="wrap">
     <h2 class="section-title">지난 브리핑</h2>
-    {% if posts|length > 1 %}
     <ul class="post-list">
       {% for p in posts[1:] %}
       <li>
@@ -36,11 +36,9 @@
       </li>
       {% endfor %}
     </ul>
-    {% else %}
-    <p class="empty">아직 첫 글만 있습니다. 매주 금요일 새 브리핑이 올라옵니다.</p>
-    {% endif %}
   </div>
 </section>
+{% endif %}
 
 <section class="section about-strip">
   <div class="wrap about-grid">
