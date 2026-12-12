@@ -9,7 +9,7 @@
       </p>
       <h1>{{ post.title }}</h1>
       {% if post.subtitle %}<p class="post-subtitle">{{ post.subtitle }}</p>{% endif %}
-      <p class="byline">{{ C.author }} · {{ C.author_desc }}</p>
+      <p class="byline">{{ post.byline or (C.author ~ ' · ' ~ C.author_desc) }}</p>
     </div>
   </header>
 
