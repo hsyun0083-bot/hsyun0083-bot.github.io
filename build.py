@@ -324,7 +324,7 @@ def img_size(slug: str, num: int):
     return image_size(slug, f"cut-0{num}")
 
 
-def render_article(slug: str, lead_paras, sections, audio_sub: str = "지니가 만든 노래 · 바로 재생") -> str:
+def render_article(slug: str, lead_paras, sections, audio_sub: str = "쿤의 라이프로그 · 바로 재생") -> str:
     out = []
     if lead_paras:
         out.append('<div class="lead">')
@@ -488,7 +488,7 @@ def load_posts():
         meta.setdefault("tags", [])
         meta.setdefault("draft", False)
         meta["lead_text"] = " ".join(lead)
-        meta["body"] = render_article(folder.name, lead, sections, meta.get("audio_sub") or "지니가 만든 노래 · 바로 재생")
+        meta["body"] = render_article(folder.name, lead, sections, meta.get("audio_sub") or "쿤의 라이프로그 · 바로 재생")
         meta["toc"] = [
             {"id": f"sec-{s['num']}", "label": f"{s['num']}컷", "title": s["title"]}
             for s in sections
@@ -674,7 +674,7 @@ def main():
     # 3-1) 노래 목록 (/songs/)
     html_out = env.get_template("songs.html").render(
         page_title=f"노래 · {CONFIG['site_name']}",
-        description="쿤이 만든 AI 자작곡과 편곡 모음. 각 곡을 눌러 바로 들어 보세요.",
+        description="쿤이 직접 만들고 편곡한 노래 모음. 곡을 눌러 바로 들어 보세요.",
         canonical=CONFIG["base_url"] + "/songs/",
         og_type="website",
         og_image=CONFIG["base_url"] + (music_posts[0]["og_image"] if music_posts else hero_post["og_image"]),
