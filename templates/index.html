@@ -1,40 +1,70 @@
 {% extends "base.html" %}
-{% block content %}
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="kicker"><span class="chip">최신 브리핑</span><time datetime="{{ latest.date }}">{{ latest.date_ko }} {{ latest.weekday_ko }}요일</time></p>
-      <h1>{{ latest.title }}</h1>
-      {% if latest.subtitle %}<p class="post-subtitle">{{ latest.subtitle }}</p>{% endif %}
-      <p class="hero-lead">{{ latest.description }}</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="{{ latest.url }}">1분 만화로 읽기</a>
-        <a class="btn ghost" href="/posts/">지난 브리핑</a>
-      </div>
-    </div>
-    <a class="hero-media" href="{{ latest.url }}" aria-label="{{ latest.title }} 읽기">
-      <img src="{{ latest.hero }}" width="{{ latest.hero_w }}" height="{{ latest.hero_h }}" alt="{{ latest.title }} 대표 이미지" fetchpriority="high" decoding="async">
-    </a>
-  </div>
-</section>
-
-{% if posts|length > 1 %}
-<section class="section">
-  <div class="wrap">
-    <h2 class="section-title">지난 브리핑</h2>
-    <ul class="post-list">
-      {% for p in posts[1:] %}
-      <li>
-        <a class="post-card" href="{{ p.url }}">
+{% macro card(p, tag='h3') %}
+      <li class="post-item" data-cat="{{ p.category }}">
+        <a class="post-card{% if not p.hero %} no-image{% endif %}" href="{{ p.url }}">
+          {% if p.hero %}
           <img src="{{ p.hero_small }}" width="{{ p.hero_small_w }}" height="{{ p.hero_small_h }}" alt="" loading="lazy" decoding="async">
+          {% else %}
+          <span class="post-card-thumb" aria-hidden="true">♫</span>
+          {% endif %}
           <div class="post-card-text">
             <p class="post-card-meta"><span class="chip small">{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date_ko }}</time></p>
-            <h3>{{ p.title }}</h3>
+            <{{ tag }}>{{ p.title }}</{{ tag }}>
+            {% if p.subtitle %}<p class="post-card-sub">{{ p.subtitle }}</p>{% endif %}
             <p>{{ p.description }}</p>
           </div>
         </a>
       </li>
-      {% endfor %}
+{% endmacro %}
+{% block content %}
+{% set hero = hero_post %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker"><span class="chip">최신 브리핑</span><time datetime="{{ hero.date }}">{{ hero.date_ko }} {{ hero.weekday_ko }}요일</time></p>
+      <h1>{{ hero.title }}</h1>
+      {% if hero.subtitle %}<p class="post-subtitle">{{ hero.subtitle }}</p>{% endif %}
+      <p class="hero-lead">{{ hero.description }}</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="{{ hero.url }}">1분 만화로 읽기</a>
+        <a class="btn ghost" href="/posts/">전체 글 보기</a>
+      </div>
+    </div>
+    <a class="hero-media" href="{{ hero.url }}" aria-label="{{ hero.title }} 읽기">
+      <img src="{{ hero.hero }}" width="{{ hero.hero_w }}" height="{{ hero.hero_h }}" alt="{{ hero.title }} 대표 이미지" fetchpriority="high" decoding="async">
+    </a>
+  </div>
+</section>
+
+{% if estate_rest|length %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">지난 브리핑</h2>
+    <ul class="post-list">
+      {% for p in estate_rest %}{{ card(p) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if music_posts|length %}
+<section class="section music-section">
+  <div class="wrap">
+    <h2 class="section-title">노래</h2>
+    <p class="section-sub">지니가 만든 노래를 한 곡씩 모았습니다. 페이지에서 바로 들을 수 있습니다.</p>
+    <ul class="post-list">
+      {% for p in music_posts %}{{ card(p) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if other_posts|length %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">다른 글</h2>
+    <ul class="post-list">
+      {% for p in other_posts %}{{ card(p) }}{% endfor %}
     </ul>
   </div>
 </section>

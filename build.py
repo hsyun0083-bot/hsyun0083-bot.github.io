@@ -22,6 +22,8 @@
 - `· 항목`              → 목록
 - `[한눈에 보는 요약]`   → 요약 박스
 - `[공식 출처]`         → 출처 목록 (`· 이름` 다음 줄에 URL)
+- `!audio 파일.mp3 | 제목` → 오디오 플레이어 (`assets/audio/파일.mp3`)
+- `!lyrics` … `!end`    → 가사 블록 (`[Verse 1]`, `[Chorus]` 줄은 소제목)
 - `*...`                → 맨 아래 유의 문구
 """
 
@@ -74,6 +76,8 @@ def read_blocks(text: str):
 CUT_RE = re.compile(r"^\[(\d)컷\]\s*(.+)$")
 SPEAKER_RE = re.compile(r"^(쿠니|지니)\s*:\s*(.+)$")
 IMG_RE = re.compile(r"^!img\s+(\S+)(?:\s*\|\s*(.+))?$")
+AUDIO_RE = re.compile(r"^!audio\s+(\S+)(?:\s*\|\s*(.+))?$")
+VERSE_RE = re.compile(r"^\[(.{1,24})\]$")
 H2_RE = re.compile(r"^##\s+(.+)$")
 H3_RE = re.compile(r"^###\s+(.+)$")
 DATE_LINE_RE = re.compile(r"^작성일\s*:")
@@ -89,6 +93,22 @@ def rich(s: str) -> str:
     return esc(s)
 
 
+def _add_lyric_lines(sec, lines):
+    """가사 블록 한 덩어리([Verse 1] 같은 라벨 + 여러 줄)를 verse 로 붙인다."""
+    lines = [line for line in lines if line.strip()]
+    if not lines:
+        return
+    vm = VERSE_RE.match(lines[0])
+    label = ""
+    if vm:
+        label = vm.group(1).strip()
+        lines = lines[1:]
+    if label or not sec["verses"]:
+        sec["verses"].append({"label": label, "paragraphs": []})
+    if lines:
+        sec["verses"][-1]["paragraphs"].append(lines)
+
+
 def parse_post(text: str, slug: str):
     blocks = read_blocks(text)
     sections = []
@@ -98,6 +118,21 @@ def parse_post(text: str, slug: str):
 
     for block in blocks:
         first = block[0]
+
+        if mode == "lyrics":
+            sec = sections[-1]
+            stop = len(block)
+            for i, line in enumerate(block):
+                if line.strip() == "!end":
+                    stop = i
+                    break
+            _add_lyric_lines(sec, block[:stop])
+            if stop < len(block):
+                mode = "article"
+                rest = [line for line in block[stop + 1:] if line.strip()]
+                if rest:
+                    sections.append({"kind": "para", "text": " ".join(rest)})
+            continue
 
         if mode == "sources":
             sec = sections[-1]
@@ -151,6 +186,21 @@ def parse_post(text: str, slug: str):
             title = "공식 출처" if "출처" in first else "참고 자료"
             sections.append({"kind": "sources", "title": title, "items": []})
             mode = "sources"
+            continue
+
+        am = AUDIO_RE.match(first)
+        if am:
+            sections.append(
+                {"kind": "audio", "name": am.group(1), "title": (am.group(2) or "").strip()}
+            )
+            mode = "article"
+            continue
+
+        if first.strip() == "!lyrics":
+            sections.append({"kind": "lyrics", "verses": []})
+            mode = "lyrics"
+            if len(block) > 1:
+                _add_lyric_lines(sections[-1], block[1:])
             continue
 
         im = IMG_RE.match(first)
@@ -334,6 +384,39 @@ def render_article(slug: str, lead_paras, sections) -> str:
   </picture>
 </figure>""")
 
+        elif k == "audio":
+            src = f"/assets/audio/{sec['name']}"
+            out.append('<figure class="audio-player">')
+            out.append('  <div class="audio-head">')
+            out.append('    <span class="audio-note" aria-hidden="true">♪</span>')
+            out.append("    <div>")
+            if sec["title"]:
+                out.append(f'      <p class="audio-title">{esc(sec["title"])}</p>')
+            out.append('      <p class="audio-sub">지니가 만든 노래 · 바로 재생</p>')
+            out.append("    </div>")
+            out.append("  </div>")
+            out.append(
+                f'  <audio controls preload="metadata">'
+                f'<source src="{src}" type="audio/mpeg">'
+                f'브라우저가 오디오를 지원하지 않습니다. <a href="{src}">MP3로 듣기</a></audio>'
+            )
+            out.append("</figure>")
+
+        elif k == "lyrics":
+            out.append('<section class="lyrics">')
+            out.append('<h2 class="plain"><span class="cut-title">가사</span></h2>')
+            out.append('<div class="lyrics-body">')
+            for v in sec["verses"]:
+                out.append('<div class="lyric-verse">')
+                if v["label"]:
+                    out.append(f'<p class="lyric-label">{esc(v["label"])}</p>')
+                for para in v["paragraphs"]:
+                    out.append(
+                        '<p class="lyric-lines">' + "<br>".join(esc(line) for line in para) + "</p>"
+                    )
+                out.append("</div>")
+            out.append("</div></section>")
+
         elif k == "h2":
             out.append(f'<h2 class="plain"><span class="cut-title">{esc(sec["text"])}</span></h2>')
 
@@ -425,9 +508,23 @@ def load_posts():
         meta["hero"] = f"/assets/images/{folder.name}/{hero_name}-1536.webp"
         meta["hero_small"] = f"/assets/images/{folder.name}/{hero_name}-900.webp"
         meta["og_image"] = meta.get("og_image") or f"/assets/images/{folder.name}/og-cover.jpg"
-        meta["hero_w"], meta["hero_h"] = image_size(folder.name, hero_name)
-        meta["hero_small_w"] = int(round(meta["hero_w"] * 900 / 1536))
-        meta["hero_small_h"] = int(round(meta["hero_h"] * 900 / 1536))
+        if (ROOT / "assets" / "images" / folder.name / f"{hero_name}-1536.webp").exists():
+            meta["hero"] = f"/assets/images/{folder.name}/{hero_name}-1536.webp"
+            meta["hero_small"] = f"/assets/images/{folder.name}/{hero_name}-900.webp"
+            meta["hero_w"], meta["hero_h"] = image_size(folder.name, hero_name)
+            meta["hero_small_w"] = int(round(meta["hero_w"] * 900 / 1536))
+            meta["hero_small_h"] = int(round(meta["hero_h"] * 900 / 1536))
+        else:
+            # 대표 이미지가 없는 글(예: 노래)은 카드에서 색 카드로 대신한다.
+            meta["hero"] = None
+            meta["hero_small"] = None
+            meta["hero_w"] = meta["hero_h"] = meta["hero_small_w"] = meta["hero_small_h"] = 0
+        meta["audio"] = next(
+            (f"/assets/audio/{s['name']}" for s in sections if s["kind"] == "audio"), None
+        )
+        if meta["audio"]:
+            audio_file = ROOT / meta["audio"].lstrip("/")
+            meta["audio_size"] = audio_file.stat().st_size if audio_file.exists() else 0
         meta["url"] = f"/posts/{folder.name}/"
         meta["abs_url"] = CONFIG["base_url"] + meta["url"]
         posts.append(meta)
@@ -462,6 +559,24 @@ def main():
         sys.exit("posts/ 에 글이 없습니다.")
 
     latest = posts[0]
+
+    counts = {}
+    for p in posts:
+        counts[p["category"]] = counts.get(p["category"], 0) + 1
+    preferred = ["부동산 정책·세금", "노래"]
+    categories = [c for c in preferred if counts.get(c)]
+    categories += [c for c in counts if c not in categories]
+
+    # 홈 히어로는 계속 부동산 브리핑이 맡는다.
+    estate_posts = [p for p in posts if p["category"] == "부동산 정책·세금"]
+    hero_post = estate_posts[0] if estate_posts else latest
+    estate_rest = [p for p in estate_posts if p is not hero_post]
+    music_posts = [p for p in posts if p["category"] == "노래" and p is not hero_post]
+    other_posts = [
+        p
+        for p in posts
+        if p is not hero_post and p["category"] not in ("부동산 정책·세금", "노래")
+    ]
 
     # 1) 글 페이지
     for i, p in enumerate(posts):
@@ -510,12 +625,16 @@ def main():
         description="매주 금요일 정리하는 부동산 정책·세금 1분 브리핑. 서울 집값·전세 시세, 공급 대책, 종부세, 대출 규제를 5컷 만화와 함께 읽습니다.",
         canonical=CONFIG["base_url"] + "/",
         og_type="website",
-        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_image=CONFIG["base_url"] + hero_post["og_image"],
         og_w=1200,
         og_h=900,
         nav="home",
         posts=posts,
         latest=latest,
+        hero_post=hero_post,
+        estate_rest=estate_rest,
+        music_posts=music_posts,
+        other_posts=other_posts,
         jsonld=json.dumps(
             {
                 "@context": "https://schema.org",
@@ -535,8 +654,8 @@ def main():
 
     # 3) 글 목록
     html_out = env.get_template("posts.html").render(
-        page_title=f"부동산 브리핑 전체 글 · {CONFIG['site_name']}",
-        description="쿤의 라이프로그에 올라온 부동산 정책·세금 주간 브리핑을 날짜순으로 모았습니다.",
+        page_title=f"전체 글 · {CONFIG['site_name']}",
+        description="쿤의 라이프로그에 올라온 부동산 정책·세금 주간 브리핑과 노래를 카테고리별로 모았습니다.",
         canonical=CONFIG["base_url"] + "/posts/",
         og_type="website",
         og_image=CONFIG["base_url"] + latest["og_image"],
@@ -544,6 +663,8 @@ def main():
         og_h=900,
         nav="posts",
         posts=posts,
+        categories=categories,
+        counts=counts,
     )
     write("posts/index.html", html_out)
 
@@ -553,7 +674,7 @@ def main():
         description="쿤의 라이프로그는 부동산 정책과 세금을 매주 정리해 남기는 기록입니다.",
         canonical=CONFIG["base_url"] + "/about/",
         og_type="website",
-        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_image=CONFIG["base_url"] + hero_post["og_image"],
         og_w=1200,
         og_h=900,
         nav="about",
@@ -567,7 +688,7 @@ def main():
         description="요청한 페이지가 없습니다.",
         canonical=CONFIG["base_url"] + "/404.html",
         og_type="website",
-        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_image=CONFIG["base_url"] + hero_post["og_image"],
         og_w=1200,
         og_h=900,
         nav="",
@@ -576,7 +697,7 @@ def main():
 
     # 6) sitemap / rss / robots / .nojekyll
     urls = [
-        (CONFIG["base_url"] + "/", latest["dt"] if latest else None, "1.0", "weekly"),
+        (CONFIG["base_url"] + "/", hero_post["dt"] if hero_post else None, "1.0", "weekly"),
         (CONFIG["base_url"] + "/posts/", latest["dt"] if latest else None, "0.8", "weekly"),
         (CONFIG["base_url"] + "/about/", None, "0.5", "yearly"),
     ]
@@ -618,6 +739,12 @@ def main():
             f"    <pubDate>{rfc822(p['dt'])}</pubDate>",
             f"    <category>{esc(p['category'])}</category>",
             f"    <description>{esc(p['description'])}</description>",
+        ]
+        if p.get("audio"):
+            rss.append(
+                f'    <enclosure url="{CONFIG["base_url"]}{p["audio"]}" type="audio/mpeg" length="{p["audio_size"]}"/>'
+            )
+        rss += [
             "  </item>",
         ]
     rss += ["</channel>", "</rss>"]
