@@ -321,7 +321,8 @@ a:hover { color: var(--accent); }
 .post-list {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 54rem;
   display: grid;
   gap: 1.1rem;
 }
