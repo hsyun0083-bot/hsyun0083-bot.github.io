@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="쿤의 라이프로그">
+  <rect width="64" height="64" rx="16" fill="#17375e"/>
+  <path d="M14 31.5 32 16l18 15.5" fill="none" stroke="#fdfcf9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.5 30.5V47h25V30.5" fill="none" stroke="#fdfcf9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 47v-8.5h9V47" fill="none" stroke="#e2b473" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

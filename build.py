@@ -1,0 +1,527 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+쿤의 라이프로그 — 정적 블로그 빌드 스크립트
+=============================================
+
+새 글 추가 방법
+---------------
+1. `posts/<YYYY-MM-DD>/` 폴더를 만든다.
+2. 그 안에 `content.txt` (본문) 와 `meta.json` (제목·요약·태그 등) 을 둔다.
+3. 웹툰 컷 이미지를 `assets/images/<YYYY-MM-DD>/cut-01.webp` … 로 넣는다.
+4. `python3 build.py` 를 실행한다.
+
+생성물: index.html, posts/index.html, posts/<slug>/index.html, about/index.html,
+404.html, sitemap.xml, rss.xml, robots.txt, .nojekyll
+
+본문 표기 규칙 (content.txt)
+---------------------------
+- 첫 문단들            → 도입부(리드)
+- `[1컷] 제목`          → 소제목 + 해당 번호 컷 이미지
+- `쿠니: "..."` `지니: "..."` → 대화 말풍선
+- `· 항목`              → 목록
+- `[한눈에 보는 요약]`   → 요약 박스
+- `[공식 출처]`         → 출처 목록 (`· 이름` 다음 줄에 URL)
+- `*...`                → 맨 아래 유의 문구
+"""
+
+import json
+import html
+import re
+import shutil
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent
+KST = timezone(timedelta(hours=9))
+
+CONFIG = {
+    "site_name": "쿤의 라이프로그",
+    "tagline": "공인중개사 쿤의 주간 부동산 정책·세금 브리핑",
+    "base_url": "https://hsyun0083-bot.github.io",
+    "author": "쿤",
+    "author_desc": "공인중개사(2025년 취득). 부동산 정책·세금 공부를 기록합니다.",
+    "naver_blog": "https://blog.naver.com/coon0083",
+    "lang": "ko",
+    # 네이버 서치어드바이저에서 받은 인증 코드를 넣으면 <meta> 가 자동 삽입됩니다.
+    "naver_site_verification": "",
+    "google_site_verification": "",
+}
+
+IMAGE_WIDTHS = [1536, 900]
+
+
+# --------------------------------------------------------------------------
+# 본문 파싱
+# --------------------------------------------------------------------------
+def read_blocks(text: str):
+    blocks, cur = [], []
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            if cur:
+                blocks.append(cur)
+                cur = []
+            continue
+        cur.append(line.strip())
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+CUT_RE = re.compile(r"^\[(\d)컷\]\s*(.+)$")
+SPEAKER_RE = re.compile(r"^(쿠니|지니)\s*:\s*(.+)$")
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=False)
+
+
+def rich(s: str) -> str:
+    """이스케이프 + 맨 뒤 유의문구의 법령명 강조."""
+    return esc(s)
+
+
+def parse_post(text: str, slug: str):
+    blocks = read_blocks(text)
+    sections = []
+    lead_paras = []
+    mode = "lead"
+
+    for block in blocks:
+        first = block[0]
+
+        m = CUT_RE.match(first)
+        if m:
+            sections.append(
+                {
+                    "kind": "cut",
+                    "num": int(m.group(1)),
+                    "title": m.group(2).strip(),
+                    "dialogue": [],
+                    "bullets": [],
+                }
+            )
+            mode = "cut"
+            continue
+
+        if first.startswith("[") and "요약" in first:
+            sections.append({"kind": "summary", "title": "한눈에 보는 요약", "bullets": []})
+            mode = "summary"
+            continue
+
+        if first.startswith("[") and "출처" in first:
+            sections.append({"kind": "sources", "title": "공식 출처", "items": []})
+            mode = "sources"
+            continue
+
+        if mode == "lead":
+            lead_paras.append(" ".join(block))
+
+        elif mode == "cut":
+            sec = sections[-1]
+            spoke = False
+            for line in block:
+                sm = SPEAKER_RE.match(line)
+                if sm:
+                    sec["dialogue"].append({"who": sm.group(1), "line": sm.group(2).strip()})
+                    spoke = True
+                elif line.startswith("·"):
+                    sec["bullets"].append(line.lstrip("·").strip())
+                elif line.startswith("*"):
+                    sections.append({"kind": "disclaimer", "text": line.lstrip("*").strip()})
+                else:
+                    if spoke:
+                        sec["dialogue"][-1]["line"] += " " + line
+                    elif sec["bullets"]:
+                        sec["bullets"][-1] += " " + line
+            if any(s["kind"] == "disclaimer" for s in sections[-2:]):
+                mode = "done"
+
+        elif mode == "summary":
+            sec = sections[-1]
+            for line in block:
+                if line.startswith("·"):
+                    item = line.lstrip("·").strip()
+                    mm = re.match(r"^([^:]{1,14}):\s*(.+)$", item)
+                    if mm:
+                        sec["bullets"].append({"label": mm.group(1).strip(), "text": mm.group(2).strip()})
+                    else:
+                        sec["bullets"].append({"label": "", "text": item})
+                elif line.startswith("*"):
+                    sections.append({"kind": "disclaimer", "text": line.lstrip("*").strip()})
+                    mode = "done"
+
+        elif mode == "sources":
+            sec = sections[-1]
+            pending = None
+            for line in block:
+                if line.startswith("http"):
+                    if pending is not None:
+                        sec["items"].append({"name": pending, "url": line})
+                        pending = None
+                elif line.startswith("·"):
+                    if pending is not None:
+                        sec["items"].append({"name": pending, "url": ""})
+                    pending = line.lstrip("·").strip()
+                elif line.startswith("*"):
+                    if pending is not None:
+                        sec["items"].append({"name": pending, "url": ""})
+                        pending = None
+                    sections.append({"kind": "disclaimer", "text": line.lstrip("*").strip()})
+                    mode = "done"
+            if pending is not None:
+                sec["items"].append({"name": pending, "url": ""})
+
+        elif mode == "done":
+            if "disclaimer" in [s["kind"] for s in sections[-1:]]:
+                sections[-1]["text"] += " " + " ".join(block)
+
+    if not any(s["kind"] == "disclaimer" for s in sections):
+        pass
+
+    return lead_paras, sections
+
+
+def img_src(slug: str, num: int, width: int) -> str:
+    return f"/assets/images/{slug}/cut-0{num}-{width}.webp"
+
+
+def img_size(slug: str, num: int):
+    """웹툰 컷의 실제 픽셀 크기 (없으면 4:3 기본값)."""
+    from PIL import Image
+    path = ROOT / "assets" / "images" / slug / f"cut-0{num}-1536.webp"
+    try:
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return (1536, 1152)
+
+
+def render_article(slug: str, lead_paras, sections) -> str:
+    out = []
+    if lead_paras:
+        out.append('<div class="lead">')
+        for p in lead_paras:
+            cls = "note" if p.startswith("※") else ""
+            out.append(f'<p class="{cls}">{rich(p)}</p>' if cls else f"<p>{rich(p)}</p>")
+        out.append("</div>")
+
+    for sec in sections:
+        k = sec["kind"]
+
+        if k == "cut":
+            n = sec["num"]
+            iw, ih = img_size(slug, n)
+            out.append(f"""
+<figure class="cut" id="cut-{n}">
+  <picture>
+    <source media="(max-width: 640px)" srcset="{img_src(slug, n, 900)} 900w, {img_src(slug, n, 1536)} 1536w" sizes="100vw">
+    <img src="{img_src(slug, n, 1536)}" width="{iw}" height="{ih}" loading="lazy" decoding="async"
+         alt="{n}컷 웹툰: {esc(sec['title'])}">
+  </picture>
+</figure>""")
+            out.append(
+                f'<h2 id="sec-{n}"><span class="cut-label">{n}컷</span>'
+                f'<span class="cut-title">{esc(sec["title"])}</span></h2>'
+            )
+            if sec["dialogue"]:
+                out.append('<div class="chat">')
+                for d in sec["dialogue"]:
+                    who = d["who"]
+                    cls = "kun" if who == "쿠니" else "jini"
+                    out.append(
+                        f'<div class="bubble {cls}"><span class="who">{who}</span>'
+                        f'<p>{rich(d["line"])}</p></div>'
+                    )
+                out.append("</div>")
+            if sec["bullets"]:
+                out.append("<ul class=\"points\">")
+                for b in sec["bullets"]:
+                    out.append(f"<li>{rich(b)}</li>")
+                out.append("</ul>")
+
+        elif k == "summary":
+            out.append('<section class="summary-box">')
+            out.append('<h2 id="summary"><span class="cut-label">요약</span><span class="cut-title">한눈에 보는 요약</span></h2>')
+            out.append('<dl>')
+            for b in sec["bullets"]:
+                if b["label"]:
+                    out.append(f'<dt>{rich(b["label"])}</dt><dd>{rich(b["text"])}</dd>')
+                else:
+                    out.append(f"<dd>{rich(b['text'])}</dd>")
+            out.append("</dl></section>")
+
+        elif k == "sources":
+            out.append('<section class="sources">')
+            out.append('<h2 id="sources"><span class="cut-label">출처</span><span class="cut-title">공식 출처</span></h2>')
+            out.append('<ul>')
+            for it in sec["items"]:
+                name = esc(it["name"])
+                if it["url"]:
+                    out.append(f'<li>{name}<a href="{html.escape(it["url"])}" target="_blank" rel="noopener noreferrer">{html.escape(it["url"])}</a></li>')
+                else:
+                    out.append(f"<li>{name}</li>")
+            out.append("</ul></section>")
+
+        elif k == "disclaimer":
+            text = esc(sec["text"])
+            text = text.replace("국세기본법 제47조의4", "<strong>국세기본법 제47조의4</strong>")
+            out.append(f'<p class="disclaimer">{text}</p>')
+
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------
+# 메타데이터
+# --------------------------------------------------------------------------
+def load_posts():
+    posts = []
+    for meta_path in sorted(ROOT.glob("posts/*/meta.json")):
+        folder = meta_path.parent
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        content = (folder / "content.txt").read_text(encoding="utf-8")
+        lead, sections = parse_post(content, folder.name)
+        meta.setdefault("slug", folder.name)
+        meta.setdefault("tags", [])
+        meta.setdefault("draft", False)
+        meta["lead_text"] = " ".join(lead)
+        meta["body"] = render_article(folder.name, lead, sections)
+        meta["toc"] = [
+            {"id": f"sec-{s['num']}", "label": f"{s['num']}컷", "title": s["title"]}
+            for s in sections
+            if s["kind"] == "cut"
+        ]
+        d = datetime.strptime(meta["date"], "%Y-%m-%d").replace(tzinfo=KST)
+        meta["dt"] = d
+        meta["date_ko"] = f"{d.year}년 {d.month}월 {d.day}일"
+        meta["weekday_ko"] = "월화수목금토일"[d.weekday()]
+        meta["hero"] = f"/assets/images/{folder.name}/cut-01-1536.webp"
+        meta["hero_small"] = f"/assets/images/{folder.name}/cut-01-900.webp"
+        meta["og_image"] = f"/assets/images/{folder.name}/og-cover.jpg"
+        try:
+            from PIL import Image
+            with Image.open(ROOT / "assets" / "images" / folder.name / "cut-01-1536.webp") as im:
+                meta["hero_w"], meta["hero_h"] = im.size
+        except Exception:
+            meta["hero_w"], meta["hero_h"] = 1536, 1152
+        meta["url"] = f"/posts/{folder.name}/"
+        meta["abs_url"] = CONFIG["base_url"] + meta["url"]
+        posts.append(meta)
+    posts = [p for p in posts if not p["draft"]]
+    posts.sort(key=lambda p: p["dt"], reverse=True)
+    return posts
+
+
+def setup_env():
+    env = Environment(
+        loader=FileSystemLoader(str(ROOT / "templates")),
+        autoescape=select_autoescape(["html"]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    env.globals["C"] = CONFIG
+    env.globals["now"] = datetime.now(KST)
+    return env
+
+
+def write(rel: str, text: str):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"  · {rel}")
+
+
+def main():
+    env = setup_env()
+    posts = load_posts()
+    if not posts:
+        sys.exit("posts/ 에 글이 없습니다.")
+
+    latest = posts[0]
+
+    # 1) 글 페이지
+    for i, p in enumerate(posts):
+        newer = posts[i - 1] if i > 0 else None
+        older = posts[i + 1] if i + 1 < len(posts) else None
+        html_out = env.get_template("post.html").render(
+            page_title=f"{p['title']} | {p['subtitle']} · {CONFIG['site_name']}" if p.get("subtitle") else f"{p['title']} · {CONFIG['site_name']}",
+            description=p["description"],
+            canonical=p["abs_url"],
+            og_type="article",
+            og_image=CONFIG["base_url"] + p["og_image"],
+            og_w=1200,
+            og_h=900,
+            published=p["dt"].isoformat(),
+            modified=p["dt"].isoformat(),
+            nav="posts",
+            post=p,
+            newer=newer,
+            older=older,
+            tags=p["tags"],
+            jsonld=json.dumps(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    "headline": p["title"],
+                    "description": p["description"],
+                    "datePublished": p["dt"].isoformat(),
+                    "dateModified": p["dt"].isoformat(),
+                    "inLanguage": "ko",
+                    "image": CONFIG["base_url"] + p["og_image"],
+                    "author": {"@type": "Person", "name": CONFIG["author"], "jobTitle": "공인중개사"},
+                    "publisher": {"@type": "Organization", "name": CONFIG["site_name"]},
+                    "mainEntityOfPage": {"@type": "WebPage", "@id": p["abs_url"]},
+                    "keywords": ", ".join(p["tags"]),
+                    "articleSection": p["category"],
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+        )
+        write(f"posts/{p['slug']}/index.html", html_out)
+
+    # 2) 메인
+    html_out = env.get_template("index.html").render(
+        page_title=f"{CONFIG['site_name']} — {CONFIG['tagline']}",
+        description="공인중개사 쿤이 매주 금요일 정리하는 부동산 정책·세금 1분 브리핑. 서울 집값·전세 시세, 공급 대책, 종부세, 대출 규제를 5컷 만화와 함께 읽습니다.",
+        canonical=CONFIG["base_url"] + "/",
+        og_type="website",
+        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_w=1200,
+        og_h=900,
+        nav="home",
+        posts=posts,
+        latest=latest,
+        jsonld=json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "Blog",
+                "name": CONFIG["site_name"],
+                "description": CONFIG["tagline"],
+                "url": CONFIG["base_url"] + "/",
+                "inLanguage": "ko",
+                "author": {"@type": "Person", "name": CONFIG["author"]},
+                "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["abs_url"], "datePublished": p["dt"].isoformat()} for p in posts[:10]],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+    )
+    write("index.html", html_out)
+
+    # 3) 글 목록
+    html_out = env.get_template("posts.html").render(
+        page_title=f"부동산 브리핑 전체 글 · {CONFIG['site_name']}",
+        description="쿤의 라이프로그에 올라온 부동산 정책·세금 주간 브리핑을 날짜순으로 모았습니다.",
+        canonical=CONFIG["base_url"] + "/posts/",
+        og_type="website",
+        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_w=1200,
+        og_h=900,
+        nav="posts",
+        posts=posts,
+    )
+    write("posts/index.html", html_out)
+
+    # 4) 소개
+    html_out = env.get_template("about.html").render(
+        page_title=f"소개 · {CONFIG['site_name']}",
+        description="쿤의 라이프로그는 공인중개사 쿤이 부동산 정책과 세금을 매주 정리해 남기는 기록입니다.",
+        canonical=CONFIG["base_url"] + "/about/",
+        og_type="website",
+        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_w=1200,
+        og_h=900,
+        nav="about",
+        posts=posts,
+    )
+    write("about/index.html", html_out)
+
+    # 5) 404
+    html_out = env.get_template("404.html").render(
+        page_title=f"페이지를 찾을 수 없습니다 · {CONFIG['site_name']}",
+        description="요청한 페이지가 없습니다.",
+        canonical=CONFIG["base_url"] + "/404.html",
+        og_type="website",
+        og_image=CONFIG["base_url"] + latest["og_image"],
+        og_w=1200,
+        og_h=900,
+        nav="",
+    )
+    write("404.html", html_out)
+
+    # 6) sitemap / rss / robots / .nojekyll
+    urls = [
+        (CONFIG["base_url"] + "/", latest["dt"] if latest else None, "1.0", "weekly"),
+        (CONFIG["base_url"] + "/posts/", latest["dt"] if latest else None, "0.8", "weekly"),
+        (CONFIG["base_url"] + "/about/", None, "0.5", "yearly"),
+    ]
+    for p in posts:
+        urls.append((p["abs_url"], p["dt"], "0.9", "monthly"))
+
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, dt, prio, freq in urls:
+        sm.append("  <url>")
+        sm.append(f"    <loc>{loc}</loc>")
+        if dt:
+            sm.append(f"    <lastmod>{dt.strftime('%Y-%m-%d')}</lastmod>")
+        sm.append(f"    <changefreq>{freq}</changefreq>")
+        sm.append(f"    <priority>{prio}</priority>")
+        sm.append("  </url>")
+    sm.append("</urlset>")
+    write("sitemap.xml", "\n".join(sm) + "\n")
+
+    def rfc822(dt):
+        return dt.astimezone(timezone(timedelta(hours=9))).strftime("%a, %d %b %Y %H:%M:%S +0900")
+
+    rss = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+        "<channel>",
+        f"  <title>{esc(CONFIG['site_name'])}</title>",
+        f"  <link>{CONFIG['base_url']}/</link>",
+        f"  <description>{esc(CONFIG['tagline'])}</description>",
+        "  <language>ko</language>",
+        f"  <lastBuildDate>{rfc822(latest['dt'] if latest else datetime.now(KST))}</lastBuildDate>",
+        f'  <atom:link href="{CONFIG["base_url"]}/rss.xml" rel="self" type="application/rss+xml"/>',
+    ]
+    for p in posts:
+        rss += [
+            "  <item>",
+            f"    <title>{esc(p['title'])}</title>",
+            f"    <link>{p['abs_url']}</link>",
+            f'    <guid isPermaLink="true">{p["abs_url"]}</guid>',
+            f"    <pubDate>{rfc822(p['dt'])}</pubDate>",
+            f"    <category>{esc(p['category'])}</category>",
+            f"    <description>{esc(p['description'])}</description>",
+            "  </item>",
+        ]
+    rss += ["</channel>", "</rss>"]
+    write("rss.xml", "\n".join(rss) + "\n")
+
+    robots = f"""User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: {CONFIG['base_url']}/sitemap.xml
+"""
+    write("robots.txt", robots)
+
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    print("  · .nojekyll")
+
+    if (ROOT / "static").exists():
+        print("결과: https://hsyun0083-bot.github.io/ (글 %d개)" % len(posts))
+
+
+if __name__ == "__main__":
+    main()

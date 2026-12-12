@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap-narrow">
+    <h1>부동산 브리핑 전체 글</h1>
+    <p class="page-lead">매주 금요일 올라오는 부동산 정책·세금 브리핑을 날짜순으로 모았습니다. 최신 글이 맨 위에 있습니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ul class="post-list">
+      {% for p in posts %}
+      <li>
+        <a class="post-card" href="{{ p.url }}">
+          <img src="{{ p.hero_small }}" width="900" height="675" alt="" loading="lazy" decoding="async">
+          <div class="post-card-text">
+            <p class="post-card-meta"><span class="chip small">{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date_ko }}</time></p>
+            <h2>{{ p.title }}</h2>
+            {% if p.subtitle %}<p class="post-card-sub">{{ p.subtitle }}</p>{% endif %}
+            <p>{{ p.description }}</p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

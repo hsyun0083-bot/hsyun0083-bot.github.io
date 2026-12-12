@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="post">
+  <header class="post-head">
+    <div class="wrap-narrow">
+      <p class="kicker">
+        <span class="chip">{{ post.category }}</span>
+        <time datetime="{{ post.date }}">{{ post.date_ko }} {{ post.weekday_ko }}요일</time>
+      </p>
+      <h1>{{ post.title }}</h1>
+      {% if post.subtitle %}<p class="post-subtitle">{{ post.subtitle }}</p>{% endif %}
+      <p class="byline">{{ C.author }} · {{ C.author_desc }}</p>
+    </div>
+  </header>
+
+  {% if post.toc %}
+  <nav class="toc" aria-label="이 글의 목차">
+    <div class="wrap-narrow">
+      <p class="toc-label">이 글의 다섯 컷</p>
+      <ol>
+        {% for t in post.toc %}
+        <li><a href="#{{ t.id }}"><span class="toc-num">{{ t.label }}</span>{{ t.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </nav>
+  {% endif %}
+
+  <div class="article-body">
+    {{ post.body|safe }}
+  </div>
+
+  {% if post.tags %}
+  <div class="post-tags">
+    <div class="wrap-narrow">
+      <h2 class="small-head">태그</h2>
+      <ul>
+        {% for t in post.tags %}<li>#{{ t }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+
+  <nav class="post-nav" aria-label="다른 글">
+    <div class="wrap-narrow post-nav-inner">
+      {% if newer %}
+      <a class="nav-card" href="{{ newer.url }}">
+        <span class="nav-dir">다음 글</span>
+        <strong>{{ newer.title }}</strong>
+        <small>{{ newer.date_ko }}</small>
+      </a>
+      {% endif %}
+      {% if older %}
+      <a class="nav-card" href="{{ older.url }}">
+        <span class="nav-dir">이전 글</span>
+        <strong>{{ older.title }}</strong>
+        <small>{{ older.date_ko }}</small>
+      </a>
+      {% endif %}
+      <a class="nav-card all" href="/posts/">
+        <span class="nav-dir">목록</span>
+        <strong>부동산 브리핑 전체 글</strong>
+        <small>날짜순으로 보기</small>
+      </a>
+    </div>
+  </nav>
+</article>
+{% endblock %}

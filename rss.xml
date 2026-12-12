@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>쿤의 라이프로그</title>
+  <link>https://hsyun0083-bot.github.io/</link>
+  <description>공인중개사 쿤의 주간 부동산 정책·세금 브리핑</description>
+  <language>ko</language>
+  <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <atom:link href="https://hsyun0083-bot.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>집값은 두 주째 내리고, 전세는 96주째 올랐다</title>
+    <link>https://hsyun0083-bot.github.io/posts/2026-12-11/</link>
+    <guid isPermaLink="true">https://hsyun0083-bot.github.io/posts/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 +0900</pubDate>
+    <category>부동산 정책·세금</category>
+    <description>서울 아파트 매매가 2주 연속 하락(-0.05%, 낙폭 5배), 전세는 96주 연속 상승(+0.10%). 정부 공급 대책과 전월세 대책 예고, 종부세 12월 15일 납부·분납·유예 일정, 내년 주담대 위험가중치 강화까지 5컷 만화로 1분 정리.</description>
+  </item>
+</channel>
+</rss>
