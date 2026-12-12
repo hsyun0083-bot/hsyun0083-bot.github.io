@@ -47,7 +47,7 @@ CONFIG = {
     "naver_blog": "https://blog.naver.com/coon0083",
     "lang": "ko",
     # 네이버 서치어드바이저에서 받은 인증 코드를 넣으면 <meta> 가 자동 삽입됩니다.
-    "naver_site_verification": "",
+    "naver_site_verification": "12b4abeb760be8107d1d12aa917a213842186af6",
     "google_site_verification": "",
 }
 
