@@ -78,6 +78,7 @@ IMG_RE = re.compile(r"^!img\s+(\S+)(?:\s*\|\s*(.+))?$")
 H2_RE = re.compile(r"^##\s+(.+)$")
 H3_RE = re.compile(r"^###\s+(.+)$")
 DATE_LINE_RE = re.compile(r"^작성일\s*:")
+NUM_RE = re.compile(r"^\d+\.\s*(.+)$")
 
 
 def esc(s: str) -> str:
@@ -238,6 +239,10 @@ def parse_post(text: str, slug: str):
                     sections[-1]["items"].extend(items)
                 else:
                     sections.append({"kind": "points", "items": items})
+            elif all(NUM_RE.match(line) for line in block):
+                sections.append(
+                    {"kind": "olist", "items": [NUM_RE.match(line).group(1).strip() for line in block]}
+                )
             elif first.startswith("*"):
                 sections.append({"kind": "disclaimer", "text": " ".join(block).lstrip("*").strip()})
                 mode = "done"
@@ -341,6 +346,12 @@ def render_article(slug: str, lead_paras, sections) -> str:
             for b in sec["items"]:
                 out.append(f"<li>{rich(b)}</li>")
             out.append("</ul>")
+
+        elif k == "olist":
+            out.append('<ol class="steps">')
+            for b in sec["items"]:
+                out.append(f"<li>{rich(b)}</li>")
+            out.append("</ol>")
 
         elif k == "para":
             out.append(f'<p>{rich(sec["text"])}</p>')

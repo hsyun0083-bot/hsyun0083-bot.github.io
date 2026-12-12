@@ -448,6 +448,7 @@ a:hover { color: var(--accent); }
 
 .article-body > p,
 .article-body > ul,
+.article-body > ol,
 .article-body > h2,
 .article-body > .lead,
 .article-body > .chat,
@@ -601,6 +602,21 @@ ul.points li::before {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
+}
+
+ol.steps {
+  padding-left: 1.5rem;
+  margin: 0 auto 1.4rem;
+}
+ol.steps li {
+  margin-bottom: .8rem;
+  font-size: 1.03rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+ol.steps li::marker {
+  color: var(--accent);
+  font-weight: 800;
 }
 
 /* 요약 박스 */
