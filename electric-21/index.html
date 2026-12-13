@@ -2904,7 +2904,7 @@
 
       const rec = pastRec(q.id);
       if (rec) {
-        pastReveal(rec.s, !!rec.ok);
+        pastReveal(rec.s, !!rec.ok, true);
         document.getElementById('pastTries').textContent = rec.t + '회 · ' + (rec.ok ? '정답' : '오답');
       }
 
@@ -2923,7 +2923,7 @@
         pastDraw(document.getElementById('pastACanvas'));
       });
     }
-    function pastReveal(sel, ok) {
+    function pastReveal(sel, ok, offerRetry) {
       const q = pastSession.list[pastSession.pos];
       if (!q) return;
       [].slice.call(document.querySelectorAll('#pastOptions [data-pans]')).forEach(b => {
@@ -2936,12 +2936,28 @@
         (ok ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-orange-50 text-orange-800 border-orange-200');
       box.innerHTML = '<span class="text-sm font-extrabold">' + (ok ? '정답' : '오답') + '</span>' +
         '<span>정답은 ' + PAST_CIRC[q.ans - 1] + '</span>' +
-        (ok ? '<span class="font-medium opacity-70">해설로 마무리하세요</span>' : '<span class="font-medium opacity-70">내가 고른 답 ' + PAST_CIRC[sel - 1] + '</span>');
+        (ok ? '<span class="font-medium opacity-70">해설로 마무리하세요</span>' : '<span class="font-medium opacity-70">내가 고른 답 ' + PAST_CIRC[sel - 1] + '</span>') +
+        (offerRetry ? '<button type="button" class="past-retry ml-auto px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-50">다시 풀기</button>' : '');
+      const retryBtn = box.querySelector('.past-retry');
+      if (retryBtn) retryBtn.addEventListener('click', retryPast);
       const exp = document.getElementById('pastExpWrap');
       exp.classList.remove('hidden');
       document.getElementById('pastExpToggle').textContent = '접기';
       pastSession.answered = true;
       requestAnimationFrame(() => pastDraw(document.getElementById('pastACanvas')));
+    }
+    function retryPast() {
+      const q = pastSession.list[pastSession.pos];
+      if (!q) return;
+      pastSession.answered = false;
+      [].slice.call(document.querySelectorAll('#pastOptions [data-pans]')).forEach(b => { b.disabled = false; b.className = 'past-ans'; });
+      const box = document.getElementById('pastResult');
+      box.className = 'hidden';
+      box.innerHTML = '';
+      document.getElementById('pastExpWrap').classList.add('hidden');
+      document.getElementById('pastExpToggle').textContent = '접기';
+      document.getElementById('pastTries').textContent = '다시 풀기';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function answerPast(v) {
       const q = pastSession.list[pastSession.pos];
