@@ -699,6 +699,19 @@ def main():
     )
     write("about/index.html", html_out)
 
+    # 4-1) 방명록 (/guestbook/)
+    html_out = env.get_template("guestbook.html").render(
+        page_title=f"방명록 · {CONFIG['site_name']}",
+        description="쿤의 라이프로그 방명록. 부동산 이야기든 짧은 인사든 편하게 한 줄 남겨 주세요.",
+        canonical=CONFIG["base_url"] + "/guestbook/",
+        og_type="website",
+        og_image=CONFIG["base_url"] + hero_post["og_image"],
+        og_w=1200,
+        og_h=900,
+        nav="guestbook",
+    )
+    write("guestbook/index.html", html_out)
+
     # 5) 404
     html_out = env.get_template("404.html").render(
         page_title=f"페이지를 찾을 수 없습니다 · {CONFIG['site_name']}",
@@ -723,6 +736,7 @@ def main():
             "weekly",
         ),
         (CONFIG["base_url"] + "/about/", None, "0.5", "yearly"),
+        (CONFIG["base_url"] + "/guestbook/", None, "0.5", "weekly"),
     ]
     for p in posts:
         urls.append((p["abs_url"], p["dt"], "0.9", "monthly"))

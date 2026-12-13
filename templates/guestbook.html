@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap-narrow">
+    <h1>방명록</h1>
+    <p class="page-lead">다녀가신 흔적, 한 줄이면 충분합니다. 부동산 이야기든 그냥 인사든 편하게 남겨 주세요.</p>
+  </div>
+</section>
+
+<section class="gb-section">
+  <div class="wrap-narrow">
+
+    <form class="gb-form" id="gb-form" novalidate>
+      <p class="gb-form-title">한마디 남기기</p>
+
+      <div class="gb-field">
+        <label for="gb-nick">닉네임 <span class="gb-hint">비우면 '익명'</span></label>
+        <input id="gb-nick" name="nickname" type="text" maxlength="20" placeholder="예: 온수동 직장인" autocomplete="nickname">
+      </div>
+
+      <div class="gb-field">
+        <label for="gb-msg">남길 말</label>
+        <textarea id="gb-msg" name="message" rows="4" maxlength="500" placeholder="편하게 한 줄 남겨 주세요." required></textarea>
+        <div class="gb-counter"><span id="gb-count">0</span> / 500</div>
+      </div>
+
+      <div class="gb-actions">
+        <button class="btn primary" id="gb-submit" type="submit">남기기</button>
+        <p class="gb-status" id="gb-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="gb-note">남긴 글은 바로 아래 목록에 보입니다. 지우고 싶은 글이 있으면 <a href="/about/">소개</a>에 적힌 곳으로 알려 주세요.</p>
+    </form>
+
+    <div class="gb-list-head">
+      <h2 class="section-title">남겨 주신 글</h2>
+      <span class="gb-list-count" id="gb-list-count"></span>
+    </div>
+
+    <ul class="gb-list" id="gb-list">
+      <li class="gb-empty" id="gb-empty">불러오는 중입니다…</li>
+    </ul>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbygSoiPbgQca4UmlUq_h2xVeD7xSMD143ZCU-kgq3SRnUZKsGETin7kUitwQw13zKh2/exec';
+  var MAX_LEN = 500;
+
+  var form = document.getElementById('gb-form');
+  var nickEl = document.getElementById('gb-nick');
+  var msgEl = document.getElementById('gb-msg');
+  var countEl = document.getElementById('gb-count');
+  var submitEl = document.getElementById('gb-submit');
+  var statusEl = document.getElementById('gb-status');
+  var listEl = document.getElementById('gb-list');
+  var countLabel = document.getElementById('gb-list-count');
+
+  function nowText() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text || '';
+    statusEl.className = 'gb-status' + (kind ? ' is-' + kind : '');
+  }
+
+  function makeItem(entry) {
+    var li = document.createElement('li');
+    li.className = 'gb-item';
+
+    var head = document.createElement('div');
+    head.className = 'gb-item-head';
+
+    var who = document.createElement('strong');
+    who.className = 'gb-item-nick';
+    who.textContent = entry.nickname || '익명';
+
+    var when = document.createElement('span');
+    when.className = 'gb-item-date';
+    when.textContent = entry.date || '';
+
+    var body = document.createElement('p');
+    body.className = 'gb-item-msg';
+    body.textContent = entry.message || '';
+
+    head.appendChild(who);
+    head.appendChild(when);
+    li.appendChild(head);
+    li.appendChild(body);
+    return li;
+  }
+
+  function render(items) {
+    listEl.textContent = '';
+    if (!items || !items.length) {
+      var empty = document.createElement('li');
+      empty.className = 'gb-empty';
+      empty.textContent = '아직 남긴 글이 없습니다. 첫 글의 주인이 되어 주세요.';
+      listEl.appendChild(empty);
+      countLabel.textContent = '';
+      return;
+    }
+    for (var i = 0; i < items.length; i++) {
+      listEl.appendChild(makeItem(items[i]));
+    }
+    countLabel.textContent = items.length + '개';
+  }
+
+  function load(quiet) {
+    if (!quiet) {
+      listEl.textContent = '';
+      var loading = document.createElement('li');
+      loading.className = 'gb-empty';
+      loading.textContent = '불러오는 중입니다…';
+      listEl.appendChild(loading);
+    }
+    return fetch(API, { method: 'GET', cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('bad');
+        render(data.items || []);
+        return true;
+      })
+      .catch(function () {
+        listEl.textContent = '';
+        var fail = document.createElement('li');
+        fail.className = 'gb-empty';
+        fail.textContent = '목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+        listEl.appendChild(fail);
+        countLabel.textContent = '';
+        return false;
+      });
+  }
+
+  msgEl.addEventListener('input', function () {
+    if (msgEl.value.length > MAX_LEN) msgEl.value = msgEl.value.slice(0, MAX_LEN);
+    countEl.textContent = String(msgEl.value.length);
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var message = msgEl.value.trim();
+    var nickname = nickEl.value.trim().slice(0, 20);
+
+    if (!message) {
+      setStatus('남길 말을 적어 주세요.', 'error');
+      msgEl.focus();
+      return;
+    }
+
+    submitEl.disabled = true;
+    setStatus('남기는 중…');
+
+    var body = new URLSearchParams();
+    body.set('nickname', nickname);
+    body.set('message', message);
+
+    fetch(API, { method: 'POST', body: body })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('bad');
+        renderLocal({ date: nowText(), nickname: nickname || '익명', message: message });
+        msgEl.value = '';
+        countEl.textContent = '0';
+        setStatus('등록되었어요!', 'ok');
+        load(true);
+      })
+      .catch(function () {
+        setStatus('등록하지 못했습니다. 잠시 뒤 다시 한 번 남겨 주세요.', 'error');
+      })
+      .then(function () {
+        submitEl.disabled = false;
+      });
+  });
+
+  function renderLocal(entry) {
+    // 방금 남긴 글을 목록 맨 위에 먼저 보여 줍니다.
+    var empty = listEl.querySelector('.gb-empty');
+    if (empty) listEl.removeChild(empty);
+    var li = makeItem(entry);
+    li.classList.add('is-new');
+    listEl.insertBefore(li, listEl.firstChild);
+    countLabel.textContent = (listEl.querySelectorAll('.gb-item').length) + '개';
+  }
+
+  load(false);
+})();
+</script>
+{% endblock %}

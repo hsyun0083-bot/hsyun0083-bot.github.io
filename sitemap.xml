@@ -24,6 +24,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://hsyun0083-bot.github.io/guestbook/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://hsyun0083-bot.github.io/posts/2026-12-13/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
