@@ -583,8 +583,11 @@
               <span id="pastCounter" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700">1 / 21</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <a id="pastVideoBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-[11px] font-bold transition">
-                <i data-lucide="youtube" class="w-3.5 h-3.5"></i><span id="pastVideoLabel">힌트 영상</span>
+              <button id="pastSolutionBtn" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 text-[11px] font-bold transition">
+                <i data-lucide="youtube" class="w-3.5 h-3.5"></i><span id="pastSolutionLabel">기출 해설 영상</span>
+              </button>
+              <a id="pastVideoBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] font-bold transition">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i><span id="pastVideoLabel">이론 힌트</span>
               </a>
               <button id="pastWrongBtn" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-[11px] font-bold transition">
                 <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i><span id="pastWrongLabel">오답노트 담기</span>
@@ -627,6 +630,25 @@
             <div class="rounded-lg overflow-hidden bg-white border border-slate-200">
               <canvas id="pastACanvas" class="block w-full past-loading"></canvas>
             </div>
+          </div>
+
+          <div id="pastSolutionWrap" class="hidden rounded-2xl border border-red-200 bg-red-50/30 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="pastSolutionTitle" class="text-xs font-extrabold text-slate-900 truncate">기출 해설 영상</div>
+                <div id="pastSolutionSub" class="text-[11px] text-slate-500"></div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <a id="pastSolutionExternal" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 text-[11px] font-bold transition">
+                  <i data-lucide="external-link" class="w-3 h-3"></i><span>YouTube 앱에서 열기</span>
+                </a>
+                <button id="pastSolutionClose" class="text-xs font-bold text-slate-500 hover:text-slate-800">닫기</button>
+              </div>
+            </div>
+            <div class="aspect-video bg-slate-900 rounded-xl overflow-hidden relative">
+              <iframe id="pastSolutionFrame" class="w-full h-full" src="" title="기출 해설 영상" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <p id="pastSolutionCaption" class="text-[11px] text-slate-600"></p>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-0.5">
@@ -1197,6 +1219,34 @@
     const USER_PAST_PLAYLIST_ID = 'PLEHl7geyCStc';
     const USER_PAST_PLAYLIST_URL = 'https://youtube.com/playlist?list=PLEHl7geyCStc&si=z1wzQEzSNoEMD3mm';
 
+    // ==================== DAY 01~21 기출문제 풀이 영상 (공유 재생목록 PLWG6nvNc7JwI) ====================
+    const PAST21_PLAYLIST_ID = 'PLWG6nvNc7JwI';
+    const PAST21_PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLWG6nvNc7JwI';
+    // n: 그 DAY 영상이 다루는 문제 수, dur: 영상 길이, starts: [문제번호, 시작초] (영상 설명란에 문제별 타임스탬프가 있으면 채운다. 비어 있으면 0초부터 재생)
+    const PAST_DAY_VIDEOS = {
+      1:  { id: 'qyEB2gOiXcw', n: 21, subj: 'circuit', dur: '1:13:28', starts: [] },
+      2:  { id: 'nQvlN4arfW0', n: 35, subj: 'circuit', dur: '1:30:44', starts: [] },
+      3:  { id: '8T3xcja0G1s', n: 25, subj: 'circuit', dur: '47:28',   starts: [] },
+      4:  { id: 'VL9IOjG1G-4', n: 19, subj: 'circuit', dur: '46:37',   starts: [] },
+      5:  { id: 'yACCqXqH4Ec', n: 37, subj: 'control', dur: '1:19:43', starts: [] },
+      6:  { id: '4o9KZRcADFQ', n: 41, subj: 'control', dur: '2:07:32', starts: [] },
+      7:  { id: 'lg2yTOvLvJI', n: 33, subj: 'emag',    dur: '1:19:59', starts: [] },
+      8:  { id: 'L11d3-VMZqg', n: 48, subj: 'emag',    dur: '2:06:28', starts: [] },
+      9:  { id: '56jdXP6Wui0', n: 30, subj: 'emag',    dur: '58:54',   starts: [] },
+      10: { id: 'YoNuoCkwy1E', n: 43, subj: 'emag',    dur: '1:28:20', starts: [] },
+      11: { id: 'U79ogyDAbxk', n: 29, subj: 'machine', dur: '51:41',   starts: [] },
+      12: { id: 'C-TNfMCnTt4', n: 32, subj: 'machine', dur: '53:34',   starts: [] },
+      13: { id: 'tplwj0Ttz8c', n: 38, subj: 'machine', dur: '1:33:58', starts: [] },
+      14: { id: '2RvWrBzKfrw', n: 37, subj: 'machine', dur: '1:04:19', starts: [] },
+      15: { id: 'WxVP73jdbMA', n: 34, subj: 'machine', dur: '44:04',   starts: [] },
+      16: { id: 'E1Y9Ow9jH-o', n: 30, subj: 'power',   dur: '39:57',   starts: [] },
+      17: { id: 'EROacb4oKR0', n: 39, subj: 'power',   dur: '1:22:07', starts: [] },
+      18: { id: 'fg59MNz6ss0', n: 36, subj: 'power',   dur: '1:03:15', starts: [] },
+      19: { id: 'EIRBMG8U4pg', n: 47, subj: 'power',   dur: '1:20:46', starts: [] },
+      20: { id: 'xoh-Ks20pXE', n: 66, subj: 'kec',     dur: '1:20:23', starts: [] },
+      21: { id: '-6b2iRS93uc', n: 68, subj: 'kec',     dur: '1:13:39', starts: [] }
+    };
+
     const SUBJECTS = [
       { id: 'circuit', name: '회로이론', color: '#ea580c', bg: 'bg-orange-100', text: 'text-orange-700', teacher: '전기는빠지직(송건웅)', days: [1,2,3,4], questions: 100, qVideoId: 'F7MRKwxZc2w' },
       { id: 'control', name: '제어공학', color: '#ca8a04', bg: 'bg-amber-100', text: 'text-amber-700', teacher: '전기는빠지직(송건웅)', days: [5,6], questions: 78, qVideoId: 'ikLIjjROqd0' },
@@ -1234,6 +1284,32 @@
       { id: 'kec_89', category: 'dandap', subject: 'kec', type: '단답', videoId: '7Dii7xQKLJk', title: 'KEC 빈출 단답 89제 총정리', channel: '전기는빠지직(송건웅)', duration: '01:20:14', chapters: [{ label: '처음부터', sec: 0 }] }
     ];
 
+    // 강의실 '기출 문제 풀이' 목록에 공유 재생목록(DAY 01~21 기출문제 풀이 영상)을 채워 넣는다
+    (function addPastDayLectures() {
+      const pl = {
+        id: 'past21_playlist', category: 'practice', subject: 'all', type: '기출풀이',
+        playlistId: PAST21_PLAYLIST_ID, externalUrl: PAST21_PLAYLIST_URL,
+        title: '🎬 DAY 01~21 기출문제 풀이 21강 (공유 재생목록)',
+        channel: '전기는빠지직(송건웅) · 전기뿌수기(남민수)', duration: '21강',
+        chapters: [{ label: '재생목록 시작', sec: 0 }]
+      };
+      const entries = Object.keys(PAST_DAY_VIDEOS).map(Number).sort(function (a, b) { return a - b; }).map(function (day) {
+        const d = PAST_DAY_VIDEOS[day];
+        const sub = SUBJECTS.find(s => s.id === d.subj);
+        return {
+          id: 'past_day_' + String(day).padStart(2, '0'),
+          category: 'practice', subject: d.subj, type: '기출풀이', day: day,
+          videoId: d.id,
+          title: 'DAY ' + String(day).padStart(2, '0') + ' ' + (sub ? sub.name : '') + ' 기출문제 ' + d.n + '문제 풀이',
+          channel: sub ? sub.teacher : '시하끝하 기출풀이',
+          duration: d.dur,
+          chapters: [{ label: '처음부터', sec: 0 }]
+        };
+      });
+      const at = LECTURES.findIndex(l => l.id === 'kec_q');
+      LECTURES.splice(at + 1, 0, pl, ...entries);
+    })();
+
     const CURRICULUM_DAYS = [
       { day: 1, subject: 'circuit', express: ['cir_exp', 0], fast: ['cir_fast', 0], quiz: ['cir_q', 0], qRange: '21문제' },
       { day: 2, subject: 'circuit', express: ['cir_exp', 1988], fast: ['cir_fast', 5759], quiz: ['cir_q', 4412], qRange: '35문제' },
@@ -1241,7 +1317,7 @@
       { day: 4, subject: 'circuit', express: ['cir_exp', 5310], fast: ['cir_fast', 11739], quiz: ['cir_q', 12704], qRange: '19문제' },
       { day: 5, subject: 'control', express: ['user_express_playlist', 0], fast: ['ctl_fast', 0], quiz: ['ctl_q', 0], qRange: '37문제' },
       { day: 6, subject: 'control', express: ['user_express_playlist', 0], fast: ['ctl_fast', 4054], quiz: ['ctl_q', 4787], qRange: '41문제' },
-      { day: 7, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 0], quiz: ['em_q', 0], qRange: '40문제' },
+      { day: 7, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 0], quiz: ['em_q', 0], qRange: '33문제' },
       { day: 8, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 4770], quiz: ['em_q', 4803], qRange: '48문제' },
       { day: 9, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 8250], quiz: ['em_q', 12390], qRange: '30문제' },
       { day: 10, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 9981], quiz: ['em_q', 15924], qRange: '43문제' },
@@ -2878,6 +2954,66 @@
       }
       return { url: USER_PAST_PLAYLIST_URL };
     }
+
+    // ==================== 기출 해설 영상 (DAY별 기출문제 풀이 영상 + 문제 시점) ====================
+    let pastSolutionOpen = false;
+    let pastSolutionVideo = '';
+
+    function pastSolutionInfo(q) {
+      const d = PAST_DAY_VIDEOS[q.day] || PAST_DAY_VIDEOS[1];
+      let startSec = 0;
+      (d.starts || []).forEach(function (s) { if (s[0] <= q.num) startSec = s[1]; });
+      const sub = SUBJECTS.find(s => s.id === d.subj);
+      return {
+        day: q.day,
+        num: q.num,
+        n: d.n,
+        dur: d.dur,
+        startSec: startSec,
+        videoId: d.id,
+        title: 'DAY ' + String(q.day).padStart(2, '0') + ' ' + (sub ? sub.name : '') + ' 기출문제 풀이',
+        watchUrl: 'https://www.youtube.com/watch?v=' + d.id + '&list=' + PAST21_PLAYLIST_ID,
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + d.id + '?start=' + startSec + '&rel=0&playsinline=1'
+      };
+    }
+    // load=true면 플레이어를 새로 불러와 바로 재생, false면 같은 DAY 영상은 재생을 그대로 둔다
+    function updatePastSolution(load) {
+      const q = pastSession.list[pastSession.pos];
+      if (!q) return;
+      const info = pastSolutionInfo(q);
+      const wrap = document.getElementById('pastSolutionWrap');
+      const frame = document.getElementById('pastSolutionFrame');
+      document.getElementById('pastSolutionTitle').textContent = info.title + ' · ' + info.n + '문제';
+      document.getElementById('pastSolutionSub').textContent = '이 문항 ' + info.num + '번 · 영상 ' + info.dur;
+      document.getElementById('pastSolutionExternal').href = info.watchUrl;
+      document.getElementById('pastSolutionCaption').textContent = info.startSec > 0
+        ? info.num + '번 문제 지점(' + formatSec(info.startSec) + ')부터 재생합니다.'
+        : '영상 설명란에 문제별 타임스탬프가 없어 처음부터 재생됩니다 · 이 문항은 ' + info.n + '문제 중 ' + info.num + '번째입니다.';
+      if (!pastSolutionOpen) {
+        wrap.classList.add('hidden');
+        frame.src = '';
+        pastSolutionVideo = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      if (load || pastSolutionVideo !== info.videoId) {
+        pastSolutionVideo = info.videoId;
+        frame.src = info.embedUrl + '&autoplay=1';
+      }
+    }
+    function togglePastSolution() {
+      pastSolutionOpen = !pastSolutionOpen;
+      updatePastSolution(true);
+      if (pastSolutionOpen) {
+        document.getElementById('pastSolutionWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    function closePastSolution() {
+      pastSolutionOpen = false;
+      pastSolutionVideo = '';
+      document.getElementById('pastSolutionWrap').classList.add('hidden');
+      document.getElementById('pastSolutionFrame').src = '';
+    }
     function renderPastQuestion() {
       const q = pastSession.list[pastSession.pos];
       if (!q) return;
@@ -2912,7 +3048,9 @@
       const link = pastVideoOf(q.day);
       const a = document.getElementById('pastVideoBtn');
       a.href = link.url;
-      document.getElementById('pastVideoLabel').textContent = 'DAY ' + dd + ' 힌트 영상';
+      document.getElementById('pastVideoLabel').textContent = 'DAY ' + dd + ' 이론 힌트';
+      document.getElementById('pastSolutionLabel').textContent = 'DAY ' + dd + ' 기출 해설 영상';
+      updatePastSolution(false);
 
       paintPastWrongBtn(q.id);
       document.getElementById('pastPrev').disabled = pastSession.pos === 0;
@@ -3005,6 +3143,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function endPast() {
+      closePastSolution();
       document.getElementById('pastActive').classList.add('hidden');
       document.getElementById('pastHome').classList.remove('hidden');
       renderPastHome();
@@ -3361,6 +3500,8 @@
       document.getElementById('pastResumeBtn').addEventListener('click', resumePast);
       document.getElementById('pastBackBtn').addEventListener('click', () => setPastMode('day'));
       document.getElementById('pastQuitBtn').addEventListener('click', endPast);
+      document.getElementById('pastSolutionBtn').addEventListener('click', togglePastSolution);
+      document.getElementById('pastSolutionClose').addEventListener('click', closePastSolution);
       document.getElementById('pastPrev').addEventListener('click', () => pastGo(-1));
       document.getElementById('pastNext').addEventListener('click', () => pastGo(1));
       document.getElementById('pastOptions').addEventListener('click', e => {
