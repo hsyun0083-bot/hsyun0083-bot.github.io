@@ -1234,3 +1234,53 @@ figure.audio-player {
   .gb-actions .btn { flex: 1 1 100%; }
   .gb-item { padding: .9rem 1rem; }
 }
+
+/* ── 방문자 카운터 (상단 헤더) ────────────────────── */
+.visitor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .34rem;
+  margin-left: auto;
+  padding: .3rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-3);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.visitor-icon { flex: none; opacity: .7; }
+.visitor-item { display: inline-flex; align-items: baseline; gap: .18rem; }
+.visitor-badge b {
+  display: inline-block;
+  min-width: 1.3ch;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 800;
+}
+.visitor-sep { opacity: .45; }
+.visitor-badge.is-error { opacity: .5; }
+
+@media (max-width: 680px) {
+  .header-inner { flex-wrap: wrap; row-gap: .28rem; }
+  .visitor-badge {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+    margin-top: -.05rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    justify-content: center;
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner { flex-wrap: wrap; }
+  .visitor-badge { font-size: .7rem; padding-bottom: .05rem; }
+}

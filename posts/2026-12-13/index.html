@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="/static/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/static/style.css?v=9">
+<link rel="stylesheet" href="/static/style.css?v=10">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -66,6 +66,12 @@
         <small>주간 부동산 정책·세금 브리핑</small>
       </span>
     </a>
+    <span class="visitor-badge" id="visitor-badge" title="방문자 수">
+      <svg class="visitor-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 5c-5.2 0-9.1 4.4-10.4 6.4a1.1 1.1 0 0 0 0 1.2C2.9 14.6 6.8 19 12 19s9.1-4.4 10.4-6.4a1.1 1.1 0 0 0 0-1.2C21.1 9.4 17.2 5 12 5Zm0 12c-3.7 0-6.8-2.9-8.2-5C5.2 9.9 8.3 7 12 7s6.8 2.9 8.2 5c-1.4 2.1-4.5 5-8.2 5Zm0-7.6a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/></svg>
+      <span class="visitor-item">오늘 <b id="visitor-today">–</b></span>
+      <span class="visitor-sep" aria-hidden="true">·</span>
+      <span class="visitor-item">전체 <b id="visitor-total">–</b></span>
+    </span>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="/posts/">부동산 글</a>
       <a href="/songs/" class="active" aria-current="page">노래</a>
@@ -203,6 +209,55 @@
     btn.setAttribute('aria-label', '화면 밝기: ' + ({auto:'자동', light:'밝게', dark:'어둡게'})[next]);
   });
   btn.setAttribute('aria-label', '화면 밝기: ' + ({auto:'자동', light:'밝게', dark:'어둡게'})[(root.getAttribute('data-theme') || 'auto')]);
+})();
+</script>
+<script>
+(function () {
+  var badge = document.getElementById('visitor-badge');
+  if (!badge) return;
+  var API = 'https://script.google.com/macros/s/AKfycbygSoiPbgQca4UmlUq_h2xVeD7xSMD143ZCU-kgq3SRnUZKsGETin7kUitwQw13zKh2/exec';
+  var todayEl = document.getElementById('visitor-today');
+  var totalEl = document.getElementById('visitor-total');
+  var KEY = 'visitor-day';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function kstToday() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+  function seenToday(day) {
+    try { if (localStorage.getItem(KEY) === day) return true; } catch (e) {}
+    try { if (sessionStorage.getItem(KEY) === day) return true; } catch (e) {}
+    return false;
+  }
+  function markToday(day) {
+    try { localStorage.setItem(KEY, day); return; } catch (e) {}
+    try { sessionStorage.setItem(KEY, day); } catch (e) {}
+  }
+  function canStore() {
+    try { localStorage.setItem('__vtest', '1'); localStorage.removeItem('__vtest'); return true; } catch (e) {}
+    try { sessionStorage.setItem('__vtest', '1'); sessionStorage.removeItem('__vtest'); return true; } catch (e) {}
+    return false;
+  }
+
+  var day = kstToday();
+  // 저장소를 쓸 수 없으면 중복 집계를 피하려고 조회만 한다.
+  var increment = (canStore() && !seenToday(day)) ? '1' : '0';
+  var url = API + '?action=counter&increment=' + increment + '&t=' + Date.now();
+
+  fetch(url, { method: 'GET', cache: 'no-store' })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (!data || !data.ok) throw new Error('bad');
+      todayEl.textContent = data.today;
+      totalEl.textContent = data.total;
+      badge.setAttribute('aria-label', '방문자 수: 오늘 ' + data.today + '명, 전체 ' + data.total + '명');
+      if (increment === '1') markToday(data.date || day);
+      badge.classList.add('is-ready');
+    })
+    .catch(function () {
+      badge.classList.add('is-error');
+    });
 })();
 </script>
 </body>
