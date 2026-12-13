@@ -509,20 +509,20 @@
             <span id="quizProgressBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">1 / 10</span>
             <span id="quizSubjectBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">회로이론</span>
           </div>
-          <div class="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap">
-            <button id="btnToggleScratchpad" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition whitespace-nowrap">
+          <div class="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap basis-full sm:basis-auto">
+            <button id="btnToggleScratchpad" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
               <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
               <span>펜슬 풀이</span>
             </button>
-            <button id="btnToggleHintVideo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold transition whitespace-nowrap">
+            <button id="btnToggleHintVideo" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
               <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
               <span>힌트 기출영상</span>
             </button>
-            <button id="btnQuickSaveWrong" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-bold transition whitespace-nowrap">
+            <button id="btnQuickSaveWrong" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
               <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
               <span>오답노트 담기</span>
             </button>
-            <span id="quizTimer" class="text-slate-500 font-mono pl-1">00:00</span>
+            <span id="quizTimer" class="text-slate-500 font-mono text-[11px] sm:text-xs pl-0.5 sm:pl-1">00:00</span>
             <button id="btnQuitQuiz" class="text-slate-400 hover:text-slate-700 whitespace-nowrap">종료</button>
           </div>
         </div>
@@ -1783,10 +1783,10 @@
       const btn = document.getElementById('btnQuickSaveWrong');
       const isSaved = state.wrongIds.includes(cardId) || state.guessedIds.includes(cardId);
       if (isSaved) {
-        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500 text-white text-xs font-bold transition whitespace-nowrap';
+        btn.className = 'inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-orange-500 text-white text-[11px] sm:text-xs font-bold transition whitespace-nowrap';
         btn.innerHTML = '<i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i><span>오답노트 담김</span>';
       } else {
-        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-bold transition whitespace-nowrap';
+        btn.className = 'inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-[11px] sm:text-xs font-bold transition whitespace-nowrap';
         btn.innerHTML = '<i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i><span>오답노트 담기</span>';
       }
       if (window.lucide) lucide.createIcons();
