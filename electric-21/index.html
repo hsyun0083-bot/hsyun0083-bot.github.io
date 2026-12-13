@@ -1745,7 +1745,7 @@
             <div class="flex items-center gap-1.5 pt-1">
               <button data-play-lec="${item.express[0]}" data-play-sec="${item.express[1]}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 transition">⚡ 특급</button>
               <button data-play-lec="${item.fast[0]}" data-play-sec="${item.fast[1]}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition">급행 재생</button>
-              <button data-solve-subject="${item.subject}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">문제 풀기</button>
+              <button data-solve-day="${item.day}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">기출 풀기</button>
             </div>
           </div>
         `;
@@ -3259,11 +3259,12 @@
           openLecture(playBtn.dataset.playLec, parseInt(playBtn.dataset.playSec, 10) || 0);
           return;
         }
-        const solveBtn = e.target.closest('[data-solve-subject]');
+        const solveBtn = e.target.closest('[data-solve-day]');
         if (solveBtn) {
-          const sub = solveBtn.dataset.solveSubject;
+          const day = parseInt(solveBtn.dataset.solveDay, 10);
+          if (!day) return;
           switchTab('quiz');
-          startPast('subject', sub);
+          startPast('day', day);
         }
       });
 
