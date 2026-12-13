@@ -7,7 +7,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="전기기사 21일" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f2557'/%3E%3Cpath d='M102 34L54 100h34l-10 46 48-66H92l10-46z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0f2557" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <title>전기기사 21일 합격 스튜디오 — 특급·급행 · 기출문제풀이 · 오답노트</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -17,17 +21,27 @@
       --navy: #0f2557;
       --blue: #2563eb;
     }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     }
+    @media (min-width: 768px) {
+      body { padding-bottom: 2.5rem; }
+    }
+    /* iOS: 버튼·링크 두 번 탭 확대 지연 제거 */
+    button, a, label, [role="button"] { touch-action: manipulation; }
     .card-flip-scene {
       perspective: 1200px;
     }
+    /* 두 면을 같은 그리드 칸에 겹쳐 긴 해설도 잘리지 않게 카드 높이가 자동으로 늘어난다 */
     .card-flip-inner {
       position: relative;
+      display: grid;
       width: 100%;
       min-height: 290px;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
@@ -37,13 +51,21 @@
       transform: rotateY(180deg);
     }
     .card-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      position: relative;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+    /* iOS(터치 기기)에서 입력창 글자가 16px 미만이면 포커스할 때 화면이 확대된다 */
+    @media (hover: none) and (pointer: coarse) {
+      input, select, textarea { font-size: 16px; }
+    }
+    .mobile-tabbar {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      height: calc(4rem + env(safe-area-inset-bottom, 0px));
     }
     .card-face-back {
       transform: rotateY(180deg);
@@ -62,12 +84,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-24 sm:pb-10">
+<body class="min-h-screen">
   <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-[#0f2557] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div class="w-8 h-8 rounded-xl bg-[#0f2557] text-white flex items-center justify-center shrink-0 shadow-sm">
           <i data-lucide="zap" class="w-4 h-4"></i>
         </div>
         <div class="truncate">
@@ -168,7 +190,7 @@
 
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
             <span>21일 이론 진도</span>
             <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
@@ -178,7 +200,7 @@
             <div id="kpiTheoryBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width:0%"></div>
           </div>
         </div>
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
             <span>단원별 기출(788제)</span>
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
@@ -188,7 +210,7 @@
             <div id="kpiPracticeBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
           </div>
         </div>
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
             <span>필수 단답 암기율</span>
             <i data-lucide="layers" class="w-4 h-4 text-violet-600"></i>
@@ -196,7 +218,7 @@
           <div id="kpiFlash" class="text-2xl font-bold text-slate-900">0%</div>
           <div id="kpiFlashSub" class="text-[11px] text-slate-500 mt-1">0 / 31 암기 완료</div>
         </div>
-        <button id="kpiWrongCardBtn" class="text-left bg-white rounded-xl p-4 border border-slate-200 hover:border-orange-300 shadow-xs transition">
+        <button id="kpiWrongCardBtn" class="text-left bg-white rounded-xl p-4 border border-slate-200 hover:border-orange-300 shadow-sm transition">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
             <span>오답노트 누적</span>
             <i data-lucide="bookmark-x" class="w-4 h-4 text-orange-500"></i>
@@ -208,7 +230,7 @@
 
       <!-- Subject Progress Chart + Quick Playlists -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <div>
               <h3 class="text-sm font-bold text-slate-900">과목별 진도율 (이론 + 기출)</h3>
@@ -221,7 +243,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <h3 class="text-sm font-bold text-slate-900">내 유튜브 핵심 재생목록</h3>
             <button id="quickExpressPlaylistBtn" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/40 transition flex items-center gap-3">
@@ -259,7 +281,7 @@
       </div>
 
       <!-- 21-Day Curriculum List -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-base font-bold text-slate-900">21일 완성 커리큘럼 (DAY 01 ~ DAY 21)</h3>
@@ -274,7 +296,7 @@
     <!-- ==================== TAB 2: YOUTUBE LECTURE ROOM (이론 / 기출풀이 / 단답) ==================== -->
     <section id="view-lectures" class="tab-view hidden space-y-5">
       <!-- Clear 3-Category Lecture Switcher -->
-      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex flex-wrap items-center gap-2">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center gap-2">
         <span class="text-xs font-bold text-slate-500 px-2">강의 분류:</span>
         <div id="lectureCategoryTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -282,7 +304,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <!-- Video Player + Chapters + Memo -->
         <div class="lg:col-span-2 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="aspect-video bg-slate-900 relative overflow-hidden">
               <a id="ytThumbCard" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f2557] via-slate-900 to-slate-950 text-white">
                 <img id="ytThumbImg" src="" alt="유튜브 강의 썸네일" class="hidden absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-[1.02] transition duration-300" />
@@ -325,7 +347,7 @@
           </div>
 
           <!-- Personal Study Memo -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
             <div class="flex items-center justify-between">
               <label for="lectureMemo" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                 <i data-lucide="pen-line" class="w-3.5 h-3.5 text-blue-600"></i>
@@ -338,7 +360,7 @@
         </div>
 
         <!-- Lecture Catalog Sidebar -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col gap-3 max-h-[760px]">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-3 max-h-[760px]">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-slate-900">강의 목록</h3>
@@ -355,7 +377,7 @@
 
     <!-- ==================== TAB 3: FLASHCARDS (PDF VERIFIED) ==================== -->
     <section id="view-flashcards" class="tab-view hidden space-y-5">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900">필수 단답 암기카드</h2>
@@ -386,7 +408,7 @@
           <div id="flashCardScene" class="card-flip-scene cursor-pointer select-none">
             <div id="flashCardInner" class="card-flip-inner">
               <!-- Front -->
-              <div class="card-face bg-gradient-to-br from-white to-slate-50 rounded-2xl border-2 border-slate-200 p-6 shadow-xs">
+              <div class="card-face bg-gradient-to-br from-white to-slate-50 rounded-2xl border-2 border-slate-200 p-6 shadow-sm">
                 <div class="flex items-center justify-between">
                   <span id="fcFrontSubject" class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700">회로이론</span>
                   <span id="fcFrontSource" class="text-[11px] text-slate-400">PDF p.3</span>
@@ -434,7 +456,7 @@
       </div>
 
       <!-- Compact Card Index Table -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">전체 단답 리스트</h3>
           <span id="flashListCount" class="text-xs text-slate-500">31개</span>
@@ -446,11 +468,11 @@
     <!-- ==================== TAB 4: PRACTICE PROBLEM SOLVING (WITH HINT VIDEO & ONE-TAP WRONG NOTE) ==================== -->
     <section id="view-quiz" class="tab-view hidden space-y-5">
       <!-- Problem Launcher -->
-      <div id="quizSetup" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+      <div id="quizSetup" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900">기출 문제풀이 (힌트 영상 + 원클릭 오답노트)</h2>
-            <p class="text-xs text-slate-500">틀린 문제는 자동 저장되고, <strong>찍어서 맞춘 문제</strong>도 버튼 하나로 바로 오답노트에 담을 수 있습니다.</p>
+            <p class="text-xs text-slate-500">교재 788제 중 <strong>핵심 대표 <span id="quizBankCount">31</span>제</strong>를 4지선다로 풉니다. 틀린 문제는 자동 저장되고, <strong>찍어서 맞춘 문제</strong>도 버튼 하나로 오답노트에 담을 수 있습니다.</p>
           </div>
           <button id="btnGoWrongTab" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-orange-700 hover:bg-orange-100 transition self-start sm:self-auto">
             <i data-lucide="bookmark-x" class="w-3.5 h-3.5"></i>
@@ -483,7 +505,7 @@
       </div>
 
       <!-- Active Problem Solving Panel -->
-      <div id="quizActive" class="hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+      <div id="quizActive" class="hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-semibold">
           <div class="flex items-center gap-2">
             <span id="quizProgressBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">1 / 10</span>
@@ -581,7 +603,7 @@
           <div id="quizFeedbackText"></div>
           <div id="quizPostActions" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnMarkGuessedWrong" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs">
+              <button id="btnMarkGuessedWrong" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
                 <i data-lucide="target" class="w-3.5 h-3.5"></i>
                 <span>찍어서 맞춤 · 오답노트에 체크</span>
               </button>
@@ -596,7 +618,7 @@
       </div>
 
       <!-- Quiz Result Panel -->
-      <div id="quizResult" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-xs text-center space-y-4">
+      <div id="quizResult" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center space-y-4">
         <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 mx-auto flex items-center justify-center">
           <i data-lucide="award" class="w-6 h-6"></i>
         </div>
@@ -615,7 +637,7 @@
     <!-- ==================== TAB 5: DEDICATED WRONG NOTE (PHOTO + WRONG + GUESSED + VIDEO) ==================== -->
     <section id="view-wrongnote" class="tab-view hidden space-y-5">
       <!-- Top Action Header -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -629,7 +651,7 @@
               <i data-lucide="list-video" class="w-4 h-4"></i>
               <span>기출 영상 재생목록</span>
             </button>
-            <button id="btnOpenAddWrong" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f2557] text-white hover:bg-blue-900 shadow-xs transition">
+            <button id="btnOpenAddWrong" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f2557] text-white hover:bg-blue-900 shadow-sm transition">
               <i data-lucide="camera" class="w-4 h-4"></i>
               <span>사진 · 텍스트 오답 추가</span>
             </button>
@@ -658,7 +680,7 @@
   </main>
 
   <!-- Mobile Bottom Navigation (5 Tabs) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5 h-16" aria-label="모바일 하단 메뉴">
+  <nav class="mobile-tabbar md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5" aria-label="모바일 하단 메뉴">
     <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
       <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
       <span>커리큘럼</span>
@@ -990,7 +1012,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
 
   <script>
     // ==================== VERIFIED DATA (NO 완행 · 특급/급행 + 기출풀이 + 단답) ====================
@@ -1062,7 +1084,7 @@
 
     const DEFAULT_FLASHCARDS = [
       // 회로이론 (PDF p.3)
-      { id: 'c1', subject: 'circuit', source: 'PDF p.3', q: '키르히호프 전류 법칙(KCL)에 따른 전류 식으로 옳은 것은?', a: 'I₁ + I₂ - I₃ + I₄ = 0', note: '임의의 접속점에 들어오는 전류의 합과 나가는 전류의 합은 같다.' },
+      { id: 'c1', subject: 'circuit', source: 'PDF p.3', q: '어떤 접속점에 전류 I₁, I₂가 들어오고 I₃, I₄가 나갈 때, 키르히호프 전류 법칙(KCL)에 따른 전류 식으로 옳은 것은?', a: 'I₁ + I₂ - I₃ + I₄ = 0', note: '임의의 접속점에 들어오는 전류의 합과 나가는 전류의 합은 같다.' },
       { id: 'c2', subject: 'circuit', source: 'PDF p.3', q: 'R만의 회로, L만의 회로, C만의 회로에서 전류와 전압의 위상 관계는?', a: 'R: 동위상\nL: 전류가 전압보다 90° 느림\nC: 전류가 전압보다 90° 빠름', note: '기본 교류회로 위상 암기 필수 항목' },
       { id: 'c3', subject: 'circuit', source: 'PDF p.3', q: 'RLC 직렬 공진 시 전류는 전압에 대하여 어떠한 위상을 갖는가?', a: '0° (동위상)', note: '유도리액턴스(XL)와 용량리액턴스(XC)가 상쇄되어 순저항 회로처럼 동작' },
       { id: 'c4', subject: 'circuit', source: 'PDF p.3', q: '커패시터(C)에서 급격히 변화할 수 없는 물리량은?', a: '전압 (i_c = C · dV/dt)', note: '전압이 순간적으로 변하면 전류가 무한대가 되므로 연속 유지' },
@@ -1091,7 +1113,7 @@
       { id: 'p5', subject: 'power', source: 'PDF p.42', q: '변압기 Δ(델타) 결선의 핵심 효과는?', a: '영상분(제3고조파)을 제거할 수 있다.', note: '제3고조파 전류가 Δ 내부에서 순환하여 선로 유출 방지' },
 
       // KEC 전기설비기술기준 (PDF p.57)
-      { id: 'k1', subject: 'kec', source: 'PDF p.57', q: '가공전선로 지지물에 취급자가 오르내리는 데 사용하는 발판 볼트 최소 높이는?', a: '1.8m 이상', note: '지표상 1.8m 미만에는 설치 금지' },
+      { id: 'k1', subject: 'kec', source: 'PDF p.57', q: '가공전선로 지지물에 취급자가 오르내리는 데 사용하는 발판볼트 최소 높이는?', a: '1.8m 이상', note: '지표상 1.8m 미만에는 설치 금지' },
       { id: 'k2', subject: 'kec', source: 'PDF p.57', q: '지선의 시설 기준(안전율, 최저 인장하중, 사용 불가 지지물)은?', a: '안전율 2.5 이상, 인장하중 최저 4.31kN\n철탑에는 지선 사용 안됨', note: 'KEC 최빈출 수치 암기' },
       { id: 'k3', subject: 'kec', source: 'PDF p.57', q: '지선을 연선으로 사용할 경우 소선 가닥 수와 지름 기준은?', a: '소선 3가닥 이상의 연선, 소선 지름 2.6mm 이상의 금속선', note: '지선 연선 최소 규격' },
       { id: 'k4', subject: 'kec', source: 'PDF p.57', q: '가공전선로 지지물의 기초 안전율은?', a: '2 이상', note: '일반 지지물 기초 안전율 기준' },
@@ -1102,8 +1124,50 @@
       { id: 't1', subject: 'control', source: 'PDF p.78', q: '제어 시스템의 4대 신호/요소(조작량, 제어량, 기준입력요소, 동작신호) 정의는?', a: '조작량: 제어 요소가 제어 대상에 가하는 출력 신호\n제어량: 제어를 받는 제어계의 출력\n기준입력요소: 목표값에 비례하는 기준 입력 신호 발생 장치\n동작신호: 기준 입력과 피드백 신호의 차', note: '피드백 제어계 블록선도 기본 용어' },
       { id: 't2', subject: 'control', source: 'PDF p.78', q: '제어장치 내 "제어 요소"를 구성하는 두 가지는?', a: '조절부와 조작부', note: '제어장치 = 기준입력요소 + 비교부 + 제어요소(조절부+조작부)' },
       { id: 't3', subject: 'control', source: 'PDF p.78', q: '목표값에 따른 제어계의 분류와 추치제어 3가지 예시는?', a: '정치제어 / 추치제어\n추치제어: 추종 제어(추적 레이더), 프로그램 제어(엘리베이터), 비율 제어(보일러)', note: '목표값이 일정하면 정치제어, 변하면 추치제어' },
-      { id: 't4', subject: 'control', source: 'PDF p.78', q: '제어량에 의한 제어계 3가지 분류와 대표 제어량은?', a: '서보기구: 위치, 방위, 자세, 거리, 각도\n프로세스 제어: 밀도, 온도, 압력, 유량, 습도\n자동조정 기구: 속도, 전위, 전류, 힘, 주파수', note: '제어량 분류 문제 최빈출' }
+      { id: 't4', subject: 'control', source: 'PDF p.78', q: '제어량에 의한 제어계 3가지 분류와 대표 제어량은?', a: '서보기구: 위치, 방위, 자세, 거리, 각도\n프로세스 제어: 밀도, 온도, 압력, 유량, 습도\n자동조정 기구: 속도, 전압, 전류, 힘, 주파수', note: '제어량 분류 문제 최빈출' }
     ];
+
+    // 문제별로 직접 고른 오답 보기 — 정답과 같은 과목·같은 답 유형(수치/공식/서술)만 넣어
+    // 4지선다가 항상 자연스럽게 구성되도록 한다. (자동 생성 보기는 이 목록이 없을 때만 사용)
+    const CARD_DISTRACTORS = {
+      // 회로이론
+      c1: ['I₁ - I₂ - I₃ + I₄ = 0', 'I₁ + I₂ + I₃ - I₄ = 1', 'I₁ - I₂ + I₃ + I₄ = 0'],
+      c2: ['R: 동위상\nL: 전류가 전압보다 90° 빠름\nC: 전류가 전압보다 90° 느림', 'R: 전류가 전압보다 90° 느림\nL: 동위상\nC: 전류가 전압보다 90° 빠름', 'R: 전류가 전압보다 180° 느림\nL: 전류가 전압보다 90° 빠름\nC: 동위상'],
+      c3: ['90° (전류가 전압보다 빠름)', '-90° (전류가 전압보다 느림)', '45° (지상)'],
+      c4: ['전류 (V_L = L · di/dt)', '전하량 (Q = CV)', '자속 (Φ = LI)'],
+      c5: ['전압 (i_c = C · dV/dt)', '전하량 (Q = CV)', '자속 (Φ = LI)'],
+      // 전기자기학
+      e1: ['P = E · H = EH [W]', 'P = E / H [A/m²]', 'P = H × E = -EH [W/m³]'],
+      e2: ['v = √(εμ) [m/s]', 'v = 1 / (εμ) [m/s]', 'v = √(μ/ε) [m/s]'],
+      e3: ['Z = E/H = √(ε₀/μ₀) = 120π [Ω]', 'Z = H/E = √(μ₀/ε₀) = 377 [S]', 'Z = E·H = 1/377 [Ω]'],
+      e4: ['Ω·s = F (패럿)\ns/Ω = H (헨리)', 'Ω/s = H (헨리)\ns·Ω = F (패럿)', 'Ω·s = S (지멘스)\ns/Ω = H (헨리)'],
+      e5: ['E = (M / 4πε₀r²) · √(1 + 3cos²θ)\nθ=0°에서 최대, θ=90°에서 최소', 'E = (M / 4πε₀r³) · √(1 + 2cos²θ)\nθ=0°에서 최소, θ=90°에서 최대', 'E = (2M / 4πε₀r³) · cosθ\nθ=90°에서 최대'],
+      e6: ['RC = ρ / ε', 'RC = ε / ρ', 'RC = ρε²'],
+      // 전기기기
+      m1: ['잔류자기는 그대로이므로 회전방향만 반대로 발전된다.', '잔류자기와 반대 방향으로 전류가 흘러 전압이 2배로 상승한다.', '계자권선이 단락되어 과전류가 흘러 소손된다.'],
+      m2: ['계자 자속을 증가시켜 발전 출력을 높이기 위함', '전기자 반작용을 증가시켜 토크를 크게 하기 위함', '브러시의 접촉 저항을 높여 마모를 줄이기 위함'],
+      m3: ['분권발전기와 복권발전기', '직권발전기와 분권발전기', '분권발전기만'],
+      m4: ['전동기: η = 출력/(출력 + 손실) × 100\n발전기·변압기: η = (입력 - 손실)/입력 × 100', '전동기: η = (입력 - 손실)/출력 × 100\n발전기·변압기: η = (출력 + 손실)/출력 × 100', '전동기: η = 입력/출력 × 100\n발전기·변압기: η = 손실/출력 × 100'],
+      m5: ['벨트 운전 O, 체인 운전 O, 기어 운전 X', '벨트 운전 O, 체인 운전 X, 기어 운전 O', '벨트·체인·기어 운전 모두 O'],
+      // 전력공학
+      p1: ['1. 소호리액터 접지 시 직렬공진 방지\n2. 전압강하 증가\n3. 임피던스 불평형\n4. 통신선 유도장해 감소', '1. 코로나 손실 증가\n2. 선로정수 평형\n3. 임피던스 평형\n4. 유도장해 감소', '1. 정전용량 감소\n2. 선로정수 평형\n3. 절연 강도 향상\n4. 단락전류 감소'],
+      p2: ['1. 상용주파 방전개시 전압이 낮을 것\n2. 충격 방전개시 전압이 높을 것\n3. 방전 내량이 작고 제한전압이 높을 것\n4. 속류 차단 능력이 작을 것', '1. 상용주파 방전개시 전압이 높을 것\n2. 충격 방전개시 전압이 높을 것\n3. 방전 내량이 크고 제한전압이 낮을 것\n4. 속류 차단 능력이 작을 것', '1. 상용주파 방전개시 전압이 낮을 것\n2. 충격 방전개시 전압이 낮을 것\n3. 방전 내량이 크고 제한전압이 높을 것\n4. 속류 차단 능력이 클 것'],
+      p3: ['철탑의 접지저항을 증가시켜 뇌전류의 유입을 억제한다.', '애자련의 절연 강도를 낮추어 섬락을 쉽게 유도한다.', '가공지선의 높이를 낮추어 뇌격을 유도한다.'],
+      p4: ['과도 안정도를 저하시키고 이상 전압 발생을 촉진한다.', '단락 전류를 증가시켜 차단기를 신속히 동작시킨다.', '선로의 정전용량을 줄여 충전전류를 감소시킨다.'],
+      p5: ['영상분(제3고조파)을 통과시켜 선로로 유출한다.', '중성점을 직접 접지할 수 있어 지락 전류를 줄인다.', '고조파를 억제하지 못해 상전압을 불평형으로 만든다.'],
+      // 전기설비기술기준(KEC)
+      k1: ['1.2m 이상', '1.5m 이상', '2m 이상'],
+      k2: ['안전율 2 이상, 인장하중 최저 4.31kN\n철탑에도 지선을 사용할 수 있음', '안전율 2.5 이상, 인장하중 최저 5.93kN\n철탑에는 지선 사용 안됨', '안전율 1.5 이상, 인장하중 최저 2.46kN\n철탑에는 지선 사용 안됨'],
+      k3: ['소선 3가닥 이상의 연선, 소선 지름 2.0mm 이상의 금속선', '소선 7가닥 이상의 연선, 소선 지름 2.6mm 이상의 금속선', '소선 7가닥 이상의 연선, 소선 지름 2.0mm 이상의 금속선'],
+      k4: ['1.5 이상', '2.5 이상', '3 이상'],
+      k5: ['행거 간격 1m 이하 (금속 테이프는 0.5m 이하)\n조가용선: 인장강도 5.93kN 이상 또는 단면적 22mm² 이상 아연도강연선', '행거 간격 0.5m 이하 (금속 테이프는 0.2m 이하)\n조가용선: 인장강도 2.46kN 이상 또는 단면적 14mm² 이상 아연도강연선', '행거 간격 0.5m 이하 (금속 테이프는 0.5m 이하)\n조가용선: 인장강도 5.93kN 이상 또는 단면적 22mm² 이상 경동연선'],
+      k6: ['목주·A종 철주/콘크리트주: 100m 이하\nB종 철주/콘크리트주: 200m 이하\n철탑: 500m 이하', '목주·A종 철주/콘크리트주: 150m 이하\nB종 철주/콘크리트주: 300m 이하\n철탑: 600m 이하', '목주·A종 철주/콘크리트주: 250m 이하\nB종 철주/콘크리트주: 350m 이하\n철탑: 400m 이하'],
+      // 제어공학
+      t1: ['조작량: 기준 입력과 피드백 신호의 차\n제어량: 제어 요소가 제어 대상에 가하는 출력 신호\n기준입력요소: 제어를 받는 제어계의 출력\n동작신호: 목표값에 비례하는 기준 입력 신호 발생 장치', '조작량: 제어를 받는 제어계의 출력\n제어량: 목표값에 비례하는 기준 입력 신호\n기준입력요소: 조절부와 조작부\n동작신호: 제어 대상에 가해지는 외란', '조작량: 제어 대상의 출력\n제어량: 조작량과 동작신호의 합\n기준입력요소: 목표값 그 자체\n동작신호: 되먹임 신호의 크기'],
+      t2: ['비교부와 조작부', '기준입력요소와 비교부', '조절부와 피드백 요소'],
+      t3: ['추종 제어(보일러), 프로그램 제어(추적 레이더), 비율 제어(엘리베이터)', '추종 제어(엘리베이터), 프로그램 제어(추적 레이더), 비율 제어(보일러)', '정치제어만 있고 추치제어에는 추종·프로그램·비율 제어가 없다.'],
+      t4: ['서보기구: 온도, 압력, 유량\n프로세스 제어: 위치, 방위, 자세, 거리, 각도\n자동조정 기구: 속도, 전압, 주파수', '서보기구: 위치, 방위, 자세, 각도\n프로세스 제어: 속도, 전압, 전류, 힘\n자동조정 기구: 온도, 압력, 유량, 습도', '서보기구: 속도, 위치, 거리\n프로세스 제어: 밀도, 온도, 압력\n자동조정 기구: 유량, 습도, 각도']
+    };
 
     // ==================== STATE MANAGEMENT ====================
     const STORAGE_KEY = 'electric_engineer_study_v3';
@@ -1179,6 +1243,16 @@
       return problemSet.size + (state.wrongNotes ? state.wrongNotes.length : 0);
     }
 
+    // 사용자 입력·문제 데이터를 HTML에 넣을 때 태그로 해석되지 않게 한다
+    function esc(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1252,7 +1326,7 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${active ? 'bg-white text-[#0f2557] shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${active ? 'bg-white text-[#0f2557] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
       });
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
@@ -1264,6 +1338,15 @@
       if (tab === 'lectures') renderLectures();
       if (tab === 'flashcards') renderFlashcards();
       if (tab === 'wrongnote') renderWrongNote();
+
+      // 다른 화면으로 이동하는 동안에는 풀이 타이머를 멈춘다
+      const quizInProgress = quizQueue.length > 0 && !document.getElementById('quizActive').classList.contains('hidden');
+      if (tab !== 'quiz') {
+        clearInterval(quizTimerHandle);
+        quizTimerHandle = null;
+      } else if (quizInProgress && !quizTimerHandle) {
+        startQuizTimer();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1325,34 +1408,37 @@
         return maxSteps ? Math.round((doneSteps / maxSteps) * 100) : 0;
       });
 
-      const ctx = document.getElementById('subjectChart').getContext('2d');
-      if (subjectChartInstance) {
-        subjectChartInstance.data.datasets[0].data = dataPcts;
-        subjectChartInstance.update();
-      } else {
-        subjectChartInstance = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [{
-              label: '진도율 (%)',
-              data: dataPcts,
-              backgroundColor: SUBJECTS.map(s => s.color),
-              borderRadius: 8,
-              barThickness: 18
-            }]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: { min: 0, max: 100, grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%', font: { size: 11 } } },
-              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+      const chartCanvas = document.getElementById('subjectChart');
+      if (chartCanvas && typeof Chart !== 'undefined') {
+        const ctx = chartCanvas.getContext('2d');
+        if (subjectChartInstance) {
+          subjectChartInstance.data.datasets[0].data = dataPcts;
+          subjectChartInstance.update();
+        } else {
+          subjectChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{
+                label: '진도율 (%)',
+                data: dataPcts,
+                backgroundColor: SUBJECTS.map(s => s.color),
+                borderRadius: 8,
+                barThickness: 18
+              }]
             },
-            plugins: { legend: { display: false } }
-          }
-        });
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: { min: 0, max: 100, grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%', font: { size: 11 } } },
+                y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
       }
 
       // Filter buttons
@@ -1472,7 +1558,7 @@
       ];
       document.getElementById('lectureCategoryTabs').innerHTML = cats.map(c => {
         const active = lecCatFilter === c.id;
-        return `<button data-lcat="${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-[#0f2557] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c.label}</button>`;
+        return `<button data-lcat="${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-[#0f2557] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c.label}</button>`;
       }).join('');
 
       const filtered = LECTURES.filter(l => {
@@ -1565,7 +1651,7 @@
           <button data-jump-card="${idx}" class="w-full text-left py-2.5 px-2 hover:bg-slate-50 flex items-center justify-between gap-2 transition ${idx === fcIndex ? 'bg-blue-50/60' : ''}">
             <div class="flex items-center gap-2 min-w-0">
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${sub.bg} ${sub.text}">${sub.name.slice(0, 4)}</span>
-              <span class="text-xs font-medium text-slate-800 truncate">${c.q}</span>
+              <span class="text-xs font-medium text-slate-800 truncate">${esc(c.q)}</span>
             </div>
             ${badge}
           </button>
@@ -1582,6 +1668,77 @@
     let quizTimerHandle = null;
     let hintVideoOpen = false;
     let hintVideoMode = 'subject'; // 'subject' | 'playlist'
+
+    function normalizeAnswer(text) {
+      return String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    }
+
+    // 정답의 형태를 보고 같은 유형의 보기만 오답 후보로 쓰기 위한 분류
+    function answerTypeOf(text) {
+      const t = normalizeAnswer(text);
+      if (String(text || '').includes('\n') || t.length >= 60) return 'list';
+      if (/[=×√]/.test(t)) return 'formula';
+      if (/\d/.test(t) && t.length <= 24) return 'numeric';
+      return 'text';
+    }
+
+    function shuffleInPlace(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 정답 1개 + 오답 3개. 문제별 지정 오답 → 같은 과목·같은 답 유형 → 같은 답 유형 → 아무 문제 순으로 채운다.
+    function buildQuizOptions(card, all) {
+      const correct = String(card.a == null ? '' : card.a);
+      const correctNorm = normalizeAnswer(correct);
+      const used = new Set([correctNorm]);
+      const picked = [];
+
+      function accept(value, strict) {
+        const text = String(value == null ? '' : value).trim();
+        const norm = normalizeAnswer(text);
+        if (!norm || used.has(norm)) return false;
+        // 자동으로 끌어온 보기만: 짧은 답끼리 한쪽이 다른 쪽을 포함하면(2 이상 / 2.5 이상 등) 정답도 오답처럼 보이므로 제외
+        if (strict && norm.length <= 30 && correctNorm.length <= 30 && (norm.includes(correctNorm) || correctNorm.includes(norm))) return false;
+        used.add(norm);
+        picked.push(text);
+        return true;
+      }
+
+      (CARD_DISTRACTORS[card.id] || []).forEach(v => accept(v, false));
+
+      if (picked.length < 3) {
+        const type = answerTypeOf(correct);
+        const candidates = all
+          .filter(c => c.id !== card.id)
+          .map(c => ({ card: c, type: answerTypeOf(c.a) }));
+        const tiers = [
+          x => x.card.subject === card.subject && x.type === type,
+          x => x.type === type,
+          x => x.card.subject === card.subject,
+          () => true
+        ];
+        for (const tier of tiers) {
+          if (picked.length >= 3) break;
+          shuffleInPlace(candidates.filter(tier)).forEach(x => {
+            if (picked.length < 3) accept(x.card.a, true);
+          });
+        }
+      }
+
+      return [correct, ...picked.slice(0, 3)];
+    }
+
+    function startQuizTimer() {
+      clearInterval(quizTimerHandle);
+      quizTimerHandle = setInterval(() => {
+        quizSeconds++;
+        document.getElementById('quizTimer').textContent = formatSec(quizSeconds);
+      }, 1000);
+    }
 
     function startQuiz(scopeOverride = null) {
       const all = getAllCards();
@@ -1608,27 +1765,15 @@
       }
 
       quizQueue = pool.slice(0, Math.min(count, pool.length)).map(item => {
-        const others = all.filter(o => o.id !== item.id);
-        for (let i = others.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [others[i], others[j]] = [others[j], others[i]];
-        }
-        const opts = [item.a, ...others.slice(0, 3).map(o => o.a)];
-        for (let i = opts.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [opts[i], opts[j]] = [opts[j], opts[i]];
-        }
-        return { card: item, options: opts, correctAnswer: item.a };
+        const opts = shuffleInPlace(buildQuizOptions(item, all));
+        return { card: item, options: opts, correctAnswer: item.a, correctIndex: opts.indexOf(item.a) };
       });
 
       quizIdx = 0;
       quizScore = 0;
       quizSeconds = 0;
-      clearInterval(quizTimerHandle);
-      quizTimerHandle = setInterval(() => {
-        quizSeconds++;
-        document.getElementById('quizTimer').textContent = formatSec(quizSeconds);
-      }, 1000);
+      document.getElementById('quizTimer').textContent = '00:00';
+      startQuizTimer();
 
       document.getElementById('quizSetup').classList.add('hidden');
       document.getElementById('quizResult').classList.add('hidden');
@@ -1653,10 +1798,10 @@
       const btn = document.getElementById('btnMarkGuessedWrong');
       const isGuessed = state.guessedIds.includes(cardId);
       if (isGuessed) {
-        btn.className = 'px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm';
         btn.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>오답노트에 담김 (찍어서 맞춤)</span>';
       } else {
-        btn.className = 'px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm';
         btn.innerHTML = '<i data-lucide="target" class="w-3.5 h-3.5"></i><span>찍어서 맞춤 · 오답노트에 체크</span>';
       }
       if (window.lucide) lucide.createIcons();
@@ -1853,7 +1998,7 @@
       document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) => `
         <button data-qopt="${i}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-xs sm:text-sm font-medium text-slate-800 transition whitespace-pre-line flex items-start gap-2.5">
           <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-          <span>${opt}</span>
+          <span>${esc(opt)}</span>
         </button>
       `).join('');
 
@@ -1869,8 +2014,7 @@
       if (quizAnswered) return;
       quizAnswered = true;
       const q = quizQueue[quizIdx];
-      const chosen = q.options[optIdx];
-      const isCorrect = chosen === q.correctAnswer;
+      const isCorrect = optIdx === q.correctIndex;
 
       if (isCorrect) {
         quizScore++;
@@ -1887,8 +2031,7 @@
 
       document.querySelectorAll('[data-qopt]').forEach((btn, idx) => {
         btn.disabled = true;
-        const val = q.options[idx];
-        if (val === q.correctAnswer) {
+        if (idx === q.correctIndex) {
           btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 whitespace-pre-line flex items-start gap-2.5';
         } else if (idx === optIdx) {
           btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-xs sm:text-sm font-medium text-red-800 whitespace-pre-line flex items-start gap-2.5';
@@ -1900,7 +2043,7 @@
       const fb = document.getElementById('quizFeedback');
       fb.classList.remove('hidden');
       fb.className = `rounded-xl p-4 text-xs leading-relaxed space-y-3 ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-orange-50 text-orange-900 border border-orange-200'}`;
-      document.getElementById('quizFeedbackText').innerHTML = `<strong>${isCorrect ? '정답입니다!' : '오답입니다 (오답노트에 자동 첨부됨)'}</strong><div class="mt-1">${q.card.note || ''}</div>`;
+      document.getElementById('quizFeedbackText').innerHTML = `<strong>${isCorrect ? '정답입니다!' : '오답입니다 (오답노트에 자동 첨부됨)'}</strong><div class="mt-1">${esc(q.card.note || '')}</div>${isCorrect ? '' : `<div class="mt-1.5 pt-1.5 border-t border-black/10"><strong>정답:</strong> ${esc(q.card.a)}</div>`}`;
 
       const guessBtn = document.getElementById('btnMarkGuessedWrong');
       if (isCorrect) {
@@ -1915,6 +2058,7 @@
 
     function finishQuiz() {
       clearInterval(quizTimerHandle);
+      quizTimerHandle = null;
       hintVideoOpen = false;
       document.getElementById('quizHintFrame').src = '';
       state.quizHistory.push({ date: new Date().toISOString().slice(0, 10), score: quizScore, total: quizQueue.length });
@@ -2051,11 +2195,11 @@
             : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700">❌ 틀린 문제</span>';
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs overflow-hidden flex flex-col justify-between transition">
+          <div class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm overflow-hidden flex flex-col justify-between transition">
             <div>
               ${item.photoDataUrl ? `
                 <div data-open-wrong="${item.kind}:${item.id}" data-open-mode="text" class="h-44 bg-slate-100 overflow-hidden cursor-pointer relative group">
-                  <img src="${item.photoDataUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+                  <img src="${item.photoDataUrl}" alt="${esc(item.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
                   <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-semibold">사진 크게 보기</span>
                 </div>
               ` : ''}
@@ -2067,8 +2211,8 @@
                   </div>
                   <span class="text-[10px] text-slate-400">${item.createdAt}</span>
                 </div>
-                <h4 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${item.title}</h4>
-                ${item.answer ? `<div class="text-xs text-blue-800 bg-blue-50/60 border border-blue-100 rounded-xl p-2.5 whitespace-pre-line line-clamp-3">${item.answer}</div>` : ''}
+                <h4 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${esc(item.title)}</h4>
+                ${item.answer ? `<div class="text-xs text-blue-800 bg-blue-50/60 border border-blue-100 rounded-xl p-2.5 whitespace-pre-line line-clamp-3">${esc(item.answer)}</div>` : ''}
               </div>
             </div>
             <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
@@ -2478,6 +2622,7 @@
       document.getElementById('btnReviewWrongs').addEventListener('click', () => startQuiz('wrong'));
       document.getElementById('btnQuitQuiz').addEventListener('click', () => {
         clearInterval(quizTimerHandle);
+        quizTimerHandle = null;
         hintVideoOpen = false;
         document.getElementById('quizHintFrame').src = '';
         document.getElementById('quizActive').classList.add('hidden');
@@ -2714,8 +2859,14 @@
         const a = document.createElement('a');
         a.href = url;
         a.download = `전기기사_학습기록_${new Date().toISOString().slice(0, 10)}.json`;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(url);
+        // Safari는 클릭 직후 URL을 회수하면 다운로드를 취소하므로 잠시 뒤에 정리한다
+        setTimeout(() => {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 1500);
         showToast('학습 기록 백업 파일이 다운로드됩니다.');
       });
 
@@ -2914,6 +3065,8 @@
       bindEvents();
       bindScratchpadEvents();
       buildFlashDeck(false);
+      const bankCount = document.getElementById('quizBankCount');
+      if (bankCount) bankCount.textContent = DEFAULT_FLASHCARDS.length;
       switchTab(state.activeTab || 'dashboard');
       if (window.lucide) lucide.createIcons();
     });
