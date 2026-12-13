@@ -1994,7 +1994,7 @@
       updateQuickSaveBtn(q.card.id);
 
       document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) => `
-        <button data-qopt="${i}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-xs sm:text-sm font-medium text-slate-800 transition whitespace-pre-line flex items-start gap-2.5">
+        <button data-qopt="${i}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm sm:text-[15px] font-medium text-slate-800 transition whitespace-pre-line flex items-start gap-2.5">
           <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
           <span>${esc(opt)}</span>
         </button>
@@ -2030,11 +2030,11 @@
       document.querySelectorAll('[data-qopt]').forEach((btn, idx) => {
         btn.disabled = true;
         if (idx === q.correctIndex) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 whitespace-pre-line flex items-start gap-2.5';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-[15px] font-bold text-emerald-900 whitespace-pre-line flex items-start gap-2.5';
         } else if (idx === optIdx) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-xs sm:text-sm font-medium text-red-800 whitespace-pre-line flex items-start gap-2.5';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-sm sm:text-[15px] font-medium text-red-800 whitespace-pre-line flex items-start gap-2.5';
         } else {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-xs sm:text-sm text-slate-400 whitespace-pre-line flex items-start gap-2.5';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-sm sm:text-[15px] text-slate-400 whitespace-pre-line flex items-start gap-2.5';
         }
       });
 
