@@ -30,7 +30,7 @@
       overscroll-behavior-y: none;
       padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     }
-    @media (min-width: 768px) {
+    @media (min-width: 1024px) {
       body { padding-bottom: 2.5rem; }
     }
     /* iOS: 버튼·링크 두 번 탭 확대 지연 제거 */
@@ -99,12 +99,12 @@
       </div>
 
       <!-- Desktop Navigation (5 Intuitive Tabs) -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="주 메뉴">
-        <button data-tab="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">커리큘럼</button>
-        <button data-tab="lectures" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">강의실</button>
-        <button data-tab="flashcards" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">단답 암기</button>
-        <button data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">기출 문제풀이</button>
-        <button data-tab="wrongnote" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5">
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="주 메뉴">
+        <button data-tab="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">커리큘럼</button>
+        <button data-tab="lectures" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">강의실</button>
+        <button data-tab="flashcards" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">단답 암기</button>
+        <button data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">기출 문제풀이</button>
+        <button data-tab="wrongnote" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 whitespace-nowrap">
           <span>오답노트</span>
           <span id="navWrongBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-orange-500 text-white">0</span>
         </button>
@@ -438,16 +438,14 @@
           </div>
 
           <!-- Controls -->
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <button id="btnPrevCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <button id="btnPrevCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center justify-center gap-1 whitespace-nowrap">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
               <span>이전</span>
             </button>
-            <div class="flex items-center gap-2">
-              <button id="btnMarkReview" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 transition">다시 보기</button>
-              <button id="btnMarkKnown" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">암기 완료</button>
-            </div>
-            <button id="btnNextCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1">
+            <button id="btnMarkReview" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 transition whitespace-nowrap">다시 보기</button>
+            <button id="btnMarkKnown" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition whitespace-nowrap">암기 완료</button>
+            <button id="btnNextCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center justify-center gap-1 whitespace-nowrap">
               <span>다음</span>
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
@@ -680,7 +678,7 @@
   </main>
 
   <!-- Mobile Bottom Navigation (5 Tabs) -->
-  <nav class="mobile-tabbar md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5" aria-label="모바일 하단 메뉴">
+  <nav class="mobile-tabbar lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5" aria-label="모바일 하단 메뉴">
     <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
       <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
       <span>커리큘럼</span>
@@ -1012,7 +1010,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  <div id="toast" class="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
 
   <script>
     // ==================== VERIFIED DATA (NO 완행 · 특급/급행 + 기출풀이 + 단답) ====================
@@ -1326,7 +1324,7 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${active ? 'bg-white text-[#0f2557] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-white text-[#0f2557] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
       });
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
