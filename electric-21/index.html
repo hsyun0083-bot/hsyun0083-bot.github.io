@@ -1587,7 +1587,7 @@
       document.getElementById('kpiFlash').textContent = `${flashPct}%`;
       document.getElementById('kpiFlashSub').textContent = `${knownCount} / ${allCards.length} 암기 완료`;
       document.getElementById('kpiWrong').textContent = `${totalWrong}문제`;
-      document.getElementById('kpiQuizSub').textContent = `사진 ${state.wrongNotes.length} · 문제 ${probWrongCount}`;
+      document.getElementById('kpiQuizSub').textContent = `사진 ${state.wrongNotes.length} · 문제 ${probWrongCount} · 기출 ${ps.wrong}`;
 
       const overallPct = Math.round((ps.solved / ps.total) * 100);
       document.getElementById('overallPctBadge').textContent = `기출 ${ps.solved}/${ps.total}`;
