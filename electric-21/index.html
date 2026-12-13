@@ -2720,6 +2720,85 @@
       return SUBJECTS.map(x => g[x.id]).filter(Boolean);
     })();
 
+    // ==================== 미니앱(전기기사 기출·오답노트) 기록 1회 이관 ====================
+    // 미니앱 c71dfba9 에 남아 있던 DAY 01·16 풀이 기록과 오답노트(★ 중요문제 포함 14문항)를
+    // 이 페이지의 기출 저장 구조(pastAnswers / pastWrong / pastManual)로 한 번만 합친다.
+    // 플래그가 있으면 다시 덮어쓰지 않으므로, 이후 오답노트에서 뺀 문제나 다시 푼 결과가 유지된다.
+    const MINIAPP_SYNC_KEY = 'ee21_miniapp_sync_v1';
+    const MINIAPP_SYNC_V1 = {
+      records: {
+        p01_01: { t: 1, ok: 0, s: 2 },
+        p01_02: { t: 1, ok: 1, s: 2 },
+        p01_03: { t: 1, ok: 1, s: 3 },
+        p01_04: { t: 1, ok: 0, s: 2 },
+        p01_05: { t: 1, ok: 1, s: 3 },
+        p01_06: { t: 1, ok: 0, s: 2 },
+        p01_07: { t: 1, ok: 0, s: 2 },
+        p01_08: { t: 1, ok: 0, s: 1 },
+        p01_09: { t: 1, ok: 1, s: 3 },
+        p01_10: { t: 1, ok: 1, s: 2 },
+        p01_11: { t: 1, ok: 1, s: 3 },
+        p16_01: { t: 1, ok: 1, s: 1 },
+        p16_02: { t: 1, ok: 1, s: 4 },
+        p16_03: { t: 1, ok: 1, s: 2 },
+        p16_04: { t: 1, ok: 0, s: 1 },
+        p16_05: { t: 1, ok: 1, s: 3 },
+        p16_06: { t: 1, ok: 0, s: 2 },
+        p16_07: { t: 1, ok: 1, s: 2 },
+        p16_08: { t: 1, ok: 1, s: 4 },
+        p16_09: { t: 1, ok: 0, s: 4 },
+        p16_10: { t: 1, ok: 1, s: 4 },
+        p16_11: { t: 1, ok: 1, s: 2 },
+        p16_12: { t: 1, ok: 1, s: 3 },
+        p16_13: { t: 1, ok: 1, s: 4 },
+        p16_14: { t: 1, ok: 1, s: 1 },
+        p16_15: { t: 1, ok: 1, s: 3 },
+        p16_16: { t: 1, ok: 1, s: 4 },
+        p16_17: { t: 1, ok: 1, s: 4 },
+        p16_18: { t: 1, ok: 1, s: 3 },
+        p16_19: { t: 1, ok: 0, s: 3 },
+        p16_20: { t: 1, ok: 1, s: 3 },
+        p16_21: { t: 1, ok: 1, s: 3 },
+        p16_22: { t: 1, ok: 1, s: 3 },
+        p16_23: { t: 1, ok: 1, s: 2 },
+        p16_24: { t: 1, ok: 0, s: 1 },
+        p16_25: { t: 1, ok: 1, s: 4 },
+        p16_26: { t: 1, ok: 1, s: 4 },
+        p16_27: { t: 1, ok: 1, s: 1 },
+        p16_28: { t: 1, ok: 1, s: 1 },
+        p16_29: { t: 1, ok: 0, s: 1 },
+        p16_30: { t: 1, ok: 1, s: 2 }
+      },
+      // 오답노트로 합칠 14문항 (자동 오답 11 + 직접 담음 1 + ★ 중요문제 2)
+      wrong: ['p01_01', 'p01_04', 'p01_06', 'p01_07', 'p01_08', 'p01_11', 'p01_02', 'p01_09',
+              'p16_04', 'p16_06', 'p16_09', 'p16_19', 'p16_24', 'p16_29'],
+      // 사용자가 직접 담았거나 ★로 표시했던 문항은 맞혀도 오답노트에 남도록 직접 담음 목록에도 넣는다
+      manual: ['p01_11', 'p01_02', 'p01_09']
+    };
+    function migrateMiniAppRecordsV1() {
+      try {
+        if (localStorage.getItem(MINIAPP_SYNC_KEY) === '1') return;
+        if (!state.pastAnswers || typeof state.pastAnswers !== 'object') state.pastAnswers = {};
+        if (!Array.isArray(state.pastWrong)) state.pastWrong = [];
+        if (!Array.isArray(state.pastManual)) state.pastManual = [];
+        Object.keys(MINIAPP_SYNC_V1.records).forEach(id => {
+          if (!PAST_BY_ID.has(id)) return;
+          const cur = state.pastAnswers[id];
+          // 이 페이지에서 이미 직접 푼 기록이 있으면 그 기록을 우선한다
+          if (cur && cur.t > 0) return;
+          state.pastAnswers[id] = Object.assign({}, MINIAPP_SYNC_V1.records[id]);
+        });
+        MINIAPP_SYNC_V1.wrong.forEach(id => {
+          if (PAST_BY_ID.has(id) && state.pastWrong.indexOf(id) < 0) state.pastWrong.push(id);
+        });
+        MINIAPP_SYNC_V1.manual.forEach(id => {
+          if (PAST_BY_ID.has(id) && state.pastManual.indexOf(id) < 0) state.pastManual.push(id);
+        });
+        saveState();
+        localStorage.setItem(MINIAPP_SYNC_KEY, '1');
+      } catch (e) {}
+    }
+
     let pastMode = 'day';
     let pastSession = { mode: 'day', arg: null, list: [], pos: 0, answered: false };
     const pastSheetCache = new Map();
@@ -3900,6 +3979,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      migrateMiniAppRecordsV1();
       populateSubjectSelects();
       bindEvents();
       bindScratchpadEvents();
