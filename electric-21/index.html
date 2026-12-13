@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="전기기사 21일" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f2557'/%3E%3Cpath d='M102 34L54 100h34l-10 46 48-66H92l10-46z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <title>전기기사 21일 합격 스튜디오 — 특급·급행 · 기출문제풀이 · 오답노트</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f2557;
+      --blue: #2563eb;
+    }
+    body {
+      font-family: 'Inter', 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-flip-scene {
+      perspective: 1200px;
+    }
+    .card-flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scratchpad-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 sm:pb-10">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-[#0f2557] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-[#0f2557] truncate">전기기사 21일 합격 스튜디오</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">이론(특급·급행) · 기출문제풀이 · 사진/찍은문제 오답노트</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation (5 Intuitive Tabs) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="주 메뉴">
+        <button data-tab="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">커리큘럼</button>
+        <button data-tab="lectures" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">강의실</button>
+        <button data-tab="flashcards" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">단답 암기</button>
+        <button data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">기출 문제풀이</button>
+        <button data-tab="wrongnote" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5">
+          <span>오답노트</span>
+          <span id="navWrongBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-orange-500 text-white">0</span>
+        </button>
+      </nav>
+
+      <!-- Utility Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnOpenDrive" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+          <span>드라이브</span>
+        </button>
+        <button id="btnOpenBackup" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:bg-slate-100 transition" title="학습 기록 백업/복원" aria-label="학습 기록 백업">
+          <i data-lucide="database" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ==================== TAB 1: DASHBOARD & 21-DAY CURRICULUM ==================== -->
+    <section id="view-dashboard" class="tab-view space-y-5">
+      <!-- Hero Banner with D-Day -->
+      <div class="bg-gradient-to-r from-[#0f2557] via-[#17357a] to-[#1e40af] text-white rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-medium">
+              <i data-lucide="zap" class="w-3 h-3"></i>
+              <span>특급·급행 단기 완성 · 21일 788문제</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold">오늘의 전기기사 필기 학습</h2>
+            <p class="text-xs sm:text-sm text-blue-100">특급·급행 이론 강의, 힌트 영상이 붙은 기출 문제풀이, 사진·찍은문제 오답노트를 한 번에.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 flex items-center gap-3 self-start sm:self-auto">
+            <div class="text-center">
+              <div id="ddayDisplay" class="text-2xl font-extrabold tracking-tight">D-60</div>
+              <div class="text-[11px] text-blue-200">목표 시험일</div>
+            </div>
+            <div class="border-l border-white/20 pl-3">
+              <label for="examDateInput" class="block text-[11px] text-blue-100 mb-1">시험일 변경</label>
+              <input id="examDateInput" type="date" class="text-xs text-slate-900 bg-white rounded-lg px-2 py-1 font-medium focus:outline-none focus:ring-2 focus:ring-blue-300" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Big Intuitive Action Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="heroNextDayBtn" class="text-left p-4 rounded-2xl bg-white border-2 border-blue-100 hover:border-blue-400 hover:shadow-sm transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i data-lucide="play" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="heroNextDayLabel" class="text-xs font-extrabold text-blue-700">다음 추천 강의 · DAY 01</div>
+            <div class="text-sm font-bold text-slate-900 truncate mt-0.5">급행 강의 바로 듣기</div>
+            <div class="text-[11px] text-slate-500">해당 DAY 타임스탬프로 이동</div>
+          </div>
+        </button>
+
+        <button id="heroSolveBtn" class="text-left p-4 rounded-2xl bg-white border-2 border-emerald-100 hover:border-emerald-400 hover:shadow-sm transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i data-lucide="edit-3" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-emerald-700">힌트 영상 포함 문제풀이</div>
+            <div class="text-sm font-bold text-slate-900 truncate mt-0.5">기출 문제 바로 풀기</div>
+            <div class="text-[11px] text-slate-500">오답·찍어서 맞춘 문제 원클릭 저장</div>
+          </div>
+        </button>
+
+        <button id="heroAddPhotoWrongBtn" class="text-left p-4 rounded-2xl bg-white border-2 border-orange-100 hover:border-orange-400 hover:shadow-sm transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-orange-600">사진 · 텍스트 오답 등록</div>
+            <div class="text-sm font-bold text-slate-900 truncate mt-0.5">찍은 문제 오답노트 넣기</div>
+            <div class="text-[11px] text-slate-500">사진 촬영·앨범 첨부 + 기출 영상</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>21일 이론 진도</span>
+            <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+          </div>
+          <div id="kpiTheory" class="text-2xl font-bold text-slate-900">0 / 21</div>
+          <div class="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div id="kpiTheoryBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>단원별 기출(788제)</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div id="kpiPractice" class="text-2xl font-bold text-slate-900">0 / 21</div>
+          <div class="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div id="kpiPracticeBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>필수 단답 암기율</span>
+            <i data-lucide="layers" class="w-4 h-4 text-violet-600"></i>
+          </div>
+          <div id="kpiFlash" class="text-2xl font-bold text-slate-900">0%</div>
+          <div id="kpiFlashSub" class="text-[11px] text-slate-500 mt-1">0 / 31 암기 완료</div>
+        </div>
+        <button id="kpiWrongCardBtn" class="text-left bg-white rounded-xl p-4 border border-slate-200 hover:border-orange-300 shadow-xs transition">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>오답노트 누적</span>
+            <i data-lucide="bookmark-x" class="w-4 h-4 text-orange-500"></i>
+          </div>
+          <div id="kpiWrong" class="text-2xl font-bold text-slate-900">0문제</div>
+          <div id="kpiQuizSub" class="text-[11px] text-slate-500 mt-1">사진 0 · 문제 0</div>
+        </button>
+      </div>
+
+      <!-- Subject Progress Chart + Quick Playlists -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">과목별 진도율 (이론 + 기출)</h3>
+              <p class="text-xs text-slate-500">6개 과목 21일 커리큘럼 기준</p>
+            </div>
+            <span id="overallPctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700">전체 0%</span>
+          </div>
+          <div class="relative h-56">
+            <canvas id="subjectChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900">내 유튜브 핵심 재생목록</h3>
+            <button id="quickExpressPlaylistBtn" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/40 transition flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">⚡ 특급 이론 재생목록</div>
+                <div class="text-[11px] text-slate-500">초단기 압축 핵심 이론 모음</div>
+              </div>
+            </button>
+            <button id="heroPlaylistBtn" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 transition flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                <i data-lucide="list-video" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">🎬 기출문제 풀이 재생목록</div>
+                <div class="text-[11px] text-slate-500">공유한 기출풀이 영상 모음</div>
+              </div>
+            </button>
+            <button id="quickDandapBtn" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-violet-300 hover:bg-violet-50/40 transition flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">🎧 전과목 통합 필수단답 강의</div>
+                <div class="text-[11px] text-slate-500">드라이브 PDF 100% 호환 · 5시간 39분</div>
+              </div>
+            </button>
+          </div>
+          <button id="quickOtBtn" class="w-full py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600 transition">
+            오리엔테이션 (21일 공부법) 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- 21-Day Curriculum List -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">21일 완성 커리큘럼 (DAY 01 ~ DAY 21)</h3>
+            <p class="text-xs text-slate-500">이론은 <strong>특급·급행</strong>으로 빠르게 끝내고, 바로 <strong>기출 문제 풀기</strong>로 실전 점검하세요.</p>
+          </div>
+          <div id="curriculumFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
+        </div>
+        <div id="curriculumList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: YOUTUBE LECTURE ROOM (이론 / 기출풀이 / 단답) ==================== -->
+    <section id="view-lectures" class="tab-view hidden space-y-5">
+      <!-- Clear 3-Category Lecture Switcher -->
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-slate-500 px-2">강의 분류:</span>
+        <div id="lectureCategoryTabs" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Video Player + Chapters + Memo -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="aspect-video bg-slate-900 relative overflow-hidden">
+              <a id="ytThumbCard" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f2557] via-slate-900 to-slate-950 text-white">
+                <img id="ytThumbImg" src="" alt="유튜브 강의 썸네일" class="hidden absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-[1.02] transition duration-300" />
+                <div class="relative z-10 flex flex-col items-center gap-2.5 px-4 text-center">
+                  <div class="w-16 h-16 rounded-2xl bg-red-600 group-hover:bg-red-500 shadow-lg flex items-center justify-center transition group-hover:scale-105">
+                    <i data-lucide="play" class="w-8 h-8 fill-white text-white ml-0.5"></i>
+                  </div>
+                  <span id="ytThumbBtnText" class="px-4 py-1.5 rounded-full bg-black/70 backdrop-blur text-xs sm:text-sm font-bold">YouTube에서 바로 재생 (오류 없음 · 배속/PiP 지원)</span>
+                </div>
+              </a>
+              <iframe id="ytPlayer" class="hidden w-full h-full" src="" title="유튜브 강의 플레이어" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span id="playerBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 text-blue-700">이론 · 특급</span>
+                    <span id="playerChannel" class="text-xs text-slate-500">전기는빠지직(송건웅)</span>
+                  </div>
+                  <h2 id="playerTitle" class="text-sm sm:text-base font-bold text-slate-900">강의를 선택해주세요</h2>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 self-start">
+                  <button id="btnToggleLecEmbed" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">내장 재생</button>
+                  <a id="playerExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white hover:bg-red-700 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>유튜브로 보기</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Chapters -->
+              <div id="playerChaptersWrap" class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600"></i>
+                  <span>챕터 타임라인 (클릭 시 해당 구간 이동)</span>
+                </div>
+                <div id="playerChapters" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Study Memo -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="lectureMemo" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5 text-blue-600"></i>
+                <span>이 강의 필기 메모 (자동 저장)</span>
+              </label>
+              <span id="memoStatus" class="text-[11px] text-slate-400">저장됨</span>
+            </div>
+            <textarea id="lectureMemo" rows="4" placeholder="핵심 공식, 헷갈리는 개념, 다시 볼 타임스탬프를 메모해 두세요..." class="w-full rounded-xl border border-slate-200 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
+          </div>
+        </div>
+
+        <!-- Lecture Catalog Sidebar -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col gap-3 max-h-[760px]">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">강의 목록</h3>
+              <span id="lectureCountBadge" class="text-[11px] text-slate-500">18강</span>
+            </div>
+            <select id="lectureSubjectFilter" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">전체 과목 보기</option>
+            </select>
+          </div>
+          <div id="lectureCatalog" class="overflow-y-auto space-y-2 pr-1 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS (PDF VERIFIED) ==================== -->
+    <section id="view-flashcards" class="tab-view hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">필수 단답 암기카드</h2>
+            <p class="text-xs text-slate-500">드라이브 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">[12349통합필수단답]</code> PDF 핵심 단답 + 나만의 카드 추가</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnToggleReviewOnly" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition">다시 보기만</button>
+            <button id="btnShuffleCards" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>섞기</span>
+            </button>
+            <button id="btnAddCard" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f2557] text-white hover:bg-blue-900 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>카드 추가</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="flashSubjectFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Flip Card Container -->
+        <div class="max-w-2xl mx-auto pt-2 space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span id="flashCounter">1 / 31</span>
+            <span id="flashStatusText">카드를 클릭하면 정답이 표시됩니다</span>
+          </div>
+
+          <div id="flashCardScene" class="card-flip-scene cursor-pointer select-none">
+            <div id="flashCardInner" class="card-flip-inner">
+              <!-- Front -->
+              <div class="card-face bg-gradient-to-br from-white to-slate-50 rounded-2xl border-2 border-slate-200 p-6 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <span id="fcFrontSubject" class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700">회로이론</span>
+                  <span id="fcFrontSource" class="text-[11px] text-slate-400">PDF p.3</span>
+                </div>
+                <div class="my-6 text-center">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">QUESTION</div>
+                  <p id="fcQuestion" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></p>
+                </div>
+                <div class="text-center text-xs text-blue-600 font-semibold flex items-center justify-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  <span>클릭해서 정답·공식 확인</span>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="card-face card-face-back bg-[#0f2557] text-white rounded-2xl border-2 border-[#0f2557] p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                  <span id="fcBackSubject" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-white">회로이론</span>
+                  <span class="text-[11px] text-blue-200">정답 / 핵심 공식</span>
+                </div>
+                <div class="my-5 text-center space-y-2">
+                  <p id="fcAnswer" class="text-base sm:text-lg font-bold leading-relaxed whitespace-pre-line"></p>
+                  <p id="fcNote" class="text-xs text-blue-200 leading-relaxed"></p>
+                </div>
+                <div class="text-center text-[11px] text-blue-200">다시 클릭하면 질문으로 돌아갑니다</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="btnPrevCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>이전</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="btnMarkReview" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 transition">다시 보기</button>
+              <button id="btnMarkKnown" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">암기 완료</button>
+            </div>
+            <button id="btnNextCard" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1">
+              <span>다음</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Card Index Table -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">전체 단답 리스트</h3>
+          <span id="flashListCount" class="text-xs text-slate-500">31개</span>
+        </div>
+        <div id="flashListContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PRACTICE PROBLEM SOLVING (WITH HINT VIDEO & ONE-TAP WRONG NOTE) ==================== -->
+    <section id="view-quiz" class="tab-view hidden space-y-5">
+      <!-- Problem Launcher -->
+      <div id="quizSetup" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">기출 문제풀이 (힌트 영상 + 원클릭 오답노트)</h2>
+            <p class="text-xs text-slate-500">틀린 문제는 자동 저장되고, <strong>찍어서 맞춘 문제</strong>도 버튼 하나로 바로 오답노트에 담을 수 있습니다.</p>
+          </div>
+          <button id="btnGoWrongTab" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-orange-700 hover:bg-orange-100 transition self-start sm:self-auto">
+            <i data-lucide="bookmark-x" class="w-3.5 h-3.5"></i>
+            <span>오답노트 바로가기</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="quizSubjectSelect" class="block text-xs font-semibold text-slate-700 mb-1">출제 과목</label>
+            <select id="quizSubjectSelect" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">전과목 통합 랜덤</option>
+              <option value="wrong">오답노트 문제만 다시 풀기</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizCountSelect" class="block text-xs font-semibold text-slate-700 mb-1">문항 수</label>
+            <select id="quizCountSelect" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="5">5문제 (가볍게)</option>
+              <option value="10" selected>10문제 (추천)</option>
+              <option value="20">20문제 (실전 모의)</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button id="btnStartQuiz" class="w-full py-2.5 px-4 rounded-xl bg-[#0f2557] text-white text-xs font-bold hover:bg-blue-900 transition inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>문제풀이 시작하기</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Problem Solving Panel -->
+      <div id="quizActive" class="hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="quizProgressBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">1 / 10</span>
+            <span id="quizSubjectBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">회로이론</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnToggleScratchpad" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition">
+              <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+              <span>펜슬 풀이</span>
+            </button>
+            <button id="btnToggleHintVideo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold transition">
+              <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+              <span>힌트 기출영상</span>
+            </button>
+            <button id="btnQuickSaveWrong" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-bold transition">
+              <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+              <span>오답노트 담기</span>
+            </button>
+            <span id="quizTimer" class="text-slate-500 font-mono pl-1">00:00</span>
+            <button id="btnQuitQuiz" class="text-slate-400 hover:text-slate-700">종료</button>
+          </div>
+        </div>
+
+        <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-blue-600 transition-all duration-300" style="width:10%"></div>
+        </div>
+
+        <div class="py-1">
+          <h3 id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h3>
+        </div>
+
+        <!-- Inline Hint Video Drawer (Subject Past-Exam Video + User Playlist) -->
+        <div id="quizHintVideoWrap" class="hidden rounded-2xl border border-red-200 bg-red-50/30 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="btnHintSubjectVideo" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0f2557] text-white">과목 기출풀이 영상</button>
+              <button id="btnHintPlaylistVideo" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-100 text-red-700 hover:bg-red-200">내 기출 재생목록</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="quizHintExternal" href="https://youtube.com/playlist?list=PLEHl7geyCStc" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-red-600 hover:underline inline-flex items-center gap-1">
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+                <span>유튜브로 열기</span>
+              </a>
+              <button id="btnCloseHintVideo" class="text-xs font-bold text-slate-500 hover:text-slate-800">닫기</button>
+            </div>
+          </div>
+          <div class="aspect-video bg-slate-900 rounded-xl overflow-hidden relative">
+            <a id="quizHintThumbCard" href="https://youtube.com/playlist?list=PLEHl7geyCStc" target="_blank" rel="noopener noreferrer" class="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f2557] via-slate-900 to-slate-950 text-white">
+              <img id="quizHintThumbImg" src="" alt="힌트 기출 영상 썸네일" class="hidden absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 transition" />
+              <div class="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-red-600 group-hover:bg-red-500 shadow-lg flex items-center justify-center transition group-hover:scale-105">
+                  <i data-lucide="play" class="w-7 h-7 fill-white text-white ml-0.5"></i>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-black/75 text-xs font-bold">YouTube에서 힌트 기출영상 바로 재생</span>
+              </div>
+            </a>
+            <iframe id="quizHintFrame" class="hidden w-full h-full" src="" title="힌트 기출문제 풀이 영상" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p id="quizHintCaption" class="text-[11px] text-slate-600"></p>
+        </div>
+
+        <!-- Apple Pencil Calculation Scratchpad -->
+        <div id="quizScratchpadWrap" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/30 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-indigo-900 inline-flex items-center gap-1 mr-1">
+                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-indigo-600"></i>
+                <span>애플펜슬 계산 풀이</span>
+              </span>
+              <button type="button" data-qpen-color="#0f172a" class="qpen-color w-6 h-6 rounded-full bg-slate-900 ring-2 ring-offset-1 ring-blue-500" title="검정 펜"></button>
+              <button type="button" data-qpen-color="#2563eb" class="qpen-color w-6 h-6 rounded-full bg-blue-600" title="파랑 펜"></button>
+              <button type="button" data-qpen-color="#dc2626" class="qpen-color w-6 h-6 rounded-full bg-red-600" title="빨강 펜"></button>
+              <button type="button" id="btnQPenEraser" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">지우개</button>
+              <button type="button" id="btnQPenUndo" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">실행취소</button>
+              <button type="button" id="btnQPenClear" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">전체 지우기</button>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="btnQPenOnly" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50" title="켜면 애플펜슬 입력만 인식하고 손바닥 터치를 무시합니다">손바닥 무시 OFF</button>
+              <button type="button" id="btnQPenTall" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">넓게</button>
+              <button type="button" id="btnQPenSave" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white hover:bg-indigo-700">풀이 저장</button>
+            </div>
+          </div>
+          <div id="quizScratchBox" class="relative rounded-xl border border-slate-200 overflow-hidden bg-white h-[260px] sm:h-[320px]">
+            <canvas id="quizScratchCanvas" class="scratchpad-grid w-full h-full block cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-2 right-2.5 text-[10px] text-slate-400 bg-white/80 px-2 py-0.5 rounded-md">
+              애플펜슬·터치로 공식 계산 (오답 저장 시 필기도 함께 저장)
+            </div>
+          </div>
+        </div>
+
+        <div id="quizOptions" class="space-y-2.5"></div>
+
+        <!-- Feedback + One-Tap "Guessed Right -> Save to Wrong Note" Action -->
+        <div id="quizFeedback" class="hidden rounded-xl p-4 text-xs leading-relaxed space-y-3">
+          <div id="quizFeedbackText"></div>
+          <div id="quizPostActions" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnMarkGuessedWrong" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                <span>찍어서 맞춤 · 오답노트에 체크</span>
+              </button>
+              <button id="btnFeedbackHintVideo" class="px-3 py-2 rounded-xl bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold transition inline-flex items-center gap-1">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                <span>기출 해설 영상 보기</span>
+              </button>
+            </div>
+            <button id="btnNextQuestion" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">다음 문제</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result Panel -->
+      <div id="quizResult" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-xs text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 mx-auto flex items-center justify-center">
+          <i data-lucide="award" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">문제풀이 채점 완료!</h3>
+          <p id="quizResultSummary" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <button id="btnRetryQuiz" class="px-4 py-2 rounded-xl bg-[#0f2557] text-white text-xs font-bold hover:bg-blue-900 transition">새 문제 풀기</button>
+          <button id="btnReviewWrongs" class="px-4 py-2 rounded-xl border border-orange-200 bg-orange-50 text-orange-700 text-xs font-bold hover:bg-orange-100 transition">오답만 다시 풀기</button>
+          <button id="btnOpenWrongFromRes" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition">오답노트에서 영상 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DEDICATED WRONG NOTE (PHOTO + WRONG + GUESSED + VIDEO) ==================== -->
+    <section id="view-wrongnote" class="tab-view hidden space-y-5">
+      <!-- Top Action Header -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">나만의 오답노트</h2>
+              <span id="wrongCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">0문제</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">틀린 문제, 찍어서 맞춘 문제, 사진 찍은 문제를 텍스트 해설과 기출 영상으로 한 번에 복습하세요.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnWrongPlaylistQuick" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-red-50 text-red-600 hover:bg-red-100 transition">
+              <i data-lucide="list-video" class="w-4 h-4"></i>
+              <span>기출 영상 재생목록</span>
+            </button>
+            <button id="btnOpenAddWrong" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f2557] text-white hover:bg-blue-900 shadow-xs transition">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>사진 · 텍스트 오답 추가</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="wrongSearchInput" type="text" placeholder="틀린 문제 제목, 공식, 메모 검색..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-wtype="all" class="wtype-btn px-3 py-2 rounded-xl text-xs font-semibold shrink-0">전체</button>
+            <button data-wtype="wrong" class="wtype-btn px-3 py-2 rounded-xl text-xs font-semibold shrink-0">❌ 틀린 문제</button>
+            <button data-wtype="guessed" class="wtype-btn px-3 py-2 rounded-xl text-xs font-semibold shrink-0">🎯 찍어서 맞춤</button>
+            <button data-wtype="photo" class="wtype-btn px-3 py-2 rounded-xl text-xs font-semibold shrink-0">📸 찍은 사진</button>
+          </div>
+        </div>
+        <div id="wrongSubjectFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Wrong Items Grid -->
+      <div id="wrongList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation (5 Tabs) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5 h-16" aria-label="모바일 하단 메뉴">
+    <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span>커리큘럼</span>
+    </button>
+    <button data-tab="lectures" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
+      <i data-lucide="play-circle" class="w-5 h-5"></i>
+      <span>강의실</span>
+    </button>
+    <button data-tab="flashcards" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
+      <i data-lucide="layers" class="w-5 h-5"></i>
+      <span>단답암기</span>
+    </button>
+    <button data-tab="quiz" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
+      <i data-lucide="edit-3" class="w-5 h-5"></i>
+      <span>문제풀이</span>
+    </button>
+    <button data-tab="wrongnote" class="mobile-nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
+      <i data-lucide="bookmark-x" class="w-5 h-5"></i>
+      <span>오답노트</span>
+      <span id="mobileWrongBadge" class="hidden absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: ADD PHOTO / TEXT WRONG PROBLEM ==================== -->
+  <div id="addWrongModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">오답노트에 문제 추가</h3>
+          <p class="text-[11px] text-slate-500">사진을 찍어 올리거나 텍스트·기출 영상 링크를 함께 저장하세요.</p>
+        </div>
+        <button data-close-modal="addWrongModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addWrongForm" class="space-y-3.5">
+        <div class="space-y-2">
+          <span class="block text-xs font-bold text-slate-700">1. 문제 사진 첨부 (선택)</span>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/50 hover:bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>카메라로 찍기</span>
+              <input id="wrongCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="image" class="w-4 h-4"></i>
+              <span>앨범에서 선택</span>
+              <input id="wrongGalleryInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="wrongPhotoPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img id="wrongPhotoPreview" src="" alt="첨부한 문제 사진 미리보기" class="w-full max-h-56 object-contain" />
+            <button type="button" id="btnClearWrongPhoto" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-semibold hover:bg-slate-900">사진 삭제</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="wrongSubjectInput" class="block text-xs font-bold text-slate-700 mb-1">2. 과목</label>
+            <select id="wrongSubjectInput" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 font-medium"></select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="wrongTitleInput" class="block text-xs font-bold text-slate-700 mb-1">3. 문제 제목 / 회차 (필수)</label>
+            <input id="wrongTitleInput" type="text" required placeholder="예: 2025 1회 회로이론 14번 · 라플라스 변환" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="wrongTextInput" class="block text-xs font-bold text-slate-700 mb-1">4. 문제 텍스트 / 틀린 이유 (선택)</label>
+          <textarea id="wrongTextInput" rows="2" placeholder="문제 지문이나 내가 헷갈린 부분을 적어두세요..." class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div>
+          <label for="wrongAnswerInput" class="block text-xs font-bold text-slate-700 mb-1">5. 정답 및 핵심 풀이·공식</label>
+          <textarea id="wrongAnswerInput" rows="2" placeholder="정답과 다시 안 틀리기 위한 핵심 공식을 적어두세요..." class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="youtube" class="w-4 h-4 text-red-600"></i>
+              <span>6. 기출풀이 영상 연결</span>
+            </span>
+            <span class="text-[10px] text-slate-500">비워두면 내 기출 재생목록 자동 연결</span>
+          </div>
+          <select id="wrongVideoPreset" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white font-medium">
+            <option value="playlist">내 기출문제 재생목록 (PLEHl7geyCStc)</option>
+            <option value="subject_q">선택한 과목의 시하끝하 기출풀이 영상</option>
+            <option value="custom">유튜브 영상 링크 직접 붙여넣기</option>
+          </select>
+          <div id="wrongCustomVideoWrap" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="wrongCustomUrl" type="url" placeholder="https://youtu.be/... 또는 재생목록 URL" class="sm:col-span-2 text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="wrongCustomTime" type="text" placeholder="시작시간 (예: 12:30)" class="text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="addWrongModal" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">취소</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2557] text-white hover:bg-blue-900">오답노트에 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WRONG DETAIL (PHOTO + TEXT + VIDEO) ==================== -->
+  <div id="wrongDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 mb-1 flex-wrap">
+            <span id="wdSubjectBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-orange-100 text-orange-700">회로이론</span>
+            <span id="wdTypeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">찍은 문제</span>
+            <span id="wdDateText" class="text-[11px] text-slate-400"></span>
+          </div>
+          <h3 id="wdTitle" class="text-sm sm:text-base font-bold text-slate-900 leading-snug"></h3>
+        </div>
+        <button data-close-modal="wrongDetailModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-4 pt-2.5 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-2">
+        <button id="wdTabText" class="py-2 text-xs font-bold border-b-2 border-[#0f2557] text-[#0f2557] whitespace-nowrap text-center">📄 사진 · 텍스트 해설</button>
+        <button id="wdTabVideo" class="py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap inline-flex items-center justify-center gap-1">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5 text-red-500 shrink-0"></i>
+          <span>기출풀이 영상</span>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div id="wdPanelText" class="space-y-4">
+          <div id="wdPhotoWrap" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img id="wdPhotoImg" src="" alt="찍은 오답 문제 사진" class="w-full max-h-[360px] object-contain cursor-zoom-in" />
+            <div class="px-3 py-1.5 bg-slate-100 text-[11px] text-slate-500 text-center">사진을 클릭하면 크게 볼 수 있습니다</div>
+          </div>
+
+          <div id="wdSketchWrap" class="hidden rounded-xl overflow-hidden border border-indigo-200 bg-white">
+            <div class="px-3 py-1.5 bg-indigo-50/70 border-b border-indigo-100 flex items-center justify-between text-[11px] font-bold text-indigo-800">
+              <span>✏️ 저장된 애플펜슬 계산 풀이</span>
+              <button type="button" id="btnDeleteWdSketch" class="text-slate-500 hover:text-red-600 font-semibold">필기 삭제</button>
+            </div>
+            <img id="wdSketchImg" src="" alt="저장된 계산 풀이 필기" class="scratchpad-grid w-full max-h-[280px] object-contain cursor-zoom-in" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-900">애플펜슬 다시 풀기</span>
+              <button type="button" id="btnToggleWdScratch" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">펜슬 풀이판 열기</button>
+            </div>
+            <div id="wdScratchWrap" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/30 p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-wdpen-color="#0f172a" class="wdpen-color w-5 h-5 rounded-full bg-slate-900 ring-2 ring-offset-1 ring-blue-500" title="검정"></button>
+                  <button type="button" data-wdpen-color="#2563eb" class="wdpen-color w-5 h-5 rounded-full bg-blue-600" title="파랑"></button>
+                  <button type="button" data-wdpen-color="#dc2626" class="wdpen-color w-5 h-5 rounded-full bg-red-600" title="빨강"></button>
+                  <button type="button" id="btnWdPenEraser" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-slate-200 text-slate-700">지우개</button>
+                  <button type="button" id="btnWdPenUndo" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-600">취소</button>
+                  <button type="button" id="btnWdPenClear" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-600">지우기</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="btnWdPenOnly" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-indigo-200 text-indigo-700">손바닥 무시 OFF</button>
+                  <button type="button" id="btnWdPenSave" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white hover:bg-indigo-700">필기 저장</button>
+                </div>
+              </div>
+              <div class="rounded-lg border border-slate-200 overflow-hidden bg-white h-[240px]">
+                <canvas id="wdScratchCanvas" class="scratchpad-grid w-full h-full block cursor-crosshair"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-slate-700">문제 내용 / 틀린 이유</div>
+            <div id="wdQuestionText" class="text-xs sm:text-sm text-slate-800 bg-slate-50 rounded-xl p-3.5 border border-slate-200 whitespace-pre-line leading-relaxed"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="wdMemoEdit" class="text-xs font-bold text-blue-800">정답 및 해설 메모 (수정 가능)</label>
+              <button id="btnSaveWdMemo" class="text-xs font-bold text-blue-600 hover:text-blue-800">메모 저장</button>
+            </div>
+            <textarea id="wdMemoEdit" rows="4" class="w-full text-xs sm:text-sm text-slate-900 bg-blue-50/40 rounded-xl p-3.5 border border-blue-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <div id="wdPanelVideo" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="wdSwitchAssigned" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f2557] text-white">연결된 영상</button>
+              <button id="wdSwitchPlaylist" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100">내 기출 재생목록</button>
+              <button id="wdSwitchSubjectQ" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">과목별 기출풀이</button>
+            </div>
+            <a id="wdVideoExternal" href="https://youtube.com/playlist?list=PLEHl7geyCStc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:underline">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>유튜브로 열기</span>
+            </a>
+          </div>
+          <div class="aspect-video bg-slate-900 rounded-xl overflow-hidden relative">
+            <a id="wdThumbCard" href="https://youtube.com/playlist?list=PLEHl7geyCStc" target="_blank" rel="noopener noreferrer" class="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f2557] via-slate-900 to-slate-950 text-white">
+              <img id="wdThumbImg" src="" alt="오답 해설 기출 영상 썸네일" class="hidden absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 transition" />
+              <div class="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-red-600 group-hover:bg-red-500 shadow-lg flex items-center justify-center transition group-hover:scale-105">
+                  <i data-lucide="play" class="w-7 h-7 fill-white text-white ml-0.5"></i>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-black/75 text-xs font-bold">YouTube에서 기출풀이 영상 바로 재생</span>
+                <span class="text-[11px] text-slate-300">오류 153 없이 유튜브 앱·브라우저에서 바로 열립니다</span>
+              </div>
+            </a>
+            <iframe id="wdVideoFrame" class="hidden w-full h-full" src="" title="오답 해설 기출 영상" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p id="wdVideoCaption" class="text-xs text-slate-500"></p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <button id="btnRemoveWdItem" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition inline-flex items-center gap-1.5">
+          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+          <span>완벽 이해 (오답 제거)</span>
+        </button>
+        <button data-close-modal="wrongDetailModal" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+    <button id="btnCloseLightbox" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/30">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="확대된 문제 사진" class="max-w-full max-h-[90vh] object-contain rounded-lg" />
+  </div>
+
+  <!-- Drive Materials Modal -->
+  <div id="driveModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">구글 드라이브 학습 자료함</h3>
+        <button data-close-modal="driveModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">경로: <strong class="text-slate-700">Drive &gt; 개인 &gt; 전기기사</strong></p>
+      <div class="space-y-2.5">
+        <a href="https://drive.google.com/file/d/11nzQmKA-pQ13XIQhfQDwM7g-4G-Vvc7q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="block p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-900">2027 시하끝하 전기기사 필기 이론서</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">단원별 기출 788문제 포함 · PDF (60.2 MB)</div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+          </div>
+        </a>
+        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+          <a href="https://drive.google.com/file/d/14YsISVy9n0y6jXTMdWLm7kGQ3k1cO2JA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="flex items-start justify-between gap-2 group">
+            <div>
+              <div class="text-xs font-bold text-slate-900 group-hover:text-blue-700">[12349통합필수단답] 전과목 핵심 단답</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">전기는빠지직(송건웅) Ver1 · PDF 87p</div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+          </a>
+          <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
+            <span class="text-[11px] text-slate-600">PDF 열기 비밀번호: <strong class="font-mono text-slate-900">12349</strong></span>
+            <button id="btnCopyPw" class="text-[11px] font-bold text-blue-600 hover:text-blue-800">복사</button>
+          </div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1hHyfuWAIEnXip7BKickOMrn8f0VhENB4" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
+          전기기사 폴더 전체 열기
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Flashcard Modal -->
+  <div id="addCardModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">나만의 단답·기출 문제 추가</h3>
+        <button data-close-modal="addCardModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addCardForm" class="space-y-3">
+        <div>
+          <label for="newCardSubject" class="block text-xs font-semibold text-slate-700 mb-1">과목</label>
+          <select id="newCardSubject" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50"></select>
+        </div>
+        <div>
+          <label for="newCardQuestion" class="block text-xs font-semibold text-slate-700 mb-1">질문 (앞면)</label>
+          <input id="newCardQuestion" type="text" required placeholder="예: 변압기 병렬운전 조건 4가지는?" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label for="newCardAnswer" class="block text-xs font-semibold text-slate-700 mb-1">정답 / 공식 (뒷면)</label>
+          <textarea id="newCardAnswer" rows="3" required placeholder="예: 극성 일치, 권수비 일치, %임피던스 강하 일치, 저항과 누설리액턴스 비 일치" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="addCardModal" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0f2557] text-white hover:bg-blue-900">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">학습 기록 백업 / 복원</h3>
+        <button data-close-modal="backupModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">진도 체크, 강의 메모, 찍은 문제 사진·찍어서 맞춘 오답노트, 추가 단답 카드를 JSON 파일로 저장·복원합니다.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btnExportJson" class="py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>JSON 내보내기</span>
+        </button>
+        <label class="py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>JSON 불러오기</span>
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+        <span class="text-[11px] text-slate-400">모든 기록을 초기화하려면 우측 버튼 클릭</span>
+        <button id="btnResetAll" class="text-xs font-semibold text-red-600 hover:underline">전체 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // ==================== VERIFIED DATA (NO 완행 · 특급/급행 + 기출풀이 + 단답) ====================
+    const USER_EXPRESS_PLAYLIST_ID = 'PLSlL6HG9Ndho';
+    const USER_EXPRESS_PLAYLIST_URL = 'https://youtube.com/playlist?list=PLSlL6HG9Ndho&si=tAkJuhACF8f3j-BR';
+    const USER_PAST_PLAYLIST_ID = 'PLEHl7geyCStc';
+    const USER_PAST_PLAYLIST_URL = 'https://youtube.com/playlist?list=PLEHl7geyCStc&si=z1wzQEzSNoEMD3mm';
+
+    const SUBJECTS = [
+      { id: 'circuit', name: '회로이론', color: '#ea580c', bg: 'bg-orange-100', text: 'text-orange-700', teacher: '전기는빠지직(송건웅)', days: [1,2,3,4], questions: 100, qVideoId: 'F7MRKwxZc2w' },
+      { id: 'control', name: '제어공학', color: '#ca8a04', bg: 'bg-amber-100', text: 'text-amber-700', teacher: '전기는빠지직(송건웅)', days: [5,6], questions: 78, qVideoId: 'ikLIjjROqd0' },
+      { id: 'emag', name: '전기자기학', color: '#16a34a', bg: 'bg-green-100', text: 'text-green-700', teacher: '전기뿌수기(남민수)', days: [7,8,9,10], questions: 154, qVideoId: 's09foSDNbLs' },
+      { id: 'machine', name: '전기기기', color: '#0d9488', bg: 'bg-teal-100', text: 'text-teal-700', teacher: '전기뿌수기(남민수)', days: [11,12,13,14,15], questions: 170, qVideoId: 'OOlCk1ibUlY' },
+      { id: 'power', name: '전력공학', color: '#2563eb', bg: 'bg-blue-100', text: 'text-blue-700', teacher: '전기는빠지직(송건웅)', days: [16,17,18,19], questions: 152, qVideoId: '_bchm41yYb8' },
+      { id: 'kec', name: '전기설비기술기준(KEC)', color: '#7c3aed', bg: 'bg-violet-100', text: 'text-violet-700', teacher: '전기뿌수기(남민수)', days: [20,21], questions: 134, qVideoId: 'FZOhC2BTQ3M' }
+    ];
+
+    // Categories: 'theory' (이론 강의: 특급·급행), 'practice' (기출 문제 풀이 강의), 'dandap' (단답 강의)
+    const LECTURES = [
+      // === 이론 강의 (특급 · 급행) ===
+      { id: 'user_express_playlist', category: 'theory', subject: 'all', type: '특급', playlistId: USER_EXPRESS_PLAYLIST_ID, externalUrl: USER_EXPRESS_PLAYLIST_URL, title: '⚡ 전과목 특급 이론 재생목록 (유튜브 공유 목록)', channel: '사용자 등록 특급 재생목록', duration: '재생목록', chapters: [{ label: '특급 재생목록 시작', sec: 0 }] },
+      { id: 'cir_exp', category: 'theory', subject: 'circuit', type: '특급', videoId: 'y7xpHnlgFs0', title: '[2027] 회로이론 초단기 압축 (Ver. 특급)', channel: '전기는빠지직(송건웅)', duration: '01:57:05', chapters: [{ label: 'DAY 01', sec: 0 }, { label: 'DAY 02', sec: 1988 }, { label: 'DAY 03', sec: 3378 }, { label: 'DAY 04', sec: 5310 }] },
+      { id: 'kec_exp', category: 'theory', subject: 'kec', type: '특급', videoId: 'QYB4RXcqRvg', title: '[2027] 전기설비기술기준 초단기 압축 (Ver. 특급)', channel: '전기뿌수기(남민수)', duration: '01:42:29', chapters: [{ label: 'DAY 20', sec: 0 }, { label: 'DAY 21', sec: 3905 }] },
+      { id: 'cir_fast', category: 'theory', subject: 'circuit', type: '급행', videoId: '9opBZ6y_Low', title: '[2027] 4시간 회로이론 핵심 정리 (Ver. 급행)', channel: '전기는빠지직(송건웅)', duration: '03:57:44', chapters: [{ label: 'DAY 01', sec: 0 }, { label: 'DAY 02', sec: 5759 }, { label: 'DAY 03', sec: 9083 }, { label: 'DAY 04', sec: 11739 }] },
+      { id: 'ctl_fast', category: 'theory', subject: 'control', type: '급행', videoId: 'hVFQ_kMoXa4', title: '[2027] 2시간 제어공학 핵심 정리 (Ver. 급행)', channel: '전기는빠지직(송건웅)', duration: '02:22:26', chapters: [{ label: 'DAY 05', sec: 0 }, { label: 'DAY 06', sec: 4054 }] },
+      { id: 'em_fast', category: 'theory', subject: 'emag', type: '급행', videoId: 'x0rT2yOMaPo', title: '[2027] 3.5시간 전기자기학 핵심 정리 (Ver. 급행)', channel: '전기뿌수기(남민수)', duration: '03:36:56', chapters: [{ label: 'DAY 07', sec: 0 }, { label: 'DAY 08', sec: 4770 }, { label: 'DAY 09', sec: 8250 }, { label: 'DAY 10', sec: 9981 }] },
+      { id: 'mc_fast', category: 'theory', subject: 'machine', type: '급행', videoId: 'ghO1MPchWGw', title: '[2027] 5.5시간 전기기기 핵심 정리 (Ver. 급행)', channel: '전기뿌수기(남민수)', duration: '05:26:38', chapters: [{ label: 'DAY 11', sec: 0 }, { label: 'DAY 12', sec: 5336 }, { label: 'DAY 13', sec: 8929 }, { label: 'DAY 14', sec: 13533 }, { label: 'DAY 15', sec: 17090 }] },
+      { id: 'pw_fast', category: 'theory', subject: 'power', type: '급행', videoId: '2nPA3SGGRko', title: '[2027] 3시간 전력공학 핵심 정리 (Ver. 급행)', channel: '전기는빠지직(송건웅)', duration: '03:23:53', chapters: [{ label: 'DAY 16', sec: 0 }, { label: 'DAY 17', sec: 2821 }, { label: 'DAY 18', sec: 5944 }, { label: 'DAY 19', sec: 8818 }] },
+      { id: 'kec_fast', category: 'theory', subject: 'kec', type: '급행', videoId: 'ZcsUj1ysi1M', title: '[2027] 2.5시간 전기설비기술기준 정리 (Ver. 급행)', channel: '전기뿌수기(남민수)', duration: '02:29:02', chapters: [{ label: 'DAY 20', sec: 0 }, { label: 'DAY 21', sec: 6079 }] },
+      { id: 'ot', category: 'theory', subject: 'all', type: 'OT', videoId: 'Ti2lfn-e--g', title: '[오리엔테이션] 시하끝하 전기기사 필기 | 21일 합격 커리큘럼', channel: '전기는빠지직(송건웅)', duration: '21:48', chapters: [{ label: '처음부터', sec: 0 }] },
+
+      // === 기출 문제 풀이 강의 ===
+      { id: 'user_past_playlist', category: 'practice', subject: 'all', type: '기출풀이', playlistId: USER_PAST_PLAYLIST_ID, externalUrl: USER_PAST_PLAYLIST_URL, title: '🎬 내 기출문제 풀이 재생목록 (유튜브 공유 목록)', channel: '사용자 등록 기출 재생목록', duration: '재생목록', chapters: [{ label: '기출 재생목록 시작', sec: 0 }] },
+      { id: 'cir_q', category: 'practice', subject: 'circuit', type: '기출풀이', videoId: 'F7MRKwxZc2w', title: '[2027] 회로이론 핵심 기출 100문제 풀이', channel: '전기는빠지직(송건웅)', duration: '04:18:21', chapters: [{ label: 'DAY 01 (1~21)', sec: 0 }, { label: 'DAY 02 (1~35)', sec: 4412 }, { label: 'DAY 03 (1~25)', sec: 9855 }, { label: 'DAY 04 (1~19)', sec: 12704 }] },
+      { id: 'ctl_q', category: 'practice', subject: 'control', type: '기출풀이', videoId: 'ikLIjjROqd0', title: '[2027] 제어공학 핵심 기출 78문제 풀이', channel: '전기는빠지직(송건웅)', duration: '03:27:19', chapters: [{ label: 'DAY 05 (1~37)', sec: 0 }, { label: 'DAY 06 (1~41)', sec: 4787 }] },
+      { id: 'em_q', category: 'practice', subject: 'emag', type: '기출풀이', videoId: 's09foSDNbLs', title: '[2027] 전기자기학 핵심 기출 154문제 풀이', channel: '전기뿌수기(남민수)', duration: '05:53:44', chapters: [{ label: 'DAY 07 (1~40)', sec: 0 }, { label: 'DAY 08 (1~48)', sec: 4803 }, { label: 'DAY 09 (1~30)', sec: 12390 }, { label: 'DAY 10 (1~43)', sec: 15924 }] },
+      { id: 'mc_q', category: 'practice', subject: 'machine', type: '기출풀이', videoId: 'OOlCk1ibUlY', title: '[2027] 전기기기 핵심 기출 170문제 풀이', channel: '전기뿌수기(남민수)', duration: '05:07:39', chapters: [{ label: 'DAY 11 (1~29)', sec: 0 }, { label: 'DAY 12 (1~32)', sec: 3105 }, { label: 'DAY 13 (1~38)', sec: 6319 }, { label: 'DAY 14 (1~37)', sec: 11957 }, { label: 'DAY 15 (1~34)', sec: 15815 }] },
+      { id: 'pw_q', category: 'practice', subject: 'power', type: '기출풀이', videoId: '_bchm41yYb8', title: '[2027] 전력공학 핵심 기출 152문제 풀이', channel: '전기는빠지직(송건웅)', duration: '04:26:09', chapters: [{ label: 'DAY 16 (1~30)', sec: 0 }, { label: 'DAY 17 (1~39)', sec: 2401 }, { label: 'DAY 18 (1~36)', sec: 7328 }, { label: 'DAY 19 (1~47)', sec: 11123 }] },
+      { id: 'kec_q', category: 'practice', subject: 'kec', type: '기출풀이', videoId: 'FZOhC2BTQ3M', title: '[2027] 전기설비기술기준 핵심 기출 134문제 풀이', channel: '전기뿌수기(남민수)', duration: '02:34:06', chapters: [{ label: 'DAY 20 (1~66)', sec: 0 }, { label: 'DAY 21 (1~68)', sec: 4828 }] },
+
+      // === 단답 강의 ===
+      { id: 'dandap_all', category: 'dandap', subject: 'all', type: '단답', videoId: '_hp_eCmVJCU', title: '🎧 전과목 통합 필수단답 (드라이브 PDF 100% 호환 · 10개년 빈출)', channel: '전기는빠지직(송건웅)', duration: '05:39:22', chapters: [{ label: '전과목 반복재생', sec: 0 }] },
+      { id: 'kec_89', category: 'dandap', subject: 'kec', type: '단답', videoId: '7Dii7xQKLJk', title: 'KEC 빈출 단답 89제 총정리', channel: '전기는빠지직(송건웅)', duration: '01:20:14', chapters: [{ label: '처음부터', sec: 0 }] }
+    ];
+
+    const CURRICULUM_DAYS = [
+      { day: 1, subject: 'circuit', express: ['cir_exp', 0], fast: ['cir_fast', 0], quiz: ['cir_q', 0], qRange: '21문제' },
+      { day: 2, subject: 'circuit', express: ['cir_exp', 1988], fast: ['cir_fast', 5759], quiz: ['cir_q', 4412], qRange: '35문제' },
+      { day: 3, subject: 'circuit', express: ['cir_exp', 3378], fast: ['cir_fast', 9083], quiz: ['cir_q', 9855], qRange: '25문제' },
+      { day: 4, subject: 'circuit', express: ['cir_exp', 5310], fast: ['cir_fast', 11739], quiz: ['cir_q', 12704], qRange: '19문제' },
+      { day: 5, subject: 'control', express: ['user_express_playlist', 0], fast: ['ctl_fast', 0], quiz: ['ctl_q', 0], qRange: '37문제' },
+      { day: 6, subject: 'control', express: ['user_express_playlist', 0], fast: ['ctl_fast', 4054], quiz: ['ctl_q', 4787], qRange: '41문제' },
+      { day: 7, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 0], quiz: ['em_q', 0], qRange: '40문제' },
+      { day: 8, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 4770], quiz: ['em_q', 4803], qRange: '48문제' },
+      { day: 9, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 8250], quiz: ['em_q', 12390], qRange: '30문제' },
+      { day: 10, subject: 'emag', express: ['user_express_playlist', 0], fast: ['em_fast', 9981], quiz: ['em_q', 15924], qRange: '43문제' },
+      { day: 11, subject: 'machine', express: ['user_express_playlist', 0], fast: ['mc_fast', 0], quiz: ['mc_q', 0], qRange: '29문제' },
+      { day: 12, subject: 'machine', express: ['user_express_playlist', 0], fast: ['mc_fast', 5336], quiz: ['mc_q', 3105], qRange: '32문제' },
+      { day: 13, subject: 'machine', express: ['user_express_playlist', 0], fast: ['mc_fast', 8929], quiz: ['mc_q', 6319], qRange: '38문제' },
+      { day: 14, subject: 'machine', express: ['user_express_playlist', 0], fast: ['mc_fast', 13533], quiz: ['mc_q', 11957], qRange: '37문제' },
+      { day: 15, subject: 'machine', express: ['user_express_playlist', 0], fast: ['mc_fast', 17090], quiz: ['mc_q', 15815], qRange: '34문제' },
+      { day: 16, subject: 'power', express: ['user_express_playlist', 0], fast: ['pw_fast', 0], quiz: ['pw_q', 0], qRange: '30문제' },
+      { day: 17, subject: 'power', express: ['user_express_playlist', 0], fast: ['pw_fast', 2821], quiz: ['pw_q', 2401], qRange: '39문제' },
+      { day: 18, subject: 'power', express: ['user_express_playlist', 0], fast: ['pw_fast', 5944], quiz: ['pw_q', 7328], qRange: '36문제' },
+      { day: 19, subject: 'power', express: ['user_express_playlist', 0], fast: ['pw_fast', 8818], quiz: ['pw_q', 11123], qRange: '47문제' },
+      { day: 20, subject: 'kec', express: ['kec_exp', 0], fast: ['kec_fast', 0], quiz: ['kec_q', 0], qRange: '66문제' },
+      { day: 21, subject: 'kec', express: ['kec_exp', 3905], fast: ['kec_fast', 6079], quiz: ['kec_q', 4828], qRange: '68문제' }
+    ];
+
+    const DEFAULT_FLASHCARDS = [
+      // 회로이론 (PDF p.3)
+      { id: 'c1', subject: 'circuit', source: 'PDF p.3', q: '키르히호프 전류 법칙(KCL)에 따른 전류 식으로 옳은 것은?', a: 'I₁ + I₂ - I₃ + I₄ = 0', note: '임의의 접속점에 들어오는 전류의 합과 나가는 전류의 합은 같다.' },
+      { id: 'c2', subject: 'circuit', source: 'PDF p.3', q: 'R만의 회로, L만의 회로, C만의 회로에서 전류와 전압의 위상 관계는?', a: 'R: 동위상\nL: 전류가 전압보다 90° 느림\nC: 전류가 전압보다 90° 빠름', note: '기본 교류회로 위상 암기 필수 항목' },
+      { id: 'c3', subject: 'circuit', source: 'PDF p.3', q: 'RLC 직렬 공진 시 전류는 전압에 대하여 어떠한 위상을 갖는가?', a: '0° (동위상)', note: '유도리액턴스(XL)와 용량리액턴스(XC)가 상쇄되어 순저항 회로처럼 동작' },
+      { id: 'c4', subject: 'circuit', source: 'PDF p.3', q: '커패시터(C)에서 급격히 변화할 수 없는 물리량은?', a: '전압 (i_c = C · dV/dt)', note: '전압이 순간적으로 변하면 전류가 무한대가 되므로 연속 유지' },
+      { id: 'c5', subject: 'circuit', source: 'PDF p.3', q: '인덕터(L)에서 급격히 변화할 수 없는 물리량은?', a: '전류 (V_L = L · di/dt)', note: '전류가 순간적으로 변하면 유도기전력이 무한대가 되므로 연속 유지' },
+
+      // 전기자기학 (PDF p.14)
+      { id: 'e1', subject: 'emag', source: 'PDF p.14', q: '포인팅 벡터의 단위 면적당 전력밀도 및 전자파 에너지 전달방향 식은?', a: 'P = E × H = EH [W/m²]', note: '전계(E)와 자계(H)의 외적 방향이 에너지 전달 방향' },
+      { id: 'e2', subject: 'emag', source: 'PDF p.14', q: '전자파의 전파속도 v 공식은?', a: 'v = 1 / √(εμ) [m/s]', note: '자유공간에서는 광속 c ≈ 3×10⁸ m/s' },
+      { id: 'e3', subject: 'emag', source: 'PDF p.14', q: '자유공간(진공)에서의 고유 임피던스 값은?', a: 'Z = E/H = √(μ₀/ε₀) = 377 [Ω]', note: '약 120π [Ω] ≈ 377 [Ω]' },
+      { id: 'e4', subject: 'emag', source: 'PDF p.14', q: '전자기학 빈출 단위 변환: Ω·s 와 s/Ω 은 각각 어떤 단위인가?', a: 'Ω·s = H (헨리)\ns/Ω = F (패럿)', note: '시정수 τ = L/R, τ = RC 관계에서 유도' },
+      { id: 'e5', subject: 'emag', source: 'PDF p.14', q: '전기 쌍극자 전계의 세기 공식 및 최대·최소 각도는?', a: 'E = (M / 4πε₀r³) · √(1 + 3cos²θ)\nθ=0°에서 최대, θ=90°에서 최소', note: '거듭제곱 r³ 반비례 및 θ=0° 최대 암기' },
+      { id: 'e6', subject: 'emag', source: 'PDF p.14', q: '매질 내에서 저항(R)과 정전용량(C)의 곱의 관계식은?', a: 'RC = ρε', note: '고유저항(ρ)과 유전율(ε)의 곱과 같다.' },
+
+      // 전기기기 (PDF p.25)
+      { id: 'm1', subject: 'machine', source: 'PDF p.25', q: '직류 분권발전기의 회전방향을 반대로 하면 어떤 현상이 발생하는가?', a: '잔류자기가 소멸되어 발전 불가', note: '자여자 발전기 공통 특성' },
+      { id: 'm2', subject: 'machine', source: 'PDF p.25', q: '직류기의 보극(Interpoles) 설치 목적은?', a: '정류를 개선시키기 위함 (불꽃 없는 정류 가능)', note: '리액턴스 전압을 중화하여 브러시 불꽃 방지' },
+      { id: 'm3', subject: 'machine', source: 'PDF p.25', q: '직류발전기 병렬운전 시 균압선(Equalizer)이 필요한 발전기는?', a: '직권발전기와 복권발전기', note: '직권 계자권선이 있는 발전기에서 부하 분담 안정화' },
+      { id: 'm4', subject: 'machine', source: 'PDF p.25', q: '전동기 vs 발전기·변압기의 규약 효율 공식은?', a: '전동기: η = (입력 - 손실)/입력 × 100 [%]\n발전기·변압기: η = 출력/(출력 + 손실) × 100 [%]', note: '측정이 쉬운 기준량(전동기=입력, 발전기·변압기=출력) 사용' },
+      { id: 'm5', subject: 'machine', source: 'PDF p.25', q: '직류 직권 전동기의 무부하 위험속도 방지 대책은?', a: '벨트 운전 X, 체인 운전 O, 기어 운전 O', note: '벨트 이탈 시 무부하 상태가 되어 과속 위험' },
+
+      // 전력공학 (PDF p.42)
+      { id: 'p1', subject: 'power', source: 'PDF p.42', q: '송전선로 연가(Transposition)의 주된 목적 4가지는?', a: '1. 소호리액터 접지 시 직렬공진 방지\n2. 선로정수 평형\n3. 임피던스 평형\n4. 유도장해 감소', note: '전력공학 최빈출 단답' },
+      { id: 'p2', subject: 'power', source: 'PDF p.42', q: '피뢰기(LA)의 구비 조건 4가지는?', a: '1. 상용주파 방전개시 전압이 높을 것\n2. 충격 방전 개시전압이 낮을 것\n3. 방전 내량이 크고 제한 전압이 낮을 것\n4. 속류 차단 능력이 클 것', note: '상용주파는 높고, 충격/제한전압은 낮아야 함' },
+      { id: 'p3', subject: 'power', source: 'PDF p.42', q: '송전선로의 역섬락을 방지하기 위한 가장 알맞은 대책은?', a: '매설지선을 설치하여 탑각 접지저항을 감소시킨다.', note: '직격뢰 시 애자련 역섬락 방지 핵심 대책' },
+      { id: 'p4', subject: 'power', source: 'PDF p.42', q: '전력계통 중성점 접지의 주된 목적은?', a: '과도 안정도 증진, 이상 전압 발생 억제, 보호 계전기의 신속·정확한 동작', note: '지락 사고 시 건전상 전위 상승 억제 포함' },
+      { id: 'p5', subject: 'power', source: 'PDF p.42', q: '변압기 Δ(델타) 결선의 핵심 효과는?', a: '영상분(제3고조파)을 제거할 수 있다.', note: '제3고조파 전류가 Δ 내부에서 순환하여 선로 유출 방지' },
+
+      // KEC 전기설비기술기준 (PDF p.57)
+      { id: 'k1', subject: 'kec', source: 'PDF p.57', q: '가공전선로 지지물에 취급자가 오르내리는 데 사용하는 발판 볼트 최소 높이는?', a: '1.8m 이상', note: '지표상 1.8m 미만에는 설치 금지' },
+      { id: 'k2', subject: 'kec', source: 'PDF p.57', q: '지선의 시설 기준(안전율, 최저 인장하중, 사용 불가 지지물)은?', a: '안전율 2.5 이상, 인장하중 최저 4.31kN\n철탑에는 지선 사용 안됨', note: 'KEC 최빈출 수치 암기' },
+      { id: 'k3', subject: 'kec', source: 'PDF p.57', q: '지선을 연선으로 사용할 경우 소선 가닥 수와 지름 기준은?', a: '소선 3가닥 이상의 연선, 소선 지름 2.6mm 이상의 금속선', note: '지선 연선 최소 규격' },
+      { id: 'k4', subject: 'kec', source: 'PDF p.57', q: '가공전선로 지지물의 기초 안전율은?', a: '2 이상', note: '일반 지지물 기초 안전율 기준' },
+      { id: 'k5', subject: 'kec', source: 'PDF p.57', q: '가공케이블 시설 시 행거 간격, 조가용선 기준 및 금속 테이프 간격은?', a: '행거 간격 0.5m 이하 (금속 테이프는 0.2m 이하)\n조가용선: 인장강도 5.93kN 이상 또는 단면적 22mm² 이상 아연도강연선', note: '"금속 테이프" 키워드 나오면 0.2m 이하 선택' },
+      { id: 'k6', subject: 'kec', source: 'PDF p.57', q: '고압 가공전선로의 지지물별 최대 경간은?', a: '목주·A종 철주/콘크리트주: 150m 이하\nB종 철주/콘크리트주: 250m 이하\n철탑: 600m 이하', note: '150 / 250 / 600m 순서 암기' },
+
+      // 제어공학 (PDF p.78)
+      { id: 't1', subject: 'control', source: 'PDF p.78', q: '제어 시스템의 4대 신호/요소(조작량, 제어량, 기준입력요소, 동작신호) 정의는?', a: '조작량: 제어 요소가 제어 대상에 가하는 출력 신호\n제어량: 제어를 받는 제어계의 출력\n기준입력요소: 목표값에 비례하는 기준 입력 신호 발생 장치\n동작신호: 기준 입력과 피드백 신호의 차', note: '피드백 제어계 블록선도 기본 용어' },
+      { id: 't2', subject: 'control', source: 'PDF p.78', q: '제어장치 내 "제어 요소"를 구성하는 두 가지는?', a: '조절부와 조작부', note: '제어장치 = 기준입력요소 + 비교부 + 제어요소(조절부+조작부)' },
+      { id: 't3', subject: 'control', source: 'PDF p.78', q: '목표값에 따른 제어계의 분류와 추치제어 3가지 예시는?', a: '정치제어 / 추치제어\n추치제어: 추종 제어(추적 레이더), 프로그램 제어(엘리베이터), 비율 제어(보일러)', note: '목표값이 일정하면 정치제어, 변하면 추치제어' },
+      { id: 't4', subject: 'control', source: 'PDF p.78', q: '제어량에 의한 제어계 3가지 분류와 대표 제어량은?', a: '서보기구: 위치, 방위, 자세, 거리, 각도\n프로세스 제어: 밀도, 온도, 압력, 유량, 습도\n자동조정 기구: 속도, 전위, 전류, 힘, 주파수', note: '제어량 분류 문제 최빈출' }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'electric_engineer_study_v3';
+    const OLD_KEYS = ['electric_engineer_study_v2', 'electric_engineer_study_v1'];
+    const defaultExamDate = (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + 60);
+      return d.toISOString().slice(0, 10);
+    })();
+
+    let state = {
+      activeTab: 'dashboard',
+      examDate: defaultExamDate,
+      theoryDone: {},
+      practiceDone: {},
+      cardStatus: {},
+      customCards: [],
+      wrongIds: [],        // auto-added when answered wrong
+      guessedIds: [],      // user clicked "찍어서 맞춤 · 오답노트 체크"
+      wrongNotes: [],      // user-added photo/text wrong items
+      wrongMemos: {},      // custom memo overrides for problem cards
+      wrongSketches: {},   // Apple Pencil handwritten calculation dataUrls
+      quizHistory: [],
+      memos: {},
+      currentLectureId: 'user_express_playlist',
+      currentStartSec: 0
+    };
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of OLD_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.wrongIds)) state.wrongIds = [];
+          if (!Array.isArray(state.guessedIds)) state.guessedIds = [];
+          if (!Array.isArray(state.wrongNotes)) state.wrongNotes = [];
+          if (!state.wrongMemos || typeof state.wrongMemos !== 'object') state.wrongMemos = {};
+          if (!state.wrongSketches || typeof state.wrongSketches !== 'object') state.wrongSketches = {};
+          // Migrate away from removed 완행 lecture IDs
+          if (!LECTURES.some(l => l.id === state.currentLectureId)) {
+            state.currentLectureId = 'user_express_playlist';
+            state.currentStartSec = 0;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('저장 공간이 부족합니다. 오래된 사진 오답을 정리하거나 JSON 백업을 이용해 주세요.');
+      }
+    }
+
+    function getAllCards() {
+      return [...DEFAULT_FLASHCARDS, ...(state.customCards || [])];
+    }
+
+    function getSubject(id) {
+      return SUBJECTS.find(s => s.id === id) || { id: 'all', name: '전과목', color: '#0f2557', bg: 'bg-blue-100', text: 'text-blue-700', qVideoId: 'F7MRKwxZc2w', teacher: '전기는빠지직' };
+    }
+
+    function getTotalWrongCount() {
+      const problemSet = new Set([...(state.wrongIds || []), ...(state.guessedIds || [])]);
+      return problemSet.size + (state.wrongNotes ? state.wrongNotes.length : 0);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function formatSec(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function parseTimeToSec(str) {
+      if (!str) return 0;
+      const clean = str.trim();
+      if (/^\d+$/.test(clean)) return parseInt(clean, 10);
+      const parts = clean.split(':').map(n => parseInt(n, 10));
+      if (parts.some(isNaN)) return 0;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return 0;
+    }
+
+    function parseYouTubeUrl(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url.trim());
+        const list = u.searchParams.get('list');
+        let videoId = u.searchParams.get('v');
+        if (!videoId && u.hostname.includes('youtu.be')) {
+          videoId = u.pathname.replace('/', '').trim();
+        }
+        if (!videoId && u.pathname.includes('/embed/')) {
+          videoId = u.pathname.split('/embed/')[1].split('/')[0];
+        }
+        const tParam = u.searchParams.get('t');
+        const startSec = tParam ? parseInt(tParam.replace(/s$/i, ''), 10) || 0 : 0;
+        if (videoId) return { type: 'video', videoId, list, startSec };
+        if (list) return { type: 'playlist', list, startSec: 0 };
+      } catch (e) {}
+      return null;
+    }
+
+    function updateWrongBadges() {
+      const total = getTotalWrongCount();
+      const navB = document.getElementById('navWrongBadge');
+      const mobB = document.getElementById('mobileWrongBadge');
+      if (total > 0) {
+        navB.textContent = total;
+        navB.classList.remove('hidden');
+        mobB.textContent = total;
+        mobB.classList.remove('hidden');
+      } else {
+        navB.classList.add('hidden');
+        mobB.classList.add('hidden');
+      }
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${active ? 'bg-white text-[#0f2557] shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `mobile-nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold ${active ? 'text-[#0f2557]' : 'text-slate-400'}`;
+      });
+
+      updateWrongBadges();
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'lectures') renderLectures();
+      if (tab === 'flashcards') renderFlashcards();
+      if (tab === 'wrongnote') renderWrongNote();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== TAB 1: DASHBOARD & CURRICULUM ====================
+    let currFilter = 'all';
+    let subjectChartInstance = null;
+
+    function updateDday() {
+      const input = document.getElementById('examDateInput');
+      input.value = state.examDate;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(state.examDate + 'T00:00:00');
+      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('ddayDisplay');
+      if (isNaN(diff)) el.textContent = 'D-DAY';
+      else if (diff > 0) el.textContent = `D-${diff}`;
+      else if (diff === 0) el.textContent = 'D-DAY';
+      else el.textContent = `D+${Math.abs(diff)}`;
+    }
+
+    function getNextRecommendedDay() {
+      return CURRICULUM_DAYS.find(d => !state.theoryDone[d.day] || !state.practiceDone[d.day]) || CURRICULUM_DAYS[0];
+    }
+
+    function renderDashboard() {
+      updateDday();
+      updateWrongBadges();
+
+      const nextDay = getNextRecommendedDay();
+      const nextSub = getSubject(nextDay.subject);
+      document.getElementById('heroNextDayLabel').textContent = `다음 추천 강의 · DAY ${String(nextDay.day).padStart(2, '0')} (${nextSub.name.replace('(KEC)', '')})`;
+
+      const tDone = Object.values(state.theoryDone).filter(Boolean).length;
+      const pDone = Object.values(state.practiceDone).filter(Boolean).length;
+      const allCards = getAllCards();
+      const knownCount = allCards.filter(c => state.cardStatus[c.id] === 'known').length;
+      const flashPct = allCards.length ? Math.round((knownCount / allCards.length) * 100) : 0;
+      const totalWrong = getTotalWrongCount();
+      const probWrongCount = new Set([...state.wrongIds, ...state.guessedIds]).size;
+
+      document.getElementById('kpiTheory').textContent = `${tDone} / 21`;
+      document.getElementById('kpiTheoryBar').style.width = `${Math.round((tDone / 21) * 100)}%`;
+      document.getElementById('kpiPractice').textContent = `${pDone} / 21`;
+      document.getElementById('kpiPracticeBar').style.width = `${Math.round((pDone / 21) * 100)}%`;
+      document.getElementById('kpiFlash').textContent = `${flashPct}%`;
+      document.getElementById('kpiFlashSub').textContent = `${knownCount} / ${allCards.length} 암기 완료`;
+      document.getElementById('kpiWrong').textContent = `${totalWrong}문제`;
+      document.getElementById('kpiQuizSub').textContent = `사진 ${state.wrongNotes.length} · 문제 ${probWrongCount}`;
+
+      const overallPct = Math.round(((tDone + pDone) / 42) * 100);
+      document.getElementById('overallPctBadge').textContent = `전체 ${overallPct}%`;
+
+      // Subject Chart
+      const labels = SUBJECTS.map(s => s.name.replace('(KEC)', ''));
+      const dataPcts = SUBJECTS.map(s => {
+        const maxSteps = s.days.length * 2;
+        const doneSteps = s.days.reduce((acc, d) => acc + (state.theoryDone[d] ? 1 : 0) + (state.practiceDone[d] ? 1 : 0), 0);
+        return maxSteps ? Math.round((doneSteps / maxSteps) * 100) : 0;
+      });
+
+      const ctx = document.getElementById('subjectChart').getContext('2d');
+      if (subjectChartInstance) {
+        subjectChartInstance.data.datasets[0].data = dataPcts;
+        subjectChartInstance.update();
+      } else {
+        subjectChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: '진도율 (%)',
+              data: dataPcts,
+              backgroundColor: SUBJECTS.map(s => s.color),
+              borderRadius: 8,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 100, grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%', font: { size: 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      // Filter buttons
+      document.getElementById('curriculumFilters').innerHTML = [{ id: 'all', name: '전체' }, ...SUBJECTS].map(s => {
+        const active = currFilter === s.id;
+        return `<button data-cfilter="${s.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${active ? 'bg-[#0f2557] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${s.name.replace('(KEC)', '')}</button>`;
+      }).join('');
+
+      // Curriculum Cards (특급 / 급행 / 기출 문제 풀기 — 완행 제거됨)
+      const items = CURRICULUM_DAYS.filter(d => currFilter === 'all' || d.subject === currFilter);
+      document.getElementById('curriculumList').innerHTML = items.map(item => {
+        const sub = getSubject(item.subject);
+        const tChecked = !!state.theoryDone[item.day];
+        const pChecked = !!state.practiceDone[item.day];
+        const bothDone = tChecked && pChecked;
+        return `
+          <div class="rounded-xl border ${bothDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white'} p-3.5 space-y-2.5 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-[#0f2557] bg-slate-100 px-2 py-0.5 rounded-md">DAY ${String(item.day).padStart(2, '0')}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${sub.bg} ${sub.text}">${sub.name}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">기출 ${item.qRange}</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input type="checkbox" data-toggle-theory="${item.day}" ${tChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600" />
+                <span class="${tChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">이론 완료</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input type="checkbox" data-toggle-practice="${item.day}" ${pChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600" />
+                <span class="${pChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">기출 완료</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button data-play-lec="${item.express[0]}" data-play-sec="${item.express[1]}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 transition">⚡ 특급</button>
+              <button data-play-lec="${item.fast[0]}" data-play-sec="${item.fast[1]}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition">급행 재생</button>
+              <button data-solve-subject="${item.subject}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">문제 풀기</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 2: YOUTUBE LECTURE ROOM ====================
+    let lecCatFilter = 'all'; // 'all' | 'theory' | 'practice' | 'dandap'
+    let lecSubFilter = 'all';
+    let lecUseEmbed = false;
+
+    function openLecture(lectureId, startSec = 0) {
+      state.currentLectureId = lectureId;
+      state.currentStartSec = startSec;
+      saveState();
+      switchTab('lectures');
+    }
+
+    function renderLectures() {
+      const lec = LECTURES.find(l => l.id === state.currentLectureId) || LECTURES[0];
+      const sub = getSubject(lec.subject);
+
+      const watchUrl = lec.externalUrl
+        ? lec.externalUrl
+        : `https://www.youtube.com/watch?v=${lec.videoId}&t=${state.currentStartSec || 0}s`;
+      const embedUrl = lec.playlistId
+        ? `https://www.youtube-nocookie.com/embed/videoseries?list=${lec.playlistId}`
+        : `https://www.youtube-nocookie.com/embed/${lec.videoId}?start=${state.currentStartSec || 0}&rel=0`;
+
+      const thumbCard = document.getElementById('ytThumbCard');
+      const thumbImg = document.getElementById('ytThumbImg');
+      const iframe = document.getElementById('ytPlayer');
+      const toggleBtn = document.getElementById('btnToggleLecEmbed');
+
+      thumbCard.href = watchUrl;
+      if (lec.videoId) {
+        thumbImg.src = `https://i.ytimg.com/vi/${lec.videoId}/hqdefault.jpg`;
+        thumbImg.classList.remove('hidden');
+      } else {
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+      }
+      const startLabel = state.currentStartSec > 0 ? ` (${formatSec(state.currentStartSec)}부터)` : '';
+      document.getElementById('ytThumbBtnText').textContent = `YouTube에서 바로 재생${startLabel}`;
+
+      if (lecUseEmbed) {
+        thumbCard.classList.add('hidden');
+        iframe.classList.remove('hidden');
+        if (iframe.src !== embedUrl) iframe.src = embedUrl;
+        toggleBtn.textContent = '썸네일 보기';
+      } else {
+        iframe.classList.add('hidden');
+        iframe.src = '';
+        thumbCard.classList.remove('hidden');
+        toggleBtn.textContent = '내장 재생';
+      }
+
+      const catLabel = lec.category === 'theory' ? '이론 강의' : lec.category === 'practice' ? '기출 풀이' : '단답 강의';
+      const badge = document.getElementById('playerBadge');
+      badge.textContent = `${catLabel} · ${lec.type}`;
+      badge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${sub.bg} ${sub.text}`;
+      document.getElementById('playerChannel').textContent = `${lec.channel} · ${lec.duration}`;
+      document.getElementById('playerTitle').textContent = lec.title;
+      document.getElementById('playerExternalLink').href = watchUrl;
+
+      document.getElementById('playerChapters').innerHTML = lec.chapters.map(c => {
+        const isCurrent = state.currentStartSec === c.sec;
+        return `<button data-jump-sec="${c.sec}" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${isCurrent ? 'bg-[#0f2557] text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100 hover:text-blue-700'}">${c.label} <span class="opacity-70 font-mono text-[10px]">${formatSec(c.sec)}</span></button>`;
+      }).join('');
+
+      document.getElementById('lectureMemo').value = state.memos[lec.id] || '';
+
+      // 3-Category Tabs
+      const cats = [
+        { id: 'all', label: '전체 강의' },
+        { id: 'theory', label: '⚡ 이론 강의 (특급·급행)' },
+        { id: 'practice', label: '🎬 기출 문제 풀이 강의' },
+        { id: 'dandap', label: '🎧 단답 강의' }
+      ];
+      document.getElementById('lectureCategoryTabs').innerHTML = cats.map(c => {
+        const active = lecCatFilter === c.id;
+        return `<button data-lcat="${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-[#0f2557] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c.label}</button>`;
+      }).join('');
+
+      const filtered = LECTURES.filter(l => {
+        const okCat = lecCatFilter === 'all' || l.category === lecCatFilter;
+        const okSub = lecSubFilter === 'all' || l.subject === lecSubFilter || l.subject === 'all';
+        return okCat && okSub;
+      });
+      document.getElementById('lectureCountBadge').textContent = `${filtered.length}강`;
+
+      document.getElementById('lectureCatalog').innerHTML = filtered.map(l => {
+        const s = getSubject(l.subject);
+        const active = l.id === lec.id;
+        return `
+          <button data-select-lec="${l.id}" class="w-full text-left p-3 rounded-xl border transition ${active ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${s.bg} ${s.text}">${l.type}</span>
+              <span class="text-[10px] font-mono text-slate-400">${l.duration}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${l.title}</div>
+            <div class="text-[10px] text-slate-500 mt-1">${l.channel}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 3: FLASHCARDS ====================
+    let fcSubject = 'all';
+    let fcReviewOnly = false;
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function buildFlashDeck(keepIndex = false) {
+      let cards = getAllCards();
+      if (fcSubject !== 'all') cards = cards.filter(c => c.subject === fcSubject);
+      if (fcReviewOnly) cards = cards.filter(c => state.cardStatus[c.id] === 'review');
+      fcDeck = cards;
+      if (!keepIndex || fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+    }
+
+    function renderFlashcards() {
+      if (fcDeck.length === 0) buildFlashDeck(false);
+
+      document.getElementById('flashSubjectFilters').innerHTML = [{ id: 'all', name: '전과목' }, ...SUBJECTS].map(s => {
+        const active = fcSubject === s.id;
+        return `<button data-fcsub="${s.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${active ? 'bg-[#0f2557] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${s.name.replace('(KEC)', '')}</button>`;
+      }).join('');
+
+      const revBtn = document.getElementById('btnToggleReviewOnly');
+      revBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${fcReviewOnly ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+
+      document.getElementById('flashCardInner').classList.toggle('is-flipped', fcFlipped);
+
+      if (fcDeck.length === 0) {
+        document.getElementById('flashCounter').textContent = '0 / 0';
+        document.getElementById('fcFrontSubject').textContent = '안내';
+        document.getElementById('fcFrontSource').textContent = '';
+        document.getElementById('fcQuestion').textContent = '조건에 맞는 카드가 없습니다. 필터를 해제해 보세요.';
+        document.getElementById('fcAnswer').textContent = '';
+        document.getElementById('fcNote').textContent = '';
+      } else {
+        const card = fcDeck[fcIndex];
+        const sub = getSubject(card.subject);
+        const status = state.cardStatus[card.id];
+        document.getElementById('flashCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+        document.getElementById('flashStatusText').textContent =
+          status === 'known' ? '✅ 암기 완료된 카드' : status === 'review' ? '🟠 다시 보기 표시됨' : '카드를 클릭하면 정답이 표시됩니다';
+
+        const fBadge = document.getElementById('fcFrontSubject');
+        fBadge.textContent = sub.name;
+        fBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${sub.bg} ${sub.text}`;
+        document.getElementById('fcBackSubject').textContent = sub.name;
+        document.getElementById('fcFrontSource').textContent = card.source || '직접 추가';
+        document.getElementById('fcQuestion').textContent = card.q;
+        document.getElementById('fcAnswer').textContent = card.a;
+        document.getElementById('fcNote').textContent = card.note || '';
+      }
+
+      document.getElementById('flashListCount').textContent = `${fcDeck.length}개`;
+      document.getElementById('flashListContainer').innerHTML = fcDeck.map((c, idx) => {
+        const sub = getSubject(c.subject);
+        const st = state.cardStatus[c.id];
+        const badge = st === 'known'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 shrink-0">암기완료</span>'
+          : st === 'review'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700 shrink-0">다시보기</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500 shrink-0">미학습</span>';
+        return `
+          <button data-jump-card="${idx}" class="w-full text-left py-2.5 px-2 hover:bg-slate-50 flex items-center justify-between gap-2 transition ${idx === fcIndex ? 'bg-blue-50/60' : ''}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${sub.bg} ${sub.text}">${sub.name.slice(0, 4)}</span>
+              <span class="text-xs font-medium text-slate-800 truncate">${c.q}</span>
+            </div>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 4: PROBLEM SOLVING (HINT VIDEO + GUESSED WRONG-NOTE) ====================
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizSeconds = 0;
+    let quizTimerHandle = null;
+    let hintVideoOpen = false;
+    let hintVideoMode = 'subject'; // 'subject' | 'playlist'
+
+    function startQuiz(scopeOverride = null) {
+      const all = getAllCards();
+      const scope = scopeOverride || document.getElementById('quizSubjectSelect').value;
+      const count = parseInt(document.getElementById('quizCountSelect').value, 10) || 10;
+
+      let pool = [];
+      if (scope === 'wrong') {
+        const wrongSet = new Set([...state.wrongIds, ...state.guessedIds]);
+        pool = all.filter(c => wrongSet.has(c.id));
+        if (pool.length === 0) {
+          showToast('오답노트에 저장된 문제풀이 문항이 없습니다. 먼저 일반 문제를 풀어보세요!');
+          return;
+        }
+      } else if (scope === 'all') {
+        pool = [...all];
+      } else {
+        pool = all.filter(c => c.subject === scope);
+      }
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      quizQueue = pool.slice(0, Math.min(count, pool.length)).map(item => {
+        const others = all.filter(o => o.id !== item.id);
+        for (let i = others.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [others[i], others[j]] = [others[j], others[i]];
+        }
+        const opts = [item.a, ...others.slice(0, 3).map(o => o.a)];
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        return { card: item, options: opts, correctAnswer: item.a };
+      });
+
+      quizIdx = 0;
+      quizScore = 0;
+      quizSeconds = 0;
+      clearInterval(quizTimerHandle);
+      quizTimerHandle = setInterval(() => {
+        quizSeconds++;
+        document.getElementById('quizTimer').textContent = formatSec(quizSeconds);
+      }, 1000);
+
+      document.getElementById('quizSetup').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizActive').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function updateQuickSaveBtn(cardId) {
+      const btn = document.getElementById('btnQuickSaveWrong');
+      const isSaved = state.wrongIds.includes(cardId) || state.guessedIds.includes(cardId);
+      if (isSaved) {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500 text-white text-xs font-bold transition';
+        btn.innerHTML = '<i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i><span>오답노트 담김</span>';
+      } else {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-bold transition';
+        btn.innerHTML = '<i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i><span>오답노트 담기</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateGuessedBtn(cardId) {
+      const btn = document.getElementById('btnMarkGuessedWrong');
+      const isGuessed = state.guessedIds.includes(cardId);
+      if (isGuessed) {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs';
+        btn.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>오답노트에 담김 (찍어서 맞춤)</span>';
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs';
+        btn.innerHTML = '<i data-lucide="target" class="w-3.5 h-3.5"></i><span>찍어서 맞춤 · 오답노트에 체크</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHintVideo(mode = null) {
+      if (mode) hintVideoMode = mode;
+      const q = quizQueue[quizIdx];
+      if (!q) return;
+      const sub = getSubject(q.card.subject);
+      const wrap = document.getElementById('quizHintVideoWrap');
+      const frame = document.getElementById('quizHintFrame');
+
+      if (!hintVideoOpen) {
+        wrap.classList.add('hidden');
+        frame.src = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      const btnSub = document.getElementById('btnHintSubjectVideo');
+      const btnPl = document.getElementById('btnHintPlaylistVideo');
+      btnSub.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${hintVideoMode === 'subject' ? 'bg-[#0f2557] text-white' : 'bg-white border border-slate-200 text-slate-700'}`;
+      btnPl.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${hintVideoMode === 'playlist' ? 'bg-red-600 text-white' : 'bg-red-50 text-red-700'}`;
+
+      const thumbCard = document.getElementById('quizHintThumbCard');
+      const thumbImg = document.getElementById('quizHintThumbImg');
+      frame.src = '';
+      frame.classList.add('hidden');
+      thumbCard.classList.remove('hidden');
+
+      if (hintVideoMode === 'playlist') {
+        thumbCard.href = USER_PAST_PLAYLIST_URL;
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+        document.getElementById('quizHintExternal').href = USER_PAST_PLAYLIST_URL;
+        document.getElementById('quizHintCaption').textContent = '공유하신 전기기사 기출문제 풀이 재생목록을 YouTube에서 바로 시청할 수 있습니다.';
+      } else {
+        const watchUrl = `https://www.youtube.com/watch?v=${sub.qVideoId}`;
+        thumbCard.href = watchUrl;
+        thumbImg.src = `https://i.ytimg.com/vi/${sub.qVideoId}/hqdefault.jpg`;
+        thumbImg.classList.remove('hidden');
+        document.getElementById('quizHintExternal').href = watchUrl;
+        document.getElementById('quizHintCaption').textContent = `${sub.name} 핵심 기출풀이 영상 (${sub.teacher}) — 클릭하면 YouTube에서 바로 재생됩니다.`;
+      }
+    }
+
+    // ==================== APPLE PENCIL CALCULATION SCRATCHPAD ====================
+    function createScratchpad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let color = '#0f172a';
+      let eraser = false;
+      let pencilOnly = false;
+      let strokes = [];
+      let currentStroke = null;
+      let bgImage = null;
+
+      function resize(preserve = true) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (preserve) redraw();
+      }
+
+      function redraw() {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (bgImage) {
+          ctx.drawImage(bgImage, 0, 0, rect.width, rect.height);
+        }
+        strokes.forEach(s => {
+          if (s.points.length < 1) return;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (s.eraser) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 18;
+            ctx.strokeStyle = 'rgba(0,0,0,1)';
+          } else {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.lineWidth = s.width || 2.4;
+            ctx.strokeStyle = s.color || '#0f172a';
+          }
+          ctx.beginPath();
+          ctx.moveTo(s.points[0].x, s.points[0].y);
+          if (s.points.length === 1) {
+            ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
+          } else {
+            for (let i = 1; i < s.points.length; i++) {
+              const prev = s.points[i - 1];
+              const curr = s.points[i];
+              const midX = (prev.x + curr.x) / 2;
+              const midY = (prev.y + curr.y) / 2;
+              ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+            }
+            const last = s.points[s.points.length - 1];
+            ctx.lineTo(last.x, last.y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        if (pencilOnly && e.pointerType === 'touch') return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        const pos = getPos(e);
+        const pressure = e.pointerType === 'pen' && e.pressure > 0 ? Math.max(1.5, Math.min(4.2, e.pressure * 4.5)) : 2.4;
+        currentStroke = { color, eraser, width: pressure, points: [pos] };
+        strokes.push(currentStroke);
+        redraw();
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing || !currentStroke) return;
+        if (pencilOnly && e.pointerType === 'touch') return;
+        e.preventDefault();
+        currentStroke.points.push(getPos(e));
+        redraw();
+      });
+
+      function endStroke(e) {
+        if (!drawing) return;
+        drawing = false;
+        currentStroke = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+
+      return {
+        resize,
+        setColor(c) { color = c; eraser = false; },
+        setEraser(v) { eraser = v; },
+        togglePencilOnly() { pencilOnly = !pencilOnly; return pencilOnly; },
+        getPencilOnly() { return pencilOnly; },
+        undo() { strokes.pop(); redraw(); },
+        clear() { strokes = []; bgImage = null; redraw(); },
+        hasContent() { return strokes.length > 0 || !!bgImage; },
+        loadDataUrl(dataUrl) {
+          strokes = [];
+          bgImage = null;
+          if (!dataUrl) { redraw(); return; }
+          const img = new Image();
+          img.onload = () => { bgImage = img; redraw(); };
+          img.src = dataUrl;
+        },
+        exportDataUrl() {
+          if (!this.hasContent()) return '';
+          return canvas.toDataURL('image/png');
+        }
+      };
+    }
+
+    let quizPad = null;
+    let wdPad = null;
+    let quizScratchOpen = false;
+    let quizScratchTall = false;
+
+    function autoSaveQuizSketch(cardId) {
+      if (quizPad && quizPad.hasContent()) {
+        state.wrongSketches[cardId] = quizPad.exportDataUrl();
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQueue[quizIdx];
+      const sub = getSubject(q.card.subject);
+      quizAnswered = false;
+      hintVideoOpen = false;
+      renderHintVideo('subject');
+
+      document.getElementById('quizProgressBadge').textContent = `${quizIdx + 1} / ${quizQueue.length}`;
+      const sb = document.getElementById('quizSubjectBadge');
+      sb.textContent = sub.name;
+      sb.className = `px-2.5 py-1 rounded-full text-xs font-bold ${sub.bg} ${sub.text}`;
+      document.getElementById('quizProgressBar').style.width = `${Math.round(((quizIdx + 1) / quizQueue.length) * 100)}%`;
+      document.getElementById('quizQuestionText').textContent = q.card.q;
+      updateQuickSaveBtn(q.card.id);
+
+      document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) => `
+        <button data-qopt="${i}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-xs sm:text-sm font-medium text-slate-800 transition whitespace-pre-line flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('btnMarkGuessedWrong').classList.add('hidden');
+      if (quizPad) {
+        quizPad.loadDataUrl(state.wrongSketches[q.card.id] || '');
+        if (quizScratchOpen) setTimeout(() => quizPad.resize(true), 30);
+      }
+    }
+
+    function handleQuizAnswer(optIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQueue[quizIdx];
+      const chosen = q.options[optIdx];
+      const isCorrect = chosen === q.correctAnswer;
+
+      if (isCorrect) {
+        quizScore++;
+        // Remove from auto-wrong if solved, keep in guessed if they check it
+        state.wrongIds = state.wrongIds.filter(id => id !== q.card.id);
+      } else {
+        if (!state.wrongIds.includes(q.card.id)) state.wrongIds.push(q.card.id);
+        state.guessedIds = state.guessedIds.filter(id => id !== q.card.id);
+        autoSaveQuizSketch(q.card.id);
+      }
+      saveState();
+      updateWrongBadges();
+      updateQuickSaveBtn(q.card.id);
+
+      document.querySelectorAll('[data-qopt]').forEach((btn, idx) => {
+        btn.disabled = true;
+        const val = q.options[idx];
+        if (val === q.correctAnswer) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 whitespace-pre-line flex items-start gap-2.5';
+        } else if (idx === optIdx) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-xs sm:text-sm font-medium text-red-800 whitespace-pre-line flex items-start gap-2.5';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-xs sm:text-sm text-slate-400 whitespace-pre-line flex items-start gap-2.5';
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      fb.className = `rounded-xl p-4 text-xs leading-relaxed space-y-3 ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-orange-50 text-orange-900 border border-orange-200'}`;
+      document.getElementById('quizFeedbackText').innerHTML = `<strong>${isCorrect ? '정답입니다!' : '오답입니다 (오답노트에 자동 첨부됨)'}</strong><div class="mt-1">${q.card.note || ''}</div>`;
+
+      const guessBtn = document.getElementById('btnMarkGuessedWrong');
+      if (isCorrect) {
+        guessBtn.classList.remove('hidden');
+        updateGuessedBtn(q.card.id);
+      } else {
+        guessBtn.classList.add('hidden');
+      }
+
+      document.getElementById('btnNextQuestion').textContent = quizIdx === quizQueue.length - 1 ? '결과 보기' : '다음 문제';
+    }
+
+    function finishQuiz() {
+      clearInterval(quizTimerHandle);
+      hintVideoOpen = false;
+      document.getElementById('quizHintFrame').src = '';
+      state.quizHistory.push({ date: new Date().toISOString().slice(0, 10), score: quizScore, total: quizQueue.length });
+      saveState();
+      updateWrongBadges();
+
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      const pct = quizQueue.length ? Math.round((quizScore / quizQueue.length) * 100) : 0;
+      document.getElementById('quizResultSummary').textContent = `${quizQueue.length}문제 중 ${quizScore}문제 정답 (${pct}점) · 소요 시간 ${formatSec(quizSeconds)}`;
+    }
+
+    // ==================== TAB 5: WRONG NOTE (PHOTO + WRONG + GUESSED + VIDEO) ====================
+    let wrongTypeFilter = 'all'; // 'all' | 'wrong' | 'guessed' | 'photo'
+    let wrongSubFilter = 'all';
+    let wrongSearchQuery = '';
+    let pendingPhotoDataUrl = '';
+    let currentDetailItem = null;
+
+    function getUnifiedWrongItems() {
+      const photoItems = (state.wrongNotes || []).map(n => ({
+        kind: 'photo',
+        id: n.id,
+        subject: n.subject,
+        title: n.title,
+        text: n.text || '',
+        answer: n.answer || '',
+        photoDataUrl: n.photoDataUrl || '',
+        videoMode: n.videoMode || 'playlist',
+        customUrl: n.customUrl || '',
+        startSec: n.startSec || 0,
+        createdAt: n.createdAt || ''
+      }));
+
+      const allCards = getAllCards();
+      const guessedItems = (state.guessedIds || []).map(id => {
+        const c = allCards.find(x => x.id === id);
+        if (!c) return null;
+        const customMemo = state.wrongMemos[c.id];
+        return {
+          kind: 'guessed',
+          id: c.id,
+          subject: c.subject,
+          title: c.q,
+          text: c.note || '찍어서 맞춘 문제로 오답노트에 체크한 문항입니다.',
+          answer: customMemo !== undefined ? customMemo : c.a,
+          photoDataUrl: '',
+          videoMode: 'subject_q',
+          customUrl: '',
+          startSec: 0,
+          createdAt: '찍어서 맞춤'
+        };
+      }).filter(Boolean);
+
+      const wrongItems = (state.wrongIds || []).filter(id => !state.guessedIds.includes(id)).map(id => {
+        const c = allCards.find(x => x.id === id);
+        if (!c) return null;
+        const customMemo = state.wrongMemos[c.id];
+        return {
+          kind: 'wrong',
+          id: c.id,
+          subject: c.subject,
+          title: c.q,
+          text: c.note || '문제풀이에서 틀린 문항입니다.',
+          answer: customMemo !== undefined ? customMemo : c.a,
+          photoDataUrl: '',
+          videoMode: 'subject_q',
+          customUrl: '',
+          startSec: 0,
+          createdAt: c.source || '틀린 문제'
+        };
+      }).filter(Boolean);
+
+      return [...photoItems, ...guessedItems, ...wrongItems];
+    }
+
+    function renderWrongNote() {
+      updateWrongBadges();
+      const unified = getUnifiedWrongItems();
+      document.getElementById('wrongCountBadge').textContent = `${unified.length}문제`;
+
+      document.querySelectorAll('.wtype-btn').forEach(btn => {
+        const active = btn.dataset.wtype === wrongTypeFilter;
+        btn.className = `wtype-btn px-3 py-2 rounded-xl text-xs font-semibold shrink-0 transition ${active ? 'bg-[#0f2557] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+      });
+
+      document.getElementById('wrongSubjectFilters').innerHTML = [{ id: 'all', name: '전과목' }, ...SUBJECTS].map(s => {
+        const active = wrongSubFilter === s.id;
+        return `<button data-wsub="${s.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${s.name.replace('(KEC)', '')}</button>`;
+      }).join('');
+
+      const q = wrongSearchQuery.trim().toLowerCase();
+      const filtered = unified.filter(item => {
+        if (wrongTypeFilter !== 'all' && item.kind !== wrongTypeFilter) return false;
+        if (wrongSubFilter !== 'all' && item.subject !== wrongSubFilter) return false;
+        if (q) {
+          const hay = `${item.title} ${item.text} ${item.answer}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('wrongList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="md:col-span-2 bg-white rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 mx-auto flex items-center justify-center">
+              <i data-lucide="bookmark-x" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold text-slate-800">저장된 오답 문제가 없습니다</h3>
+              <p class="text-xs text-slate-500">기출 문제풀이에서 틀리거나 찍어서 맞춘 문제를 담고, 책 문제도 사진 찍어 올려보세요.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button id="btnEmptySolve" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">기출 문제 풀러 가기</button>
+              <button id="btnEmptyAddWrong" class="px-4 py-2.5 rounded-xl bg-[#0f2557] text-white text-xs font-bold hover:bg-blue-900 transition">사진 오답 등록하기</button>
+            </div>
+          </div>
+        `;
+        const emptyBtn = document.getElementById('btnEmptyAddWrong');
+        if (emptyBtn) emptyBtn.addEventListener('click', openAddWrongModal);
+        const emptySolve = document.getElementById('btnEmptySolve');
+        if (emptySolve) emptySolve.addEventListener('click', () => switchTab('quiz'));
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const sub = getSubject(item.subject);
+        const typeBadge = item.kind === 'photo'
+          ? (item.photoDataUrl ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-700">📸 찍은 사진</span>' : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">✏️ 직접 입력</span>')
+          : item.kind === 'guessed'
+            ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">🎯 찍어서 맞춤</span>'
+            : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700">❌ 틀린 문제</span>';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs overflow-hidden flex flex-col justify-between transition">
+            <div>
+              ${item.photoDataUrl ? `
+                <div data-open-wrong="${item.kind}:${item.id}" data-open-mode="text" class="h-44 bg-slate-100 overflow-hidden cursor-pointer relative group">
+                  <img src="${item.photoDataUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+                  <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-semibold">사진 크게 보기</span>
+                </div>
+              ` : ''}
+              <div class="p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${sub.bg} ${sub.text}">${sub.name.replace('(KEC)', '')}</span>
+                    ${typeBadge}
+                  </div>
+                  <span class="text-[10px] text-slate-400">${item.createdAt}</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${item.title}</h4>
+                ${item.answer ? `<div class="text-xs text-blue-800 bg-blue-50/60 border border-blue-100 rounded-xl p-2.5 whitespace-pre-line line-clamp-3">${item.answer}</div>` : ''}
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
+              <button data-open-wrong="${item.kind}:${item.id}" data-open-mode="text" class="flex-1 py-2 px-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-bold text-slate-800 transition">📄 해설 보기</button>
+              <button data-open-wrong="${item.kind}:${item.id}" data-open-mode="video" class="flex-1 py-2 px-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600 transition">🎬 기출 영상</button>
+              <button data-remove-wrong="${item.kind}:${item.id}" class="py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-700 transition" title="완벽 이해 (제거)">완료</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAddWrongModal() {
+      pendingPhotoDataUrl = '';
+      document.getElementById('addWrongForm').reset();
+      document.getElementById('wrongPhotoPreviewWrap').classList.add('hidden');
+      document.getElementById('wrongCustomVideoWrap').classList.add('hidden');
+      document.getElementById('addWrongModal').classList.remove('hidden');
+    }
+
+    function handlePhotoFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('wrongPhotoPreview').src = pendingPhotoDataUrl;
+          document.getElementById('wrongPhotoPreviewWrap').classList.remove('hidden');
+          showToast('문제 사진이 첨부되었습니다.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getWrongVideoSource(item, modeOverride = null) {
+      const mode = modeOverride || item.videoMode || 'playlist';
+      const sub = getSubject(item.subject);
+      if (mode === 'custom' && item.customUrl) {
+        const parsed = parseYouTubeUrl(item.customUrl);
+        if (parsed && parsed.type === 'video') {
+          const sec = item.startSec || parsed.startSec || 0;
+          return {
+            videoId: parsed.videoId,
+            embed: `https://www.youtube-nocookie.com/embed/${parsed.videoId}?start=${sec}&rel=0`,
+            external: `https://www.youtube.com/watch?v=${parsed.videoId}&t=${sec}s`,
+            caption: `직접 연결한 해설 영상 (${formatSec(sec)}부터 재생)`
+          };
+        }
+        if (parsed && parsed.type === 'playlist') {
+          return {
+            videoId: '',
+            embed: `https://www.youtube-nocookie.com/embed/videoseries?list=${parsed.list}`,
+            external: item.customUrl,
+            caption: '직접 연결한 유튜브 재생목록'
+          };
+        }
+      }
+      if (mode === 'subject_q') {
+        return {
+          videoId: sub.qVideoId,
+          embed: `https://www.youtube-nocookie.com/embed/${sub.qVideoId}?rel=0`,
+          external: `https://www.youtube.com/watch?v=${sub.qVideoId}`,
+          caption: `${sub.name} 시하끝하 기출풀이 영상 (${sub.teacher})`
+        };
+      }
+      return {
+        videoId: '',
+        embed: `https://www.youtube-nocookie.com/embed/videoseries?list=${USER_PAST_PLAYLIST_ID}`,
+        external: USER_PAST_PLAYLIST_URL,
+        caption: '사용자가 공유한 전기기사 기출문제 풀이 유튜브 재생목록'
+      };
+    }
+
+    function setWrongDetailVideo(modeOverride = null) {
+      if (!currentDetailItem) return;
+      const src = getWrongVideoSource(currentDetailItem, modeOverride);
+      const thumbCard = document.getElementById('wdThumbCard');
+      const thumbImg = document.getElementById('wdThumbImg');
+      const frame = document.getElementById('wdVideoFrame');
+
+      frame.src = '';
+      frame.classList.add('hidden');
+      thumbCard.classList.remove('hidden');
+      thumbCard.href = src.external;
+      if (src.videoId) {
+        thumbImg.src = `https://i.ytimg.com/vi/${src.videoId}/hqdefault.jpg`;
+        thumbImg.classList.remove('hidden');
+      } else {
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+      }
+      document.getElementById('wdVideoExternal').href = src.external;
+      document.getElementById('wdVideoCaption').textContent = src.caption;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setWrongDetailTab(mode) {
+      const isVideo = mode === 'video';
+      document.getElementById('wdPanelText').classList.toggle('hidden', isVideo);
+      document.getElementById('wdPanelVideo').classList.toggle('hidden', !isVideo);
+
+      document.getElementById('wdTabText').className = `py-2 text-xs font-bold border-b-2 whitespace-nowrap text-center transition ${!isVideo ? 'border-[#0f2557] text-[#0f2557]' : 'border-transparent text-slate-500 hover:text-slate-800'}`;
+      document.getElementById('wdTabVideo').className = `py-2 text-xs font-bold border-b-2 whitespace-nowrap inline-flex items-center justify-center gap-1 transition ${isVideo ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-800'}`;
+
+      if (isVideo) setWrongDetailVideo(null);
+      else document.getElementById('wdVideoFrame').src = '';
+    }
+
+    function openWrongDetail(key, initialMode = 'text') {
+      const [kind, ...rest] = key.split(':');
+      const id = rest.join(':');
+      const item = getUnifiedWrongItems().find(x => x.kind === kind && x.id === id);
+      if (!item) return;
+      currentDetailItem = item;
+
+      const sub = getSubject(item.subject);
+      const sb = document.getElementById('wdSubjectBadge');
+      sb.textContent = sub.name;
+      sb.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${sub.bg} ${sub.text}`;
+      document.getElementById('wdTypeBadge').textContent =
+        item.kind === 'photo' ? (item.photoDataUrl ? '📸 찍은 사진' : '✏️ 직접 입력') : item.kind === 'guessed' ? '🎯 찍어서 맞춤' : '❌ 틀린 문제';
+      document.getElementById('wdDateText').textContent = item.createdAt === '찍어서 맞춤' ? '' : item.createdAt;
+      document.getElementById('wdTitle').textContent = item.title;
+
+      const photoWrap = document.getElementById('wdPhotoWrap');
+      if (item.photoDataUrl) {
+        document.getElementById('wdPhotoImg').src = item.photoDataUrl;
+        photoWrap.classList.remove('hidden');
+      } else {
+        photoWrap.classList.add('hidden');
+      }
+
+      const sketchUrl = state.wrongSketches[item.id] || '';
+      const sketchWrap = document.getElementById('wdSketchWrap');
+      if (sketchUrl) {
+        document.getElementById('wdSketchImg').src = sketchUrl;
+        sketchWrap.classList.remove('hidden');
+      } else {
+        sketchWrap.classList.add('hidden');
+      }
+      document.getElementById('wdScratchWrap').classList.add('hidden');
+      document.getElementById('btnToggleWdScratch').textContent = '펜슬 풀이판 열기';
+
+      document.getElementById('wdQuestionText').textContent = item.text || '추가된 문제 텍스트가 없습니다.';
+      document.getElementById('wdMemoEdit').value = item.answer || '';
+
+      document.getElementById('wrongDetailModal').classList.remove('hidden');
+      setWrongDetailTab(initialMode);
+    }
+
+    function removeWrongByKey(key) {
+      const [kind, ...rest] = key.split(':');
+      const id = rest.join(':');
+      if (kind === 'photo') {
+        state.wrongNotes = state.wrongNotes.filter(n => n.id !== id);
+      } else {
+        state.wrongIds = state.wrongIds.filter(x => x !== id);
+        state.guessedIds = state.guessedIds.filter(x => x !== id);
+      }
+      saveState();
+      renderWrongNote();
+      if (state.activeTab === 'dashboard') renderDashboard();
+      showToast('오답노트에서 완료 처리했습니다.');
+    }
+
+    // ==================== INITIALIZATION & EVENT LISTENERS ====================
+    function populateSubjectSelects() {
+      const lecSel = document.getElementById('lectureSubjectFilter');
+      const quizSel = document.getElementById('quizSubjectSelect');
+      const newCardSel = document.getElementById('newCardSubject');
+      const wrongSubSel = document.getElementById('wrongSubjectInput');
+      SUBJECTS.forEach(s => {
+        const opt = `<option value="${s.id}">${s.name}</option>`;
+        lecSel.insertAdjacentHTML('beforeend', opt);
+        quizSel.insertAdjacentHTML('beforeend', opt);
+        newCardSel.insertAdjacentHTML('beforeend', opt);
+        wrongSubSel.insertAdjacentHTML('beforeend', opt);
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Hero intuitive 3-action cards
+      document.getElementById('heroNextDayBtn').addEventListener('click', () => {
+        const d = getNextRecommendedDay();
+        openLecture(d.fast[0], d.fast[1]);
+      });
+      document.getElementById('heroSolveBtn').addEventListener('click', () => {
+        switchTab('quiz');
+        startQuiz('all');
+      });
+      document.getElementById('heroAddPhotoWrongBtn').addEventListener('click', () => {
+        switchTab('wrongnote');
+        openAddWrongModal();
+      });
+      document.getElementById('kpiWrongCardBtn').addEventListener('click', () => switchTab('wrongnote'));
+
+      // Quick playlists
+      document.getElementById('quickExpressPlaylistBtn').addEventListener('click', () => {
+        lecCatFilter = 'theory';
+        openLecture('user_express_playlist', 0);
+      });
+      document.getElementById('heroPlaylistBtn').addEventListener('click', () => {
+        lecCatFilter = 'practice';
+        openLecture('user_past_playlist', 0);
+      });
+      document.getElementById('quickDandapBtn').addEventListener('click', () => {
+        lecCatFilter = 'dandap';
+        openLecture('dandap_all', 0);
+      });
+      document.getElementById('quickOtBtn').addEventListener('click', () => {
+        lecCatFilter = 'theory';
+        openLecture('ot', 0);
+      });
+
+      // Exam date
+      document.getElementById('examDateInput').addEventListener('change', e => {
+        if (e.target.value) {
+          state.examDate = e.target.value;
+          saveState();
+          updateDday();
+          showToast('목표 시험일이 저장되었습니다.');
+        }
+      });
+
+      // Curriculum filters & checkboxes & action buttons
+      document.getElementById('curriculumFilters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cfilter]');
+        if (!btn) return;
+        currFilter = btn.dataset.cfilter;
+        renderDashboard();
+      });
+
+      document.getElementById('curriculumList').addEventListener('change', e => {
+        if (e.target.dataset.toggleTheory) {
+          state.theoryDone[e.target.dataset.toggleTheory] = e.target.checked;
+          saveState();
+          renderDashboard();
+        }
+        if (e.target.dataset.togglePractice) {
+          state.practiceDone[e.target.dataset.togglePractice] = e.target.checked;
+          saveState();
+          renderDashboard();
+        }
+      });
+
+      document.getElementById('curriculumList').addEventListener('click', e => {
+        const playBtn = e.target.closest('[data-play-lec]');
+        if (playBtn) {
+          lecCatFilter = 'theory';
+          openLecture(playBtn.dataset.playLec, parseInt(playBtn.dataset.playSec, 10) || 0);
+          return;
+        }
+        const solveBtn = e.target.closest('[data-solve-subject]');
+        if (solveBtn) {
+          const sub = solveBtn.dataset.solveSubject;
+          document.getElementById('quizSubjectSelect').value = sub;
+          switchTab('quiz');
+          startQuiz(sub);
+        }
+      });
+
+      // Lectures events
+      document.getElementById('btnToggleLecEmbed').addEventListener('click', () => {
+        lecUseEmbed = !lecUseEmbed;
+        renderLectures();
+      });
+      document.getElementById('lectureCategoryTabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-lcat]');
+        if (!btn) return;
+        lecCatFilter = btn.dataset.lcat;
+        renderLectures();
+      });
+
+      document.getElementById('playerChapters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-sec]');
+        if (!btn) return;
+        state.currentStartSec = parseInt(btn.dataset.jumpSec, 10) || 0;
+        saveState();
+        renderLectures();
+      });
+
+      document.getElementById('lectureSubjectFilter').addEventListener('change', e => {
+        lecSubFilter = e.target.value;
+        renderLectures();
+      });
+
+      document.getElementById('lectureCatalog').addEventListener('click', e => {
+        const btn = e.target.closest('[data-select-lec]');
+        if (!btn) return;
+        state.currentLectureId = btn.dataset.selectLec;
+        state.currentStartSec = 0;
+        saveState();
+        renderLectures();
+      });
+
+      document.getElementById('lectureMemo').addEventListener('input', e => {
+        state.memos[state.currentLectureId] = e.target.value;
+        saveState();
+        document.getElementById('memoStatus').textContent = '자동 저장됨';
+      });
+
+      // Flashcards events
+      document.getElementById('flashSubjectFilters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-fcsub]');
+        if (!btn) return;
+        fcSubject = btn.dataset.fcsub;
+        buildFlashDeck(false);
+        renderFlashcards();
+      });
+
+      document.getElementById('btnToggleReviewOnly').addEventListener('click', () => {
+        fcReviewOnly = !fcReviewOnly;
+        buildFlashDeck(false);
+        renderFlashcards();
+      });
+
+      document.getElementById('btnShuffleCards').addEventListener('click', () => {
+        for (let i = fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+        }
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcards();
+        showToast('카드를 섞었습니다.');
+      });
+
+      document.getElementById('flashCardScene').addEventListener('click', () => {
+        if (fcDeck.length === 0) return;
+        fcFlipped = !fcFlipped;
+        document.getElementById('flashCardInner').classList.toggle('is-flipped', fcFlipped);
+      });
+
+      document.getElementById('btnPrevCard').addEventListener('click', () => {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('btnNextCard').addEventListener('click', () => {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('btnMarkKnown').addEventListener('click', () => {
+        if (fcDeck.length === 0) return;
+        const card = fcDeck[fcIndex];
+        state.cardStatus[card.id] = 'known';
+        saveState();
+        showToast('암기 완료로 표시했습니다.');
+        if (fcReviewOnly) buildFlashDeck(true);
+        else fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('btnMarkReview').addEventListener('click', () => {
+        if (fcDeck.length === 0) return;
+        const card = fcDeck[fcIndex];
+        state.cardStatus[card.id] = 'review';
+        saveState();
+        showToast('다시 보기 목록에 추가했습니다.');
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('flashListContainer').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-card]');
+        if (!btn) return;
+        fcIndex = parseInt(btn.dataset.jumpCard, 10) || 0;
+        fcFlipped = false;
+        renderFlashcards();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Quiz / Problem Solving events
+      document.getElementById('btnStartQuiz').addEventListener('click', () => startQuiz(null));
+      document.getElementById('btnGoWrongTab').addEventListener('click', () => switchTab('wrongnote'));
+      document.getElementById('btnOpenWrongFromRes').addEventListener('click', () => switchTab('wrongnote'));
+      document.getElementById('btnRetryQuiz').addEventListener('click', () => {
+        document.getElementById('quizResult').classList.add('hidden');
+        document.getElementById('quizSetup').classList.remove('hidden');
+      });
+      document.getElementById('btnReviewWrongs').addEventListener('click', () => startQuiz('wrong'));
+      document.getElementById('btnQuitQuiz').addEventListener('click', () => {
+        clearInterval(quizTimerHandle);
+        hintVideoOpen = false;
+        document.getElementById('quizHintFrame').src = '';
+        document.getElementById('quizActive').classList.add('hidden');
+        document.getElementById('quizSetup').classList.remove('hidden');
+      });
+
+      // Hint video inside active problem
+      document.getElementById('btnToggleHintVideo').addEventListener('click', () => {
+        hintVideoOpen = !hintVideoOpen;
+        renderHintVideo();
+      });
+      document.getElementById('btnFeedbackHintVideo').addEventListener('click', () => {
+        hintVideoOpen = true;
+        renderHintVideo();
+      });
+      document.getElementById('btnCloseHintVideo').addEventListener('click', () => {
+        hintVideoOpen = false;
+        renderHintVideo();
+      });
+      document.getElementById('btnHintSubjectVideo').addEventListener('click', () => renderHintVideo('subject'));
+      document.getElementById('btnHintPlaylistVideo').addEventListener('click', () => renderHintVideo('playlist'));
+
+      // One-tap save to wrong note while solving OR after guessing right
+      document.getElementById('btnQuickSaveWrong').addEventListener('click', () => {
+        const q = quizQueue[quizIdx];
+        if (!q) return;
+        const id = q.card.id;
+        const already = state.wrongIds.includes(id) || state.guessedIds.includes(id);
+        if (already) {
+          state.wrongIds = state.wrongIds.filter(x => x !== id);
+          state.guessedIds = state.guessedIds.filter(x => x !== id);
+          showToast('오답노트에서 제외했습니다.');
+        } else {
+          state.guessedIds.push(id);
+          autoSaveQuizSketch(id);
+          showToast('오답노트에 바로 담았습니다!');
+        }
+        saveState();
+        updateWrongBadges();
+        updateQuickSaveBtn(id);
+        updateGuessedBtn(id);
+      });
+
+      document.getElementById('btnMarkGuessedWrong').addEventListener('click', () => {
+        const q = quizQueue[quizIdx];
+        if (!q) return;
+        const id = q.card.id;
+        if (state.guessedIds.includes(id)) {
+          state.guessedIds = state.guessedIds.filter(x => x !== id);
+          showToast('찍어서 맞춤 체크를 해제했습니다.');
+        } else {
+          state.guessedIds.push(id);
+          autoSaveQuizSketch(id);
+          showToast('찍어서 맞춘 문제로 오답노트에 저장했습니다!');
+        }
+        saveState();
+        updateWrongBadges();
+        updateQuickSaveBtn(id);
+        updateGuessedBtn(id);
+      });
+
+      document.getElementById('quizOptions').addEventListener('click', e => {
+        const btn = e.target.closest('[data-qopt]');
+        if (!btn) return;
+        handleQuizAnswer(parseInt(btn.dataset.qopt, 10));
+      });
+
+      document.getElementById('btnNextQuestion').addEventListener('click', () => {
+        if (quizIdx < quizQueue.length - 1) {
+          quizIdx++;
+          renderQuizQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      // Wrong Note Tab events
+      document.getElementById('btnOpenAddWrong').addEventListener('click', openAddWrongModal);
+      document.getElementById('btnWrongPlaylistQuick').addEventListener('click', () => {
+        lecCatFilter = 'practice';
+        openLecture('user_past_playlist', 0);
+      });
+      document.getElementById('wrongSearchInput').addEventListener('input', e => {
+        wrongSearchQuery = e.target.value;
+        renderWrongNote();
+      });
+      document.querySelectorAll('.wtype-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wrongTypeFilter = btn.dataset.wtype;
+          renderWrongNote();
+        });
+      });
+      document.getElementById('wrongSubjectFilters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-wsub]');
+        if (!btn) return;
+        wrongSubFilter = btn.dataset.wsub;
+        renderWrongNote();
+      });
+
+      document.getElementById('wrongList').addEventListener('click', e => {
+        const openBtn = e.target.closest('[data-open-wrong]');
+        if (openBtn) {
+          openWrongDetail(openBtn.dataset.openWrong, openBtn.dataset.openMode || 'text');
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-wrong]');
+        if (remBtn) {
+          removeWrongByKey(remBtn.dataset.removeWrong);
+        }
+      });
+
+      // Add Wrong Photo/Text Form
+      document.getElementById('wrongCameraInput').addEventListener('change', e => handlePhotoFile(e.target.files[0]));
+      document.getElementById('wrongGalleryInput').addEventListener('change', e => handlePhotoFile(e.target.files[0]));
+      document.getElementById('btnClearWrongPhoto').addEventListener('click', () => {
+        pendingPhotoDataUrl = '';
+        document.getElementById('wrongPhotoPreview').src = '';
+        document.getElementById('wrongPhotoPreviewWrap').classList.add('hidden');
+        document.getElementById('wrongCameraInput').value = '';
+        document.getElementById('wrongGalleryInput').value = '';
+      });
+      document.getElementById('wrongVideoPreset').addEventListener('change', e => {
+        document.getElementById('wrongCustomVideoWrap').classList.toggle('hidden', e.target.value !== 'custom');
+      });
+
+      document.getElementById('addWrongForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const subject = document.getElementById('wrongSubjectInput').value;
+        const title = document.getElementById('wrongTitleInput').value.trim();
+        const text = document.getElementById('wrongTextInput').value.trim();
+        const answer = document.getElementById('wrongAnswerInput').value.trim();
+        const videoMode = document.getElementById('wrongVideoPreset').value;
+        const customUrl = document.getElementById('wrongCustomUrl').value.trim();
+        const startSec = parseTimeToSec(document.getElementById('wrongCustomTime').value);
+        if (!title) return;
+
+        state.wrongNotes.unshift({
+          id: 'wn_' + Date.now(),
+          subject,
+          title,
+          text,
+          answer,
+          photoDataUrl: pendingPhotoDataUrl,
+          videoMode,
+          customUrl,
+          startSec,
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        saveState();
+        document.getElementById('addWrongModal').classList.add('hidden');
+        renderWrongNote();
+        showToast('오답노트에 저장했습니다.');
+      });
+
+      // Wrong Detail Modal events
+      document.getElementById('wdTabText').addEventListener('click', () => setWrongDetailTab('text'));
+      document.getElementById('wdTabVideo').addEventListener('click', () => setWrongDetailTab('video'));
+      document.getElementById('wdSwitchAssigned').addEventListener('click', () => setWrongDetailVideo(null));
+      document.getElementById('wdSwitchPlaylist').addEventListener('click', () => setWrongDetailVideo('playlist'));
+      document.getElementById('wdSwitchSubjectQ').addEventListener('click', () => setWrongDetailVideo('subject_q'));
+
+      document.getElementById('wdPhotoImg').addEventListener('click', () => {
+        const src = document.getElementById('wdPhotoImg').src;
+        if (!src) return;
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('photoLightbox').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => document.getElementById('photoLightbox').classList.add('hidden'));
+      document.getElementById('photoLightbox').addEventListener('click', e => {
+        if (e.target.id === 'photoLightbox') document.getElementById('photoLightbox').classList.add('hidden');
+      });
+
+      document.getElementById('btnSaveWdMemo').addEventListener('click', () => {
+        if (!currentDetailItem) return;
+        const val = document.getElementById('wdMemoEdit').value;
+        if (currentDetailItem.kind === 'photo') {
+          const target = state.wrongNotes.find(n => n.id === currentDetailItem.id);
+          if (target) target.answer = val;
+        } else {
+          state.wrongMemos[currentDetailItem.id] = val;
+        }
+        saveState();
+        renderWrongNote();
+        showToast('해설 메모를 저장했습니다.');
+      });
+
+      document.getElementById('btnRemoveWdItem').addEventListener('click', () => {
+        if (!currentDetailItem) return;
+        removeWrongByKey(`${currentDetailItem.kind}:${currentDetailItem.id}`);
+        document.getElementById('wdVideoFrame').src = '';
+        document.getElementById('wrongDetailModal').classList.add('hidden');
+      });
+
+      // Modals
+      document.getElementById('btnOpenDrive').addEventListener('click', () => document.getElementById('driveModal').classList.remove('hidden'));
+      document.getElementById('btnOpenBackup').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
+      document.getElementById('btnAddCard').addEventListener('click', () => document.getElementById('addCardModal').classList.remove('hidden'));
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modalId = btn.dataset.closeModal;
+          if (modalId === 'wrongDetailModal') document.getElementById('wdVideoFrame').src = '';
+          document.getElementById(modalId).classList.add('hidden');
+        });
+      });
+
+      document.getElementById('btnCopyPw').addEventListener('click', () => {
+        const pw = '12349';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pw).then(() => showToast('비밀번호 12349 복사 완료')).catch(() => fallbackCopy(pw));
+        } else {
+          fallbackCopy(pw);
+        }
+      });
+
+      document.getElementById('addCardForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const sub = document.getElementById('newCardSubject').value;
+        const q = document.getElementById('newCardQuestion').value.trim();
+        const a = document.getElementById('newCardAnswer').value.trim();
+        if (!q || !a) return;
+        state.customCards.push({ id: 'u_' + Date.now(), subject: sub, source: '직접 추가', q, a, note: '사용자 추가 문제' });
+        saveState();
+        e.target.reset();
+        document.getElementById('addCardModal').classList.add('hidden');
+        buildFlashDeck(false);
+        renderFlashcards();
+        showToast('새 단답·문제가 추가되었습니다.');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `전기기사_학습기록_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('학습 기록 백업 파일이 다운로드됩니다.');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            state = { ...state, ...imported };
+            if (!Array.isArray(state.wrongIds)) state.wrongIds = [];
+            if (!Array.isArray(state.guessedIds)) state.guessedIds = [];
+            if (!Array.isArray(state.wrongNotes)) state.wrongNotes = [];
+            if (!state.wrongMemos) state.wrongMemos = {};
+            if (!state.wrongSketches) state.wrongSketches = {};
+            saveState();
+            document.getElementById('backupModal').classList.add('hidden');
+            buildFlashDeck(false);
+            switchTab(state.activeTab || 'dashboard');
+            showToast('학습 기록을 복원했습니다.');
+          } catch (err) {
+            showToast('올바른 JSON 백업 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state = {
+          activeTab: 'dashboard',
+          examDate: defaultExamDate,
+          theoryDone: {},
+          practiceDone: {},
+          cardStatus: {},
+          customCards: [],
+          wrongIds: [],
+          guessedIds: [],
+          wrongNotes: [],
+          wrongMemos: {},
+          wrongSketches: {},
+          quizHistory: [],
+          memos: {},
+          currentLectureId: 'user_express_playlist',
+          currentStartSec: 0
+        };
+        saveState();
+        document.getElementById('backupModal').classList.add('hidden');
+        buildFlashDeck(false);
+        switchTab('dashboard');
+        showToast('모든 학습 기록을 초기화했습니다.');
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('비밀번호 12349 복사 완료'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function bindScratchpadEvents() {
+      quizPad = createScratchpad('quizScratchCanvas');
+      wdPad = createScratchpad('wdScratchCanvas');
+
+      document.getElementById('btnToggleScratchpad').addEventListener('click', () => {
+        quizScratchOpen = !quizScratchOpen;
+        const wrap = document.getElementById('quizScratchpadWrap');
+        const btn = document.getElementById('btnToggleScratchpad');
+        wrap.classList.toggle('hidden', !quizScratchOpen);
+        btn.className = quizScratchOpen
+          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold transition'
+          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition';
+        if (quizScratchOpen) {
+          setTimeout(() => quizPad.resize(true), 30);
+        }
+      });
+
+      document.querySelectorAll('.qpen-color').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizPad.setColor(btn.dataset.qpenColor);
+          document.querySelectorAll('.qpen-color').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-blue-500'));
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-blue-500');
+          document.getElementById('btnQPenEraser').classList.remove('bg-slate-900', 'text-white');
+        });
+      });
+      document.getElementById('btnQPenEraser').addEventListener('click', e => {
+        const active = !e.currentTarget.classList.contains('bg-slate-900');
+        quizPad.setEraser(active);
+        e.currentTarget.classList.toggle('bg-slate-900', active);
+        e.currentTarget.classList.toggle('text-white', active);
+      });
+      document.getElementById('btnQPenUndo').addEventListener('click', () => quizPad.undo());
+      document.getElementById('btnQPenClear').addEventListener('click', () => quizPad.clear());
+      document.getElementById('btnQPenOnly').addEventListener('click', e => {
+        const on = quizPad.togglePencilOnly();
+        e.currentTarget.textContent = on ? '손바닥 무시 ON' : '손바닥 무시 OFF';
+        e.currentTarget.className = on
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50';
+      });
+      document.getElementById('btnQPenTall').addEventListener('click', e => {
+        quizScratchTall = !quizScratchTall;
+        const box = document.getElementById('quizScratchBox');
+        box.className = quizScratchTall
+          ? 'relative rounded-xl border border-slate-200 overflow-hidden bg-white h-[440px] sm:h-[500px]'
+          : 'relative rounded-xl border border-slate-200 overflow-hidden bg-white h-[260px] sm:h-[320px]';
+        e.currentTarget.textContent = quizScratchTall ? '기본 높이' : '넓게';
+        setTimeout(() => quizPad.resize(true), 30);
+      });
+      document.getElementById('btnQPenSave').addEventListener('click', () => {
+        const q = quizQueue[quizIdx];
+        if (!q) return;
+        if (!quizPad.hasContent()) {
+          showToast('저장할 필기 내용이 없습니다.');
+          return;
+        }
+        state.wrongSketches[q.card.id] = quizPad.exportDataUrl();
+        saveState();
+        showToast('계산 풀이 필기를 저장했습니다!');
+      });
+
+      // Wrong Detail Modal scratchpad
+      document.getElementById('wdSketchImg').addEventListener('click', e => {
+        if (!e.currentTarget.src) return;
+        document.getElementById('lightboxImg').src = e.currentTarget.src;
+        document.getElementById('photoLightbox').classList.remove('hidden');
+      });
+      document.getElementById('btnDeleteWdSketch').addEventListener('click', () => {
+        if (!currentDetailItem) return;
+        delete state.wrongSketches[currentDetailItem.id];
+        saveState();
+        document.getElementById('wdSketchWrap').classList.add('hidden');
+        showToast('저장된 계산 필기를 삭제했습니다.');
+      });
+      document.getElementById('btnToggleWdScratch').addEventListener('click', e => {
+        const wrap = document.getElementById('wdScratchWrap');
+        const opening = wrap.classList.contains('hidden');
+        wrap.classList.toggle('hidden', !opening);
+        e.currentTarget.textContent = opening ? '펜슬 풀이판 닫기' : '펜슬 풀이판 열기';
+        if (opening && currentDetailItem) {
+          wdPad.loadDataUrl(state.wrongSketches[currentDetailItem.id] || '');
+          setTimeout(() => wdPad.resize(true), 30);
+        }
+      });
+      document.querySelectorAll('.wdpen-color').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wdPad.setColor(btn.dataset.wdpenColor);
+          document.querySelectorAll('.wdpen-color').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-blue-500'));
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-blue-500');
+          document.getElementById('btnWdPenEraser').classList.remove('bg-slate-900', 'text-white');
+        });
+      });
+      document.getElementById('btnWdPenEraser').addEventListener('click', e => {
+        const active = !e.currentTarget.classList.contains('bg-slate-900');
+        wdPad.setEraser(active);
+        e.currentTarget.classList.toggle('bg-slate-900', active);
+        e.currentTarget.classList.toggle('text-white', active);
+      });
+      document.getElementById('btnWdPenUndo').addEventListener('click', () => wdPad.undo());
+      document.getElementById('btnWdPenClear').addEventListener('click', () => wdPad.clear());
+      document.getElementById('btnWdPenOnly').addEventListener('click', e => {
+        const on = wdPad.togglePencilOnly();
+        e.currentTarget.textContent = on ? '손바닥 무시 ON' : '손바닥 무시 OFF';
+        e.currentTarget.className = on
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-indigo-200 text-indigo-700';
+      });
+      document.getElementById('btnWdPenSave').addEventListener('click', () => {
+        if (!currentDetailItem) return;
+        const url = wdPad.exportDataUrl();
+        if (!url) {
+          delete state.wrongSketches[currentDetailItem.id];
+          document.getElementById('wdSketchWrap').classList.add('hidden');
+        } else {
+          state.wrongSketches[currentDetailItem.id] = url;
+          document.getElementById('wdSketchImg').src = url;
+          document.getElementById('wdSketchWrap').classList.remove('hidden');
+        }
+        saveState();
+        showToast('오답노트 계산 필기를 저장했습니다!');
+      });
+
+      window.addEventListener('resize', () => {
+        if (quizScratchOpen && quizPad) quizPad.resize(true);
+        if (!document.getElementById('wdScratchWrap').classList.contains('hidden') && wdPad) wdPad.resize(true);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateSubjectSelects();
+      bindEvents();
+      bindScratchpadEvents();
+      buildFlashDeck(false);
+      switchTab(state.activeTab || 'dashboard');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
